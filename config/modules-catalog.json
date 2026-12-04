@@ -3153,20 +3153,20 @@
       "dependencyVersions": {
         "shared_account": "2.1.2"
       },
-      "version": "2.1.2",
-      "package": "packages/redeem/2.1.2.xhmp",
-      "sha256": "c621ce5c69566324688bea7763a4b2b3eb2ae1c1fc2ea97b11cc38e90e42e4ef",
-      "bytes": 10425,
+      "version": "2.1.4",
+      "package": "packages/redeem/2.1.4.xhmp",
+      "sha256": "801d5d638b7717750d76ad7aa4e2f7e0716fdf830f4010095d81e7d94f8b7d47",
+      "bytes": 10580,
       "files": [
         {
           "path": "apps/redeemCodes.js",
-          "size": 10830,
-          "sha256": "7b9e34acb98cbbef3c9e506862749c93f120869c67a78d5558ef45f6a8fb89fe"
+          "size": 10881,
+          "sha256": "f08500cd2e36582e7f495b94ace4423bc13ddd6df03affa36c7d271eef29126e"
         },
         {
           "path": "utils/redeemClient.js",
-          "size": 7514,
-          "sha256": "211cec807c479089c97c5a477556c07008454721f3e5c8cdfcef34692731b0b0"
+          "size": 7671,
+          "sha256": "3a9d5ef18be1183b909fdd10e043fd66240286be3d7e9965610df77cf8a8ffaf"
         }
       ]
     },

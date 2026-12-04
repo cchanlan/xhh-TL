@@ -335,7 +335,7 @@ export function buildHelpGroups() {
       color: 'orange',
       list: [
         { icon: 'gs-丽莎.webp', module: 'redeem', title: '#使用兑换码 / *使用兑换码 / %使用兑换码',
-          desc: '不带码：兑换近期收录码；带码：使用指定码，多个码用空格隔开，最多20个' },
+          desc: '不带码：兑换近期收录码；带码：支持中文，用换行、空格、逗号或分号批量分隔，最多20个' },
         { icon: 'zzz-03.webp', module: 'redeem', title: '#兑换码使用 / *兑换码使用 / %兑换码使用',
           desc: '同「使用兑换码」；也可写 #原神使用兑换码 / #星铁使用兑换码 / #绝区零使用兑换码，游戏名优先' },
         { icon: 'zzz-02.webp', module: 'redeem', title: '#自动兑换码 / *自动兑换码 / %自动兑换码',
