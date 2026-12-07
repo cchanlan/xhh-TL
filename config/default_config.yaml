@@ -216,3 +216,8 @@ github_accel: "https://ghp.lyln114514.top/"
 
 # 模块下载并发：同时下载几个包，默认 3，可调 1~8。
 download_threads: 3
+
+# 原神派遣到期提醒（需安装同名模块；订阅独立保存）
+expedition_push_enable: true
+# 未到期或尚未派出时的接口同步间隔，3～60 分钟；已知到点时间每分钟检查
+expedition_push_poll_minutes: 10

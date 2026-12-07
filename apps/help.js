@@ -146,6 +146,14 @@ export function buildHelpGroups() {
           desc: '查看自己已屏蔽的 UID；屏蔽只影响显示，不解绑、不影响体力推送',
         },
         {
+          icon: 'gs-钟离.webp', module: 'expedition_push', title: '#派遣提醒 [UID] / #原神派遣提醒 [UID]',
+          desc: '当前主号或指定 UID 完成派遣时通知；别名：派遣通知、原神派遣通知、订阅派遣、原神订阅派遣；提醒/通知前可加 开启/打开；群聊 @你，私聊发给你',
+        },
+        {
+          icon: 'active.webp', module: 'expedition_push', title: '#关闭派遣提醒 [UID] / #派遣提醒列表',
+          desc: '取消可写在派遣提醒/派遣通知/派遣订阅前后；可加原神前缀；列表支持 派遣提醒列表/派遣通知列表/派遣订阅列表；省略 UID 关闭自己全部账号',
+        },
+        {
           icon: 'gs-resin.webp',
           module: 'resin_push',
           // 四游戏只是名字不同，正则也是同一个模板套游戏名，合成一条更清爽

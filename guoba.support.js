@@ -222,6 +222,20 @@ export function supportGuoba() {
         },
         { component: 'Divider' },
         {
+          field: 'expedition_push_enable',
+          label: '启用原神派遣到期提醒',
+          bottomHelpMessage: '需先在模块中心安装同名模块。用户发送 #派遣提醒（可附 UID）订阅，派遣完成后在当前群 @用户或当前私聊提醒；每轮只提醒一次。#关闭派遣提醒 取消，#派遣提醒列表 查看。',
+          component: 'Switch'
+        },
+        {
+          field: 'expedition_push_poll_minutes',
+          label: '派遣状态同步间隔（分钟）',
+          bottomHelpMessage: '未到期时默认每 10 分钟同步接口，以发现新派遣；已知完成时间到点后每分钟检查，确认完成才提醒。接口失败不按倒计时猜完成。范围 3～60 分钟。',
+          component: 'InputNumber',
+          componentProps: { min: 3, max: 60, placeholder: '10' }
+        },
+        { component: 'Divider' },
+        {
           field: 'resin_timer_enable',
           label: '启用质变仪 / 洞天宝钱到期提醒',
           bottomHelpMessage:

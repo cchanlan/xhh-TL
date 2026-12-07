@@ -14,7 +14,7 @@ export const storeDir = path.join(root, 'data', 'module-manager')
 export const stateFile = path.join(storeDir, 'state.json')
 export const sha256 = data => crypto.createHash('sha256').update(data).digest('hex')
 export const CORE_API = 2
-export const CORE_VERSION = '2.1.3'
+export const CORE_VERSION = '2.1.4'
 const RESERVED = new Set(['__proto__','constructor','prototype','tostring','valueof','hasownproperty','__definegetter__','__definesetter__'])
 const validId = id => typeof id==='string' && /^[a-z][a-z0-9_]{0,63}$/.test(id) && !RESERVED.has(id.toLowerCase())
 function atLeast(actual,required){
