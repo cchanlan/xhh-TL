@@ -163,6 +163,36 @@ export async function refreshCatalog(){return exclusive(async()=>{
   writeJson(cacheCatalogFile,c);runtime.catalog=c
   return '模块目录已刷新，请重新读取配置查看。'
 })}
+/** 指令统一更新：同一把锁内刷新目录并准备全部已安装模块，包含共享依赖。 */
+async function prepareInstalledUpdates(){return exclusive(async()=>{
+  const state=initializeState()
+  if(state.pending)throw new Error('已有待重启的模块变更，请先重启机器人，再发送 #小火花更新。')
+  if(state.migration==='required')throw new Error('请先在锅巴完成旧版模块迁移，再发送 #小火花更新。')
+  const catalog=validateCatalog(JSON.parse((await download('catalog.json',4*1024*1024)).toString('utf8')))
+  if(runtime.abort)throw new Error(runtime.abortReason==='cancel'?'操作已取消':runtime.abortReason==='timeout'?TIMEOUT_TEXT:STALL_TEXT)
+  const ids=Object.keys(state.installed)
+  const missing=ids.filter(id=>!catalog.modules.some(m=>m.id===id))
+  if(missing.length)throw new Error('最新目录未包含部分已安装模块，请在锅巴核对模块状态后重试。')
+  // 以全部已安装项为根，保留被关闭的模块与孤立共享依赖，不安装无关可选模块。
+  const target=dependencyClosure(ids,catalog)
+  const changed=Object.values(target).filter(m=>state.installed[m.id]?.sha256!==m.sha256)
+  writeJson(cacheCatalogFile,catalog);runtime.catalog=catalog
+  if(!ids.length)return '当前未安装业务模块，无需更新模块。'
+  if(!changed.length)return '已检查远程目录，所有已安装模块均为最新版本。'
+  await cachePackages(changed)
+  // 下载全部成功后才写 pending；失败仍保留原安装状态和已下载缓存。
+  state.pending={target,explicit:[...state.explicit],action:'update',requestedAt:new Date().toISOString()};state.lastError=''
+  writeJson(stateFile,state)
+  return `已准备 ${changed.length} 个模块更新：${changed.map(m=>m.label).join('、')}。重启机器人后生效。`
+})}
+
+/** 复用面板的进度、取消、超时与跨进程锁；等到实际准备结束再回复指令。 */
+export async function updateInstalledModules(){
+  startOperation('updateAll')
+  await runtime.operationPromise
+  if(runtime.operationState!=='success')throw new Error(runtime.operation||'模块更新失败，请稍后重试。')
+  return runtime.operation
+}
 function operationIds(id){
   // 锅巴按钮会把多选数组插值成逗号串（模块 id 只含小写字母、数字和下划线），两种形态都要吃。
   const list=Array.isArray(id)?id:[id]
@@ -447,6 +477,11 @@ export function previewOperation(action,id){
   if(runtime.busy&&action!=='cancel') throw new Error(runtime.progress?runtime.operation:'模块操作进行中，请稍后再试')
   const state=initializeState()
   if(action==='refresh')return {action,changes:[],downloadBytes:0}
+  if(action==='updateAll'){
+    if(state.pending)throw new Error('已有待重启的模块变更，请先重启机器人，再发送 #小火花更新。')
+    if(state.migration==='required')throw new Error('请先在锅巴完成旧版模块迁移，再发送 #小火花更新。')
+    return {action,changes:[],downloadBytes:0}
+  }
   if(action==='cancel')return {action,changes:[],downloadBytes:0}
   const {target}=calculateOperation(state,action,id)
   const changes=[],previous=state.pending?.target||state.installed
@@ -461,7 +496,7 @@ export function previewOperation(action,id){
 
 /** 锅巴请求只提交后台操作，避免大包下载超过面板 HTTP 超时。 */
 export function startOperation(action,id){
-  if(!['install','uninstall','update','migrate','cancel','refresh'].includes(action)) throw new Error('未知模块操作')
+  if(!['install','uninstall','update','updateAll','migrate','cancel','refresh'].includes(action)) throw new Error('未知模块操作')
   if(runtime.busy){
     if(action!=='cancel') throw new Error(runtime.progress?runtime.operation:'模块操作进行中，请稍后再试')
     // 正在下载时点取消：先让后台停下，等它退出后再取消待重启变更。
@@ -476,7 +511,7 @@ export function startOperation(action,id){
   runtime.operation='正在准备模块变更…'
   runtime.abort=false;runtime.abortReason='';runtime.progress=null
   setDownloadCancelCheck(()=>runtime.abort)
-  const task=action==='refresh'?refreshCatalog():queueOperation(action,id)
+  const task=action==='refresh'?refreshCatalog():action==='updateAll'?prepareInstalledUpdates():queueOperation(action,id)
   const startedAt=Date.now()
   const watchdog=setInterval(()=>{
     if(runtime.operationState!=='running'||runtime.abort){clearInterval(watchdog);return}
