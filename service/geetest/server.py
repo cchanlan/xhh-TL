@@ -54,7 +54,7 @@ UA = f'miHoYoBBS/{APP_VERSION}'
 
 # 星铁 / 绝区零 申请极验要带 x-rpc-challenge_game（原神不带）。
 # 不传 game 时按原神走——zzz 的验证码会过不掉，表现为「发 zzz 体力却在过原神的码」。
-CHALLENGE_GAME = {'sr': '6', 'zzz': '8'}
+CHALLENGE_GAME = {'sr': '6', 'zzz': '8', 'hyg': '10', 'planet': '10'}
 
 _lock = threading.Lock()
 _stats = {'ok': 0, 'fail': 0, 'rounds': 0, 'total_s': 0.0}
@@ -96,7 +96,7 @@ def bbs_headers(cookie, device_id=None, device_fp=None, client_type=None, game=N
     return headers
 
 
-def _paths(client_type):
+def _paths(client_type, game=None):
     """
     App 端（client_type=2）和网页端（5）的接口路径不同，**必须成套用**。
 
@@ -107,12 +107,13 @@ def _paths(client_type):
     """
     if str(client_type or CLIENT_TYPE) == '2':
         return 'misc/api/createVerification', 'is_high=false', 'misc/api/verifyVerification'
-    return 'misc/wapi/createVerification', 'gids=2&is_high=false', 'misc/wapi/verifyVerfication'
+    gid = '10' if str(game or '').lower() in ('hyg', 'planet') else '2'
+    return 'misc/wapi/createVerification', f'gids={gid}&is_high=false', 'misc/wapi/verifyVerfication'
 
 
 def create_verification(cookie, device_id=None, device_fp=None, client_type=None, game=None):
     """向米游社申请一次极验（拿 gt + challenge）"""
-    path, q, _ = _paths(client_type)
+    path, q, _ = _paths(client_type, game)
     r = httpx.get(
         f'https://bbs-api.miyoushe.com/{path}?{q}',
         headers={**bbs_headers(cookie, device_id, device_fp, client_type, game), 'DS': bbs_ds(q)},
@@ -126,7 +127,7 @@ def create_verification(cookie, device_id=None, device_fp=None, client_type=None
 
 def verify_verification(cookie, challenge, validate, seccode, device_id=None, device_fp=None, client_type=None, game=None):
     """把解出来的 validate 回交给米游社"""
-    _, _, path = _paths(client_type)
+    _, _, path = _paths(client_type, game)
     body = json.dumps({
         'geetest_challenge': challenge,
         'geetest_validate': validate,
@@ -202,7 +203,7 @@ def solve(cookie, device_id=None, device_fp=None, client_type=None, game=None):
                 # 米游社在回执里颁一个 challenge，调用方要拿它当 x-rpc-challenge 重发原请求，
                 # 光「清风险」对 POST 类接口（签到）不管用 —— 见 xhh-tl-bbscoin-verify-shortcircuit
                 ch = (res.get('data') or {}).get('challenge', '')
-                log(f'✅ 过码成功（第 {r} 轮，缺口 {v["distance"]}，{dt:.1f}s）challenge={str(ch)[:16]}…')
+                log(f'✅ 过码成功（第 {r} 轮，缺口 {v["distance"]}，{dt:.1f}s）')
                 return {'ok': True, 'round': r, 'distance': v['distance'], 'challenge': ch}
             log(f'  [轮{r}] 回交失败: {json.dumps(res)[:100]}')
         except Exception as err:
@@ -238,6 +239,7 @@ class Handler(BaseHTTPRequestHandler):
             avg_s = (st['total_s'] / st['ok']) if st['ok'] else 0
             return self._send(200, {
                 'ok': True,
+                'capabilities': {'games': ['gs', 'sr', 'zzz', 'hyg'], 'risk_verification': True, 'geetest_v4': False},
                 'stats': {
                     'success': st['ok'], 'failed': st['fail'],
                     'successRate': f'{st["ok"] / total * 100:.0f}%' if total else '-',
