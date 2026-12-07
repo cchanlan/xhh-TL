@@ -352,7 +352,7 @@ export function buildHelpGroups() {
     },
     {
       group: '米游社签到',
-      desc: '原神 / 星铁 / 绝区零 · 需绑定',
+      desc: '原神 / 星铁 / 绝区零 / 星布谷地 · 需登录',
       color: 'orange',
       list: [
         {
@@ -367,6 +367,18 @@ export function buildHelpGroups() {
           module: 'auto_sign',
           title: '#原神/星铁/绝区零自动签到',
           desc: '游戏别名同签到；可加「开启 / 开 / 打开」启用，「关闭 / 关 / 取消 / 停止」停用',
+        },
+        {
+          icon: 'signin.webp',
+          module: 'auto_sign',
+          title: '#星布谷地签到',
+          desc: '立即签到；也可写 星布 / 谷地 / hyg / planet，自动读取已登录米游社账号的角色',
+        },
+        {
+          icon: 'signin.webp',
+          module: 'auto_sign',
+          title: '#星布谷地自动签到',
+          desc: '别名同上；可加「开启 / 开 / 打开」启用，「关闭 / 关 / 取消 / 停止」停用；遇验证码自动尝试验证',
         },
         {
           icon: 'gs-七七.webp',
@@ -549,7 +561,7 @@ const SUB_HELP_WORDS = [
   { key: 'sr_abyss', word: '星铁深渊', group: '星铁 · 全部深渊', icon: 'sr-黄泉.webp', desc: '混沌 / 虚构 / 末日 / 异相四模式合一' },
   { key: 'sr_gacha', word: '抽卡记录', group: '星铁 · 抽卡记录', icon: 'sr-卡芙卡.webp', desc: '更新、查看、导入小助手与星穹工坊记录' },
   { key: 'redeem', word: '兑换码', group: '兑换码 · 国服三游戏', icon: 'gs-丽莎.webp', desc: '原神 / 星铁 / 绝区零兑换码与自动订阅' },
-  { key: 'sign', word: '签到', group: '米游社签到', icon: 'signin.webp', desc: '三游戏签到、自动签到与签到列表' },
+  { key: 'sign', word: '签到', group: '米游社签到', icon: 'signin.webp', desc: '四游戏签到、自动签到与签到列表' },
   { key: 'bbs_coin', word: '米游币', group: '米游币任务', icon: 'gs-艾尔海森.webp', desc: '自动做任务、立即执行、查余额与订阅状态' },
   { key: 'gs_version', word: '原神版本', group: '原神 · 版本配置', icon: 'gs-雷电将军.webp', desc: '版本深渊、剧诗、危战配置与期数回看' },
   { key: 'sr_version', word: '星铁版本', group: '星铁 · 版本配置', icon: 'sr-景元.webp', desc: '混沌、虚构、末日、异相各模式配置' },
