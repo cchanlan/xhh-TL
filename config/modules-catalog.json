@@ -156,10 +156,10 @@
         "shared_gs": "2.1.5",
         "shared_fonts": "2.1.0-0e53a82b3dea"
       },
-      "version": "2.1.7",
-      "package": "packages/abyss_team/2.1.7.xhmp",
-      "sha256": "110d7be88f2008c4f62d1388ba1111df2798ace014acc7160f6dfe58143a5965",
-      "bytes": 11056,
+      "version": "2.1.8",
+      "package": "packages/abyss_team/2.1.8.xhmp",
+      "sha256": "44794f6916e6ba78d8c1a078eda11783efce79ecb2aa48c44c33296d633f0d1a",
+      "bytes": 13913,
       "files": [
         {
           "path": "apps/abyssTeam.js",
@@ -168,13 +168,13 @@
         },
         {
           "path": "resources/abyss_team/abyss_team.css",
-          "size": 7857,
-          "sha256": "3cea2c003135ecd60f5c7e423c49d7e88008f02045b966db05ecead4b5cd2e72"
+          "size": 13907,
+          "sha256": "45a6dfbecfad174823b62c1ee3d6de255bacfab86351f1893df9bc2b7d6c5ba5"
         },
         {
           "path": "resources/abyss_team/abyss_team.html",
-          "size": 4116,
-          "sha256": "fa3de5be0cf8bc1036beca86ed09fb77b0509928af9375b645c4361d7295f339"
+          "size": 4904,
+          "sha256": "6654370dcc533f02c76eb4f238b99c79f57f973429cf1c2b097bfd6973718aa5"
         }
       ]
     },
@@ -3229,10 +3229,10 @@
         "shared_gs": "2.1.5",
         "shared_fonts": "2.1.0-0e53a82b3dea"
       },
-      "version": "2.1.7",
-      "package": "packages/gs_all_abyss/2.1.7.xhmp",
-      "sha256": "a7fc416e43f4bf0cec8b725c24a41c6f6fc324ce36bb669a69b7ba67c253c712",
-      "bytes": 25233,
+      "version": "2.1.8",
+      "package": "packages/gs_all_abyss/2.1.8.xhmp",
+      "sha256": "e7bf09a538bfb967598ec43329d995386fcbeb3efaa5d8ac0abb1a59506adb7f",
+      "bytes": 28949,
       "files": [
         {
           "path": "apps/gsAllAbyss.js",
@@ -3241,18 +3241,18 @@
         },
         {
           "path": "resources/gs_all_abyss/char-mcard.html",
-          "size": 1741,
-          "sha256": "fc2a13cecaca9c9024f812c38831bc78ef3d4e9b94029287f0d5e7e94b662118"
+          "size": 986,
+          "sha256": "073f10bfcee48b2a3729b3ce58be552f8b45b50a7590e992a4abfb8f81638de0"
         },
         {
           "path": "resources/gs_all_abyss/gs_all_abyss.css",
-          "size": 12662,
-          "sha256": "03c830464237cfa83ec1b163cd37353face0f188af6677b17e3dc3f2bd2593ae"
+          "size": 22095,
+          "sha256": "8d7f282a75cbc403b1ccc13e34b462451906ddf0456c3f28454bb0f8d207c685"
         },
         {
           "path": "resources/gs_all_abyss/gs_all_abyss.html",
-          "size": 11005,
-          "sha256": "ef9100720aba16abfdf9a584137058caceda89a2de16b4aabf042505f4c31a2e"
+          "size": 11852,
+          "sha256": "c6240f844a7baf863918445e777ea195931db57aaf10ebd5cc09d9d07f9a6b23"
         }
       ]
     },
@@ -3279,10 +3279,10 @@
         "shared_gs": "2.1.5",
         "shared_fonts": "2.1.0-0e53a82b3dea"
       },
-      "version": "2.1.7",
-      "package": "packages/hard_team/2.1.7.xhmp",
-      "sha256": "3e950adb8b746cd19f85c1f4ff095a57f7244c8305338893070fa4dd4440afdf",
-      "bytes": 10651,
+      "version": "2.1.8",
+      "package": "packages/hard_team/2.1.8.xhmp",
+      "sha256": "fd74ae607710ecc46b88bf5e08dc5547f20821a93385213ab60c790e331558af",
+      "bytes": 13761,
       "files": [
         {
           "path": "apps/hardTeam.js",
@@ -3291,13 +3291,13 @@
         },
         {
           "path": "resources/hard_team/hard_team.css",
-          "size": 7857,
-          "sha256": "3cea2c003135ecd60f5c7e423c49d7e88008f02045b966db05ecead4b5cd2e72"
+          "size": 13962,
+          "sha256": "b6169663eec34501ce198fef083faf1683c3ba0a12fa933cee1685cbfe73fefb"
         },
         {
           "path": "resources/hard_team/hard_team.html",
-          "size": 3351,
-          "sha256": "4bde9b4c42901059118734160076b440460367793aedead3c9741f2f3ac50158"
+          "size": 4139,
+          "sha256": "f11d8c6dbd8efcbf521719cc2e7fa365c18496c5ac37acaad5d6bc4690af5c6b"
         }
       ]
     },
@@ -3324,10 +3324,10 @@
         "shared_gs": "2.1.5",
         "shared_fonts": "2.1.0-0e53a82b3dea"
       },
-      "version": "2.1.7",
-      "package": "packages/hold_rate/2.1.7.xhmp",
-      "sha256": "eff759717bb054788516ab26b95c512e085bb368c837a8e1cb35b0eab0952840",
-      "bytes": 8585,
+      "version": "2.1.8",
+      "package": "packages/hold_rate/2.1.8.xhmp",
+      "sha256": "72607239811336a40169a1d5cc97e4ec6af140c14ae486f7619fc3b700cc2277",
+      "bytes": 11549,
       "files": [
         {
           "path": "apps/holdRate.js",
@@ -3336,13 +3336,13 @@
         },
         {
           "path": "resources/hold_rate/hold_rate.css",
-          "size": 7321,
-          "sha256": "c5643cd9f64ab22aa084c7d932bb089fe14f339b498a75e03cd4e461a4b2f5d0"
+          "size": 13627,
+          "sha256": "a53a709884c081379ea47e54601d241aef1e03706cd38fff31769ec3f6b21116"
         },
         {
           "path": "resources/hold_rate/hold_rate.html",
-          "size": 3784,
-          "sha256": "aad690e47f18d8f72c3b0d2de3556828c4b4fac9f30b8caada01a738b4009f4b"
+          "size": 4570,
+          "sha256": "b219e953471f811b92f606aaa14929361e97fe77d9ac194e0f44ddb9853a83e7"
         }
       ]
     },
@@ -3584,10 +3584,10 @@
         "shared_fonts": "2.1.0-0e53a82b3dea",
         "shared_versions": "2.1.0-0e6a650cb52b"
       },
-      "version": "2.1.7",
-      "package": "packages/role_combat/2.1.7.xhmp",
-      "sha256": "987b2c980d5acdbf08e4886a7f06fe80c17f629daa211ed55d7a08e1f1aff969",
-      "bytes": 27707,
+      "version": "2.1.8",
+      "package": "packages/role_combat/2.1.8.xhmp",
+      "sha256": "352e1371e429a5b30ef2f28cc5523b753e953c711fdfd1402b82458e0d541381",
+      "bytes": 31742,
       "files": [
         {
           "path": "apps/miniRoleCombat.js",
@@ -3601,23 +3601,23 @@
         },
         {
           "path": "resources/role_combat/mini_role_combat.css",
-          "size": 7855,
-          "sha256": "9b6a5a45c737588b42d9ccdb5a7ce330c91c72829536e98fa4bdb4a7ce9056db"
+          "size": 13200,
+          "sha256": "41baaaab41ab21d8c0a40d90ee80889a8ca3cc3c6992b3d9f5c332b8d34a6891"
         },
         {
           "path": "resources/role_combat/mini_role_combat.html",
-          "size": 5303,
-          "sha256": "2df165506ee900463aef353371ec794bdfcb0b4c44c35005eb173953ee61ac48"
+          "size": 5277,
+          "sha256": "8a5f6a528d42cf333ce5ac8f4015a82221f481ca59862f6a7a6629cd30cb0974"
         },
         {
           "path": "resources/role_combat/role_combat.css",
-          "size": 9790,
-          "sha256": "17b2e54efcbfa1a04c9ff88bef4544fc806e0d89598d4abe80302060f2cfd799"
+          "size": 16412,
+          "sha256": "c3888f27f506636564adfad94316800a2d4e6faf4b43234c2b7259560946d818"
         },
         {
           "path": "resources/role_combat/role_combat.html",
-          "size": 5221,
-          "sha256": "2479635b6eeec051d94ce0c932b11076211f2878b6098f797f22e9a4c9433ed0"
+          "size": 6009,
+          "sha256": "17caccd115c6563e80e2bf811a2419986ae95bb45f8a3134c501d03d0b908e53"
         }
       ]
     },
@@ -3678,10 +3678,10 @@
         "shared_account": "2.1.4",
         "shared_fonts": "2.1.0-0e53a82b3dea"
       },
-      "version": "2.1.6",
-      "package": "packages/sr_all_abyss/2.1.6.xhmp",
-      "sha256": "e1014ed55a342a9dc3d24b4d5f8cd71c19b8f98b78384ac5bd2a52df7a3581af",
-      "bytes": 2681445,
+      "version": "2.1.7",
+      "package": "packages/sr_all_abyss/2.1.7.xhmp",
+      "sha256": "1002675f1de18f003bbb0fc72762a183d41ab3660396438bde0d20410bbece66",
+      "bytes": 2684153,
       "files": [
         {
           "path": "apps/Abyss.js",
@@ -3695,13 +3695,13 @@
         },
         {
           "path": "resources/all-abyss-mobile.html",
-          "size": 6059,
-          "sha256": "84166472a8ee6ad87615c8ae1a20d6b03f1a16fa1536e9af278959f22355f8ed"
+          "size": 6240,
+          "sha256": "0f5ccfe6ea817bbf94c22d56631a0f29ec0b50509c452e8171b7138772c41d5e"
         },
         {
           "path": "resources/all-abyss.html",
-          "size": 7594,
-          "sha256": "d8a2a528a63eab498db7171bacf419101d8ad9a113f13c9cbd18f20746982364"
+          "size": 7864,
+          "sha256": "445e491cbe40c554df60e256961e14a938d58d5aa8e14aea96132d57cb9dc87d"
         },
         {
           "path": "resources/background.png",
@@ -3710,8 +3710,8 @@
         },
         {
           "path": "resources/sr_all_abyss.css",
-          "size": 9962,
-          "sha256": "003bc4971e11f7314741bedc0ae927e263b1aae1e8f6114206c25caac8f2aea6"
+          "size": 19276,
+          "sha256": "e791f918dcd467e1856af60a7746c6a60abc9b6214af1cca90bab3a4bd971a49"
         }
       ]
     },
@@ -3813,10 +3813,10 @@
         "shared_gs": "2.1.5",
         "shared_fonts": "2.1.0-0e53a82b3dea"
       },
-      "version": "2.1.6",
-      "package": "packages/team_damage/2.1.6.xhmp",
-      "sha256": "1a75200e4c69621035808d94eeb2e32b9161c9d6e29960b7c2256b6606541f34",
-      "bytes": 37728,
+      "version": "2.1.7",
+      "package": "packages/team_damage/2.1.7.xhmp",
+      "sha256": "76c514cf35aa51d256c1e3926654f6c7d099d95501db6291257ab656a556634c",
+      "bytes": 41428,
       "files": [
         {
           "path": "apps/teamDamage.js",
@@ -3825,18 +3825,18 @@
         },
         {
           "path": "resources/team_damage/team_damage.css",
-          "size": 7891,
-          "sha256": "43395371e15a31d498abc66d11cc15c507ba22d25b6065400e1d37606c775b80"
+          "size": 16215,
+          "sha256": "5692c9dacd9be46b0fedede73e650191c420a67836a2ea8ee79ebf75831687ec"
         },
         {
           "path": "resources/team_damage/team_damage.html",
-          "size": 5662,
-          "sha256": "c77035d1043cf98a66d403d7f4c4bff829fb70004a06078fc6ce8e43670bbe59"
+          "size": 6446,
+          "sha256": "98e631a4dd56832c93c8b043c49802f3ae4975af5f6f846c78a9e7883a183d44"
         },
         {
           "path": "resources/team_damage/team_damage_help.html",
-          "size": 2491,
-          "sha256": "3258d36eacc0ed2e271e8e4ade5194083889a6acc23fbc0f77f81d86d8f23c8a"
+          "size": 3275,
+          "sha256": "f8d8c55dac85cb05711ffba566a5eb793c9f36836e11ae2029a530e196ea580d"
         },
         {
           "path": "utils/teyvatDamage.js",
