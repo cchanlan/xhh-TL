@@ -4,7 +4,7 @@ import {isModuleEnabled,MODULES} from '../utils/modules.js'
 
 
 // 固定核心帮助素材白名单；不接受请求参数指定文件。卸载业务模块不影响图标。
-const iconFiles={"tl": "multi.webp", "waves": "ww-01.webp", "resin_push": "gs-resin.webp", "resin_timer": "active.webp", "auto_sign": "signin.webp", "redeem": "gs-丽莎.webp", "bbs_coin": "gs-七七.webp", "solver": "sr-花火.webp", "captcha": "mask.webp", "del_ck": "sr-镜流.webp", "tmp_clean": "sr-藿藿.webp", "gs_all_abyss": "gs-logo.webp", "abyss_team": "gs-枫原万叶.webp", "hard_team": "gs-钟离.webp", "hold_rate": "gs-纳西妲.webp", "team_damage": "gs-雷电将军.webp", "role_combat": "gs-芙宁娜.webp", "sr_all_abyss": "sr-logo.webp", "sr_gacha": "sr-砂金.webp", "nanoka": "sr-黑天鹅.webp", "assets_bg": "gs-甘雨.webp", "assets_zzz": "zzz-01.webp", "assets_waves": "ww-02.webp"}
+const iconFiles={"tl": "multi.webp", "waves": "ww-01.webp", "resin_push": "gs-resin.webp", "resin_timer": "active.webp", "auto_sign": "signin.webp", "redeem": "gs-丽莎.webp", "bbs_coin": "gs-七七.webp", "coin_shop": "spark.webp", "solver": "sr-花火.webp", "captcha": "mask.webp", "del_ck": "sr-镜流.webp", "tmp_clean": "sr-藿藿.webp", "gs_all_abyss": "gs-logo.webp", "abyss_team": "gs-枫原万叶.webp", "hard_team": "gs-钟离.webp", "hold_rate": "gs-纳西妲.webp", "team_damage": "gs-雷电将军.webp", "role_combat": "gs-芙宁娜.webp", "sr_all_abyss": "sr-logo.webp", "sr_gacha": "sr-砂金.webp", "nanoka": "sr-黑天鹅.webp", "assets_bg": "gs-甘雨.webp", "assets_zzz": "zzz-01.webp", "assets_waves": "ww-02.webp"}
 let iconCache
 function moduleIcons(){
  if(iconCache)return iconCache

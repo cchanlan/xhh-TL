@@ -391,7 +391,7 @@ export function buildHelpGroups() {
     },
     {
       group: '米游币任务',
-      desc: '社区做任务赚币 · 需 stoken',
+      desc: '社区任务赚币 · 个人商城兑换',
       color: 'gold',
       list: [
         {
@@ -417,6 +417,10 @@ export function buildHelpGroups() {
           module: 'bbs_coin',
           title: '#自动米游币列表',
           desc: '查看自己是否已开启每日自动米游币',
+        },
+        {
+          icon: 'spark.webp', module: 'coin_shop', title: '#米游币商城',
+          desc: '私聊打开个人商城：浏览、兑换、预约到点尝试；需本人UID和完整CK',
         },
       ],
     },
@@ -562,7 +566,7 @@ const SUB_HELP_WORDS = [
   { key: 'sr_gacha', word: '抽卡记录', group: '星铁 · 抽卡记录', icon: 'sr-卡芙卡.webp', desc: '更新、查看、导入小助手与星穹工坊记录' },
   { key: 'redeem', word: '兑换码', group: '兑换码 · 国服三游戏', icon: 'gs-丽莎.webp', desc: '原神 / 星铁 / 绝区零兑换码与自动订阅' },
   { key: 'sign', word: '签到', group: '米游社签到', icon: 'signin.webp', desc: '四游戏签到、自动签到与签到列表' },
-  { key: 'bbs_coin', word: '米游币', group: '米游币任务', icon: 'gs-艾尔海森.webp', desc: '自动做任务、立即执行、查余额与订阅状态' },
+  { key: 'bbs_coin', word: '米游币', group: '米游币任务', icon: 'gs-艾尔海森.webp', desc: '社区任务、余额、个人商城与兑换预约' },
   { key: 'gs_version', word: '原神版本', group: '原神 · 版本配置', icon: 'gs-雷电将军.webp', desc: '版本深渊、剧诗、危战配置与期数回看' },
   { key: 'sr_version', word: '星铁版本', group: '星铁 · 版本配置', icon: 'sr-景元.webp', desc: '混沌、虚构、末日、异相各模式配置' },
 ].map((item) => ({ ...item, reg: new RegExp(`^\\s*#?${item.word}帮助\\s*$`) }))

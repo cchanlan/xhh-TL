@@ -23,6 +23,7 @@ export const MODULES = {
   solver: { key: 'solver_deploy_enable', label: '过码服务部署' },
   captcha: { key: 'captcha_notice_enable', label: '撞码自动处理' },
   bbs_coin: { key: 'bbs_coin_enable', label: '米游币社区任务' },
+  coin_shop: { key: 'coin_shop_enable', label: '米游币商城' },
   gs_all_abyss: { key: 'gs_all_abyss', label: '原神全部深渊' },
   abyss_team: { key: 'abyss_team', label: '深渊配队' },
   hard_team: { key: 'hard_team', label: '危战配队' },

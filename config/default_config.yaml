@@ -221,3 +221,14 @@ download_threads: 3
 expedition_push_enable: true
 # 未到期或尚未派出时的接口同步间隔，3～60 分钟；已知到点时间每分钟检查
 expedition_push_poll_minutes: 10
+
+# 米游币商城：复用宿主现有 HTTP 服务（JiuLi 默认2536），不另开端口
+coin_shop_enable: true
+# 留空沿用 Bot.url；反向代理时填写同一服务的可访问地址，路径自动使用 /xhh-shop/
+coin_shop_public_url: ""
+# 单个用户最多保留多少个待执行预约
+coin_shop_max_plans: 20
+# 到点后最多尝试次数（仅官方明确未兑换且允许重试时），1～8
+coin_shop_attempts: 5
+# 重试间隔毫秒，500～5000；验证码、限流、结果不明会停止
+coin_shop_retry_ms: 1000

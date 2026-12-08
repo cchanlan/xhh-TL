@@ -2897,6 +2897,99 @@
       ]
     },
     {
+      "id": "coin_shop",
+      "label": "米游币商城",
+      "description": "私聊打开个人商城，浏览商品、兑换与预约到点尝试。",
+      "coreApi": 2,
+      "dependencies": [
+        "shared_account"
+      ],
+      "entries": [
+        {
+          "path": "apps/coinShop.js",
+          "export": "coinShop"
+        }
+      ],
+      "internal": false,
+      "requiresMiao": false,
+      "minCoreVersion": "2.1.5",
+      "minNodeVersion": "18.17.0",
+      "dependencyVersions": {
+        "shared_account": "2.1.4"
+      },
+      "version": "2.1.3",
+      "package": "packages/coin_shop/2.1.3.xhmp",
+      "sha256": "52cdc2381b3291339f367c0d4123458e3277608ad941f720a2cefd602298ccc7",
+      "bytes": 66815,
+      "files": [
+        {
+          "path": "apps/coinShop.js",
+          "size": 1346,
+          "sha256": "63927697103374d2b1f4842ca11aaa7311c0ee10d7366512403553a5bf5edeab"
+        },
+        {
+          "path": "resources/coin_shop/app.js",
+          "size": 13169,
+          "sha256": "e5314d0d237ec09fbc4830525d315248ab1103e156db02f024939c12e952f09a"
+        },
+        {
+          "path": "resources/coin_shop/index.html",
+          "size": 3513,
+          "sha256": "838771ad647945cb6f5fbb8219da9b40b637a724ca144f741f079342257cb177"
+        },
+        {
+          "path": "resources/coin_shop/mys-logo.webp",
+          "size": 7406,
+          "sha256": "9680e72f149cb780ced3b3804fc6e50f093b5fcd99d87a339b7c2d55d9ae7de4"
+        },
+        {
+          "path": "resources/coin_shop/mys-mascot.png",
+          "size": 21045,
+          "sha256": "276414012e54995636eea537ba95ea2dcd5b30b64e43bb7fbd5f3eb40ccff46c"
+        },
+        {
+          "path": "resources/coin_shop/style.css",
+          "size": 12960,
+          "sha256": "c3369fc2d864d19c700daa11faec3c8d96bfa7ad7aa98ebf033d89a4ec15768c"
+        },
+        {
+          "path": "utils/coinShopAccounts.js",
+          "size": 1784,
+          "sha256": "da92771bf50cc388e47aad3d951f54236246150886dee9683eced97610a55133"
+        },
+        {
+          "path": "utils/coinShopBinding.js",
+          "size": 1338,
+          "sha256": "f59f8dab76546d587e00dc7052d492360f1c9273823e8b6b41c5adaeebfb898a"
+        },
+        {
+          "path": "utils/coinShopClient.js",
+          "size": 8475,
+          "sha256": "6d83d2245d310526747ed4747f4a8e06c4c8f5445defe936751f6e63f31f4436"
+        },
+        {
+          "path": "utils/coinShopRuntime.js",
+          "size": 4051,
+          "sha256": "bc23832f13412fa96ebc551fd6486047c2516f909e7fb84b3282603800e00378"
+        },
+        {
+          "path": "utils/coinShopService.js",
+          "size": 16070,
+          "sha256": "247274775a94fe5a17219a5350024c26995df2d20288e2c764a10ec39e7c82e8"
+        },
+        {
+          "path": "utils/coinShopStore.js",
+          "size": 4706,
+          "sha256": "4c061efd09e28c495a6783b8cde9cd99bf6ae39329947e0723a5cb0ec0456ad0"
+        },
+        {
+          "path": "utils/coinShopWeb.js",
+          "size": 7056,
+          "sha256": "536eb8ac975669e0b0b3871c5498065ec342aff881617eae80c35720c0bf8dee"
+        }
+      ]
+    },
+    {
       "id": "del_ck",
       "label": "删除 CK 对账",
       "description": "删除账号时记录残留凭证，避免已删账号被重新识别。",
