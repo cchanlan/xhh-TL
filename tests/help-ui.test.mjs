@@ -13,12 +13,13 @@ test('帮助图内联与外部CSS保持一致，避免缓存路径产生两套�
   assert.ok(inline);assert.equal(inline[1].trim(),css.trim());
   assert.ok(html.includes('href="{{ppath}}help/help.css"'));
 });
-test('帮助图采用二次元清透配色、看板娘徽章与分色模块主题',()=>{
-  for(const value of ['--page: #fcf4f9','--ink: #27203d','--accent: #e03e70','--paper: rgba(255, 252, 254, .89)'])assert.ok(css.includes(value),value);
+test('帮助图采用二次元手账配色、看板娘立绘与原神/星铁游戏元素主题',()=>{
+  for(const value of ['--page: #fff6f8','--ink: #231836','--accent: #e83270','--paper: rgba(255, 251, 253, .95)'])assert.ok(css.includes(value),value);
   assert.match(css,/\.hp-paper\s*\{[^}]*background:\s*var\(--paper\)/);
   assert.match(css,/\.hp-group\s*\{[^}]*background:\s*var\(--g-panel\)/);
-  assert.ok(html.includes('{{ppath}}icon.png'));
+  for(const value of ['{{ppath}}icon.png','{{ppath}}help/icons/spark.webp','{{ppath}}help/icons/gs-logo.webp','{{ppath}}help/icons/gs-resin.webp','{{ppath}}help/icons/sr-logo.webp','{{ppath}}help/icons/sr-trailblaze.webp','hp-gs-elements','hp-sr-ticket','hp-game-pill'])assert.ok(html.includes(value),value);
   for(const theme of ['theme-blue','theme-cyan','theme-purple','theme-orange','theme-pink','theme-gold','theme-gray'])assert.ok(css.includes(`.hp-page.${theme}`),theme);
+  for(const game of ['game-gs','game-sr'])assert.ok(css.includes(`.hp-page.${game}`),game);
 });
 test('总览与子帮助都按两列呈现，列内容可以自然缩放换行',()=>{
   assert.match(css,/\.hp-list\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/);
