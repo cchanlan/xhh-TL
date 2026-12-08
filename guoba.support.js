@@ -473,20 +473,16 @@ export function supportGuoba() {
         { component: 'SOFT_GROUP_BEGIN', ifShow: false, label: '签到与兑换' },
         {
           field: 'auto_sign_enable',
-          label: '启用自动签到',
-          bottomHelpMessage:
-            '支持原神、星铁、绝区零、星布谷地。群内发送 #星布谷地签到 立即签到，#星布谷地自动签到 开启每日签到，#星布谷地自动签到关闭 停用，#签到列表 查看订阅；其他游戏同理。遇验证码会调用已配置的自动验证服务，未完成验证会明确回报失败。',
+          label: '启用米游社签到',
+          bottomHelpMessage: '支持原神、星铁、绝区零、星布谷地。群内发送 #全部签到：群友签到本人全部角色，主人签到 bot 全部 CK 角色；主人 #开启自动签到 / #关闭自动签到 管理全量计划。个人仍可发送 #原神签到 等手动指令，旧个人自动订阅已取消。',
           component: 'Switch'
         },
         {
           field: 'auto_sign_cron',
-          label: '自动签到 cron',
-          bottomHelpMessage:
-            '标准 5 段 cron（分 时 日 月 周）。默认每天 0:23：23 0 * * *。避开整点风控高峰',
+          label: '全部账号自动签到 cron',
+          bottomHelpMessage: '主人 #开启自动签到 后生效。默认每天 02:00：0 2 * * *，按机器人服务器时区执行；汇总发到开启时的群。',
           component: 'Input',
-          componentProps: {
-            placeholder: '23 0 * * *'
-          }
+          componentProps: { placeholder: '0 2 * * *' }
         },
         {
           field: 'auto_sign_theme',
@@ -514,17 +510,17 @@ export function supportGuoba() {
           field: 'bbs_coin_enable',
           label: '启用米游币任务',
           bottomHelpMessage:
-            '与本页的「自动签到」是两回事：签到领原石走游戏 UID+cookie_token；米游币是社区任务（版块签到即拿满）赚币，走米游社账号+stoken。用户 opt-in：发 #开启自动米游币 后才纳入。指令：#米游币签到（立即跑）/ #米游币余额（查余额）/ #关闭自动米游币 / #自动米游币列表。⚠️ 需要 stoken（#扫码登录才有），普通 CK 做不了',
+            '与本页的「自动签到」是两回事：签到领原石走游戏 UID+cookie_token；米游币是社区任务（版块签到即拿满）赚币，走米游社账号+stoken。主人 #开启全部米游币签到 / #关闭全部米游币签到 统一管理 bot 全部存活账号，旧个人订阅已移除。#米游币签到 个人立即执行，#米游币余额 查本人余额，#自动米游币列表 查全量计划。普通 CK 缺少 stoken 的账号会明确计失败，需要本人扫码登录',
           component: 'Switch'
         },
         {
           field: 'bbs_coin_cron',
           label: '米游币任务 cron',
           bottomHelpMessage:
-            '标准 5 段 cron（分 时 日 月 周）。默认每天 0:50：50 0 * * *。已过米游社每日 0 点刷新，且与自动签到的 00:23 错开，避免同时段风控叠加',
+            '标准 5 段 cron（分 时 日 月 周）。默认每天 02:00：0 2 * * *，按服务器时区执行；与游戏签到共用队列依次处理，汇总发到开启时的群',
           component: 'Input',
           componentProps: {
-            placeholder: '50 0 * * *'
+            placeholder: '0 2 * * *'
           }
         },
         {

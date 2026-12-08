@@ -355,30 +355,16 @@ export function buildHelpGroups() {
       desc: '原神 / 星铁 / 绝区零 / 星布谷地 · 需登录',
       color: 'orange',
       list: [
+        { icon: 'signin.webp', module: 'auto_sign', title: '#全部签到',
+          desc: '群友：签到本人全部游戏角色；主人：签到 bot 全部账号；同账号、同角色自动去重' },
+        { icon: 'signin.webp', module: 'auto_sign', title: '#开启自动签到 / #关闭自动签到',
+          desc: '仅主人：开启或关闭全部账号每日签到，默认凌晨 2 点开始，汇总发到开启时的群' },
         {
           icon: 'gs-迪卢克.webp',
           module: 'auto_sign',
-          // 标题列全三游戏（与「#开启/关闭 …体力」那条同一写法）；星铁别名多，desc 里补上
-          title: '#原神/星铁/绝区零签到',
-          desc: '立即签到；原神可写 yuanshen / ys，星铁可写 崩铁 / 星穹铁道 / xt，绝区零可写 zzz',
-        },
-        {
-          icon: 'gs-温迪.webp',
-          module: 'auto_sign',
-          title: '#原神/星铁/绝区零自动签到',
-          desc: '游戏别名同签到；可加「开启 / 开 / 打开」启用，「关闭 / 关 / 取消 / 停止」停用',
-        },
-        {
-          icon: 'signin.webp',
-          module: 'auto_sign',
-          title: '#星布谷地签到',
-          desc: '立即签到；也可写 星布 / 谷地 / hyg / planet，自动读取已登录米游社账号的角色',
-        },
-        {
-          icon: 'signin.webp',
-          module: 'auto_sign',
-          title: '#星布谷地自动签到',
-          desc: '别名同上；可加「开启 / 开 / 打开」启用，「关闭 / 关 / 取消 / 停止」停用；遇验证码自动尝试验证',
+          // 四游戏手动签到合并展示，完整别名放在说明。
+          title: '#原神/星铁/绝区零/星布谷地签到',
+          desc: '立即签到；别名：原神 yuanshen / ys；星铁 崩铁 / 星穹铁道 / xt；绝区零 zzz；星布谷地 星布 / 谷地 / hyg / planet',
         },
         {
           icon: 'gs-七七.webp',
@@ -397,14 +383,14 @@ export function buildHelpGroups() {
         {
           icon: 'active.webp',
           module: 'bbs_coin',
-          title: '#开启自动米游币',
-          desc: '开启每日自动做任务；停用发 #关闭自动米游币',
+          title: '#开启全部米游币签到',
+          desc: '仅主人：每天凌晨 2 点签到 bot 全部账号；停用发 #关闭全部米游币签到',
         },
         {
           icon: 'gs-艾尔海森.webp',
           module: 'bbs_coin',
           title: '#米游币签到',
-          desc: '立即跑一次：任一版块签到即拿满',
+          desc: '个人签到：立即处理本人全部米游社账号',
         },
         {
           icon: 'gs-流浪者.webp',
@@ -416,7 +402,7 @@ export function buildHelpGroups() {
           icon: 'sr-大黑塔.webp',
           module: 'bbs_coin',
           title: '#自动米游币列表',
-          desc: '查看自己是否已开启每日自动米游币',
+          desc: '#自动米游币列表 / #自动米游币状态；查看全量计划、执行时间和汇总群',
         },
         {
           icon: 'spark.webp', module: 'coin_shop', title: '#米游币商城',
@@ -565,7 +551,7 @@ const SUB_HELP_WORDS = [
   { key: 'sr_abyss', word: '星铁深渊', group: '星铁 · 全部深渊', icon: 'sr-黄泉.webp', desc: '混沌 / 虚构 / 末日 / 异相四模式合一' },
   { key: 'sr_gacha', word: '抽卡记录', group: '星铁 · 抽卡记录', icon: 'sr-卡芙卡.webp', desc: '更新、查看、导入小助手与星穹工坊记录' },
   { key: 'redeem', word: '兑换码', group: '兑换码 · 国服三游戏', icon: 'gs-丽莎.webp', desc: '原神 / 星铁 / 绝区零兑换码与自动订阅' },
-  { key: 'sign', word: '签到', group: '米游社签到', icon: 'signin.webp', desc: '四游戏签到、自动签到与签到列表' },
+  { key: 'sign', word: '签到', group: '米游社签到', icon: 'signin.webp', desc: '个人手动签到、全部账号自动签到与状态' },
   { key: 'bbs_coin', word: '米游币', group: '米游币任务', icon: 'gs-艾尔海森.webp', desc: '社区任务、余额、个人商城与兑换预约' },
   { key: 'gs_version', word: '原神版本', group: '原神 · 版本配置', icon: 'gs-雷电将军.webp', desc: '版本深渊、剧诗、危战配置与期数回看' },
   { key: 'sr_version', word: '星铁版本', group: '星铁 · 版本配置', icon: 'sr-景元.webp', desc: '混沌、虚构、末日、异相各模式配置' },

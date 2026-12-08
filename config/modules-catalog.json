@@ -2741,11 +2741,12 @@
     {
       "id": "auto_sign",
       "label": "米游社自动签到",
-      "description": "原神、星铁、绝区零、星布谷地手动签到与每日自动签到。",
+      "description": "四游戏个人签到与全部 CK 角色签到，主人可开启每日凌晨 2 点全量自动签到。",
       "coreApi": 2,
       "dependencies": [
         "shared_account",
-        "shared_fonts"
+        "shared_fonts",
+        "shared_sqlite"
       ],
       "entries": [
         {
@@ -2759,17 +2760,18 @@
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {
         "shared_account": "2.1.4",
-        "shared_fonts": "2.1.0-0e53a82b3dea"
+        "shared_fonts": "2.1.0-0e53a82b3dea",
+        "shared_sqlite": "2.1.0-b965389ca310"
       },
-      "version": "2.1.5",
-      "package": "packages/auto_sign/2.1.5.xhmp",
-      "sha256": "6314557bca4500cf720faf85ccf8ce808649bcaa8c22898075886364d546ef5c",
-      "bytes": 101994,
+      "version": "2.1.9",
+      "package": "packages/auto_sign/2.1.9.xhmp",
+      "sha256": "808909f7a1b675817f7f6a1c11c038f5ea2cf188f86cf7ba21a758607381f3fa",
+      "bytes": 104350,
       "files": [
         {
           "path": "apps/autoSign.js",
-          "size": 20436,
-          "sha256": "59626bb40b8ba8ea7f310566ad2a43fd66321784689e0fe1fcc6af03cef4dd1c"
+          "size": 20762,
+          "sha256": "6e6d630e3122df0b6e719b55ffb16a0634011592e7a41ca9b090c6aa10e0b417"
         },
         {
           "path": "resources/auto_sign/auto_sign.html",
@@ -2782,14 +2784,19 @@
           "sha256": "c6dbfa3a330dac6153301b2a083abab2b539674b46ca8bc22b4f320c68c5ffaa"
         },
         {
+          "path": "utils/allSignAccounts.js",
+          "size": 3815,
+          "sha256": "2f4a09593479dbb6f7038855076b4e7cc2e4ce8a44936959dc99a48e1dbe43d7"
+        },
+        {
           "path": "utils/hygAccounts.js",
           "size": 3345,
           "sha256": "84f3c9dc02adf86956c25fcd754dc91c156071fdc56c221852f51f24204f24ae"
         },
         {
           "path": "utils/signClient.js",
-          "size": 13237,
-          "sha256": "78190ab1384f9ad98aac744ac463643bc8ed4e4d4d72c36a8b67f7157278aa28"
+          "size": 13334,
+          "sha256": "c61f67ba452c100ce922c2ffc6cab273aaa57984666b6442318d787b2d9bad65"
         }
       ]
     },
@@ -2841,15 +2848,15 @@
         "shared_sqlite": "2.1.0-b965389ca310",
         "shared_fonts": "2.1.0-0e53a82b3dea"
       },
-      "version": "2.1.4",
-      "package": "packages/bbs_coin/2.1.4.xhmp",
-      "sha256": "5df62d18fe29f66b2821821a26f7574dfbc907ffd9e9918f3cb2d88e61ff28c6",
-      "bytes": 32698,
+      "version": "2.1.5",
+      "package": "packages/bbs_coin/2.1.5.xhmp",
+      "sha256": "639debc3128499b306414220274d56016a315587bd5bf5106ec04f4f6efa4862",
+      "bytes": 33174,
       "files": [
         {
           "path": "apps/autoBbsCoin.js",
-          "size": 19830,
-          "sha256": "965ba38d46937a14a85c5cb7547b9400eab496a6eef4e0b41ed33ba99ccff42d"
+          "size": 19559,
+          "sha256": "deb41af8f5f2087f38f4c7b65fcf1ef9081e4a5f963519aebd728bd3bf48fa3b"
         },
         {
           "path": "resources/bbs_coin/bbs_coin.html",
@@ -2858,8 +2865,8 @@
         },
         {
           "path": "utils/bbsCoinClient.js",
-          "size": 32730,
-          "sha256": "52734492164db92dc77984c179c1d993a4137e847cdb1aa2b9ed52737f35d0ff"
+          "size": 33825,
+          "sha256": "72c6d9393b2a71a0a1a7f9d5b749730acd5feced5a2f9862fd784c7ab32392d9"
         }
       ]
     },
