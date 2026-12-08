@@ -2924,10 +2924,10 @@
       "dependencyVersions": {
         "shared_account": "2.1.4"
       },
-      "version": "2.1.3",
-      "package": "packages/coin_shop/2.1.3.xhmp",
-      "sha256": "52cdc2381b3291339f367c0d4123458e3277608ad941f720a2cefd602298ccc7",
-      "bytes": 66815,
+      "version": "2.1.7",
+      "package": "packages/coin_shop/2.1.7.xhmp",
+      "sha256": "b73ff9981e2c0304faba911360442dcd067873a32b9e6f0c62df39840da5e8e8",
+      "bytes": 68544,
       "files": [
         {
           "path": "apps/coinShop.js",
@@ -2936,13 +2936,13 @@
         },
         {
           "path": "resources/coin_shop/app.js",
-          "size": 13169,
-          "sha256": "e5314d0d237ec09fbc4830525d315248ab1103e156db02f024939c12e952f09a"
+          "size": 14835,
+          "sha256": "d7ab7e6a45bd18d17eda9624fee9ac41217233a772fc9093f5a47e3e9a8f724d"
         },
         {
           "path": "resources/coin_shop/index.html",
-          "size": 3513,
-          "sha256": "838771ad647945cb6f5fbb8219da9b40b637a724ca144f741f079342257cb177"
+          "size": 3999,
+          "sha256": "d44a1d5d0d967058e067ae8b6bba854a69ff0e20af2d47385472c4f3d110ce00"
         },
         {
           "path": "resources/coin_shop/mys-logo.webp",
@@ -2956,8 +2956,8 @@
         },
         {
           "path": "resources/coin_shop/style.css",
-          "size": 12960,
-          "sha256": "c3369fc2d864d19c700daa11faec3c8d96bfa7ad7aa98ebf033d89a4ec15768c"
+          "size": 13881,
+          "sha256": "92adcb2fee4cc01406e38fd50c3cc2ba150d768cd84d54f4157cb1e51a394b94"
         },
         {
           "path": "utils/coinShopAccounts.js",
@@ -2971,8 +2971,8 @@
         },
         {
           "path": "utils/coinShopClient.js",
-          "size": 8475,
-          "sha256": "6d83d2245d310526747ed4747f4a8e06c4c8f5445defe936751f6e63f31f4436"
+          "size": 9099,
+          "sha256": "08af6b448acd1f950d82ee96084878529245a05b7b074f2641ebd140d7a5ea5e"
         },
         {
           "path": "utils/coinShopRuntime.js",
@@ -2981,8 +2981,8 @@
         },
         {
           "path": "utils/coinShopService.js",
-          "size": 16070,
-          "sha256": "247274775a94fe5a17219a5350024c26995df2d20288e2c764a10ec39e7c82e8"
+          "size": 16334,
+          "sha256": "39e30498cac05e59df6ba9d9ca1154c7a5afb4189738f12a20d908bc70599d4d"
         },
         {
           "path": "utils/coinShopStore.js",
