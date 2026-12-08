@@ -31,6 +31,7 @@ logs/
 !/utils/modules.js
 !/utils/pluginConfig.js
 !/utils/render.js
+!/utils/renderPaths.js
 !/utils/renderImage.js
 !/utils/replyHelper.js
 /resources/*

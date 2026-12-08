@@ -29,13 +29,9 @@
 import { config, getRenderScaleValue, getRenderScaleStyle, getImageFormat } from './pluginConfig.js'
 import { extractRenderBuffer, encodeImage, hasSharp } from './renderImage.js'
 import { replyQuote, replyForward } from './replyHelper.js'
+import { resolveRenderPaths } from './renderPaths.js'
 
 const PLUGIN = 'xhh-TL'
-
-/** 模板里拼资源路径用的相对前缀；渲染产物固定落在 temp/html/<plugin>/<单段路径>/ 下，深度恒定 */
-function resPrefix(plugin) {
-  return `../../../../plugins/${plugin}/resources/`
-}
 
 /**
  * 渲染模板并出图。
@@ -48,7 +44,7 @@ function resPrefix(plugin) {
  * @param {string} opts.tplFile    模板 html 绝对路径（可与 tpl 不同名，如 gachaLog/allLog.html）
  * @param {string} [opts.saveId]   产物文件名，默认取 tpl
  * @param {number} [opts.baseScale] 模板基准倍率，默认 1
- * @param {string} [opts.ppath]    资源前缀，默认按 plugin 推导
+ * @param {string} [opts.ppath]    资源前缀，默认按实际安装目录推导
  * @param {'png'|'jpeg'|'webp'} [opts.imgType] **渲染器**出图类型，默认 png。
  *        这里**不要**传配置项 —— 想改发出去的格式改配置 `img_type`，
  *        这个参数只留给「必须让渲染器直接出某种格式」的特殊场景。
@@ -80,7 +76,6 @@ export async function renderTpl(e, {
   const cfg = config()
   const scalePx = getRenderScaleValue(cfg, baseScale)
   const scaleStyle = getRenderScaleStyle(cfg, baseScale)
-  const resPath = ppath || resPrefix(plugin)
 
   // 目标格式：显式传的优先，否则读「输出图片类型」配置
   const target = format || getImageFormat()
@@ -98,6 +93,7 @@ export async function renderTpl(e, {
   const renderAs = (canEncode || outFormat === 'png') ? 'png' : 'jpeg'
 
   try {
+    const resolved = resolveRenderPaths({ tpl, tplFile, ppath: data.ppath || ppath })
     const result = await e.runtime.render(plugin, tpl, data, {
       retType: 'base64',
       imgType: renderAs,
@@ -109,8 +105,7 @@ export async function renderTpl(e, {
           // rem 模板：置空，避免 defaultLayout 在 rem 之上再叠一层 transform（双重缩放）
           // transform 模板：注入 `style=transform:scale(x)`
           sys: { ...(d.sys || {}), scale: rem ? '' : scaleStyle },
-          ppath: d.ppath || resPath,
-          tplFile: tplFile || d.tplFile,
+          ...resolved,
           saveId: saveId || d.saveId || tpl,
         }
       },

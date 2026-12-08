@@ -83,7 +83,7 @@ export function getModuleSource(directory = root) {
 }
 const CORE_FILES = new Set([
   'utils/moduleStore.js', 'utils/moduleManager.js', 'utils/moduleCatalog.js',
-  'utils/modules.js', 'utils/pluginConfig.js', 'utils/render.js', 'utils/renderImage.js',
+  'utils/modules.js', 'utils/pluginConfig.js', 'utils/render.js', 'utils/renderPaths.js', 'utils/renderImage.js',
   'utils/replyHelper.js', 'utils/delivery.js', 'utils/taskLifecycle.js', 'utils/moduleOptional.js', 'apps/help.js', 'apps/manage.js',
 ].map(name=>name.toLowerCase()))
 
