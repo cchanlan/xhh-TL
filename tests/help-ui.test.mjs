@@ -13,14 +13,16 @@ test('帮助图内联与外部CSS保持一致，避免缓存路径产生两套�
   assert.ok(inline);assert.equal(inline[1].trim(),css.trim());
   assert.ok(html.includes('href="{{ppath}}help/help.css"'));
 });
-test('帮助图采用近白外层、浅蓝灰模块，与已验收手册配色一致',()=>{
-  for(const value of ['--page: #f7f9fb','--ink: #142b36','--accent: #124858','--paper: rgba(255,255,255,.98)','--panel: rgba(235,241,247,.92)'])assert.ok(css.includes(value),value);
+test('帮助图采用二次元清透配色、看板娘徽章与分色模块主题',()=>{
+  for(const value of ['--page: #fcf4f9','--ink: #27203d','--accent: #e03e70','--paper: rgba(255, 252, 254, .89)'])assert.ok(css.includes(value),value);
   assert.match(css,/\.hp-paper\s*\{[^}]*background:\s*var\(--paper\)/);
-  assert.match(css,/\.hp-group\s*\{[^}]*background:\s*var\(--panel\)/);
+  assert.match(css,/\.hp-group\s*\{[^}]*background:\s*var\(--g-panel\)/);
+  assert.ok(html.includes('{{ppath}}icon.png'));
+  for(const theme of ['theme-blue','theme-cyan','theme-purple','theme-orange','theme-pink','theme-gold','theme-gray'])assert.ok(css.includes(`.hp-page.${theme}`),theme);
 });
 test('总览与子帮助都按两列呈现，列内容可以自然缩放换行',()=>{
-  assert.match(css,/\.hp-list\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,1fr\)\)/);
-  assert.match(css,/\.hp-module-index \.hp-list\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,1fr\)\)/);
+  assert.match(css,/\.hp-list\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/);
+  assert.match(css,/\.hp-module-index \.hp-list\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/);
   assert.ok(html.includes("g.group === '功能模块'"));
 });
 test('完整遍历原始帮助分组与条目，不在模板截断或重新筛选业务',()=>{
@@ -31,8 +33,9 @@ test('保留单双图标及无图标兜底，资源路径不绑定特定机器',
   for(const value of ['{{if item.icon2Src}}','{{else if item.iconSrc}}','{{ppath}}{{item.iconSrc}}','{{ppath}}{{item.icon2Src}}','<span class="hp-icon"></span>'])assert.ok(html.includes(value),value);
   assert.doesNotMatch(css+html,/(?:file:\/\/\/root\/|C:\\Users\\|192\.168\.)/);
 });
-test('保留当前背景素材入口，未安装背景时使用浅色底',()=>{
+test('保留当前背景素材入口，未安装背景时使用内置二次元浅色底',()=>{
   assert.ok(html.includes('{{if bgImage}}style="--hp-bg:'));
+  assert.ok(html.includes('{{if bgImage}} has-bg{{/if}}'));
   assert.ok(css.includes('var(--hp-bg, none) center/cover no-repeat'));
   assert.ok(css.includes('background: var(--page)'));
 });
@@ -46,11 +49,10 @@ test('字体通过资源前缀加载并沿用rem倍率，不缩小指令和说�
   assert.ok(html.includes('font-size: {{scalePx}}px'));
   assert.match(css,/\.hp-cmd\s*\{[^}]*font-size:\s*15rem/);
   assert.match(css,/\.hp-desc\s*\{[^}]*font-size:\s*13rem/);
-  assert.match(css,/\.hp-title\s*\{[^}]*line-height:\s*1\.6/);
+  assert.match(css,/\.hp-title\s*\{[^}]*line-height:\s*1\.4/);
 });
-test('移除暗色光晕、阴影、模糊和文本省略，长指令完整换行',()=>{
-  assert.doesNotMatch(css,/box-shadow|backdrop-filter|linear-gradient|radial-gradient|text-overflow|line-clamp|white-space:\s*nowrap/);
-  assert.doesNotMatch(html,/class="hp-glow/);
+test('不截断文本且禁止文本省略，长指令完整换行',()=>{
+  assert.doesNotMatch(css,/text-overflow|line-clamp|white-space:\s*nowrap/);
   for(const selector of ['hp-title','hp-cmd','hp-desc','hp-note'])assert.match(css,new RegExp('\\.'+selector+'\\s*\\{[^}]*overflow-wrap:\\s*anywhere'));
 });
 test('业务安装/启用/加载过滤仍由同一帮助入口处理，主子图共用模板',()=>{
