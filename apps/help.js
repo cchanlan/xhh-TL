@@ -588,7 +588,7 @@ export function buildHelpIndex(groups) {
       rest.push(g)
       continue
     }
-    entries.push({ icon: entry.icon, icon2: entry.icon2, title: `#${entry.word}帮助`, desc: entry.desc })
+    entries.push({ icon: entry.icon, icon2: entry.icon2, title: `#${entry.word}帮助`, desc: entry.desc, color: g.color })
   }
   return entries.length
     ? [{ group: '功能模块', desc: '点入口看该模块的全部指令', color: 'blue', list: entries }, ...rest]
