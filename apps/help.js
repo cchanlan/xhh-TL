@@ -355,9 +355,9 @@ export function buildHelpGroups() {
       desc: '原神 / 星铁 / 绝区零 / 星布谷地 · 需登录',
       color: 'orange',
       list: [
-        { icon: 'signin.webp', module: 'auto_sign', title: '#全部签到',
-          desc: '群友：签到本人全部游戏角色；主人：签到 bot 全部账号；同账号、同角色自动去重' },
-        { icon: 'signin.webp', module: 'auto_sign', title: '#开启自动签到 / #关闭自动签到',
+        { icon: 'signin.webp', module: 'auto_sign', title: '#全部游戏签到',
+          desc: '群友：签到本人全部游戏角色；主人：签到 bot 全部账号；同账号、同角色自动去重；无 CK 跳过，失效先刷新，仍失效清除 CK' },
+        { icon: 'signin.webp', module: 'auto_sign', title: '#开启全部游戏签到 / #关闭全部游戏签到',
           desc: '仅主人：开启或关闭全部账号每日签到，默认凌晨 2 点开始，汇总发到开启时的群' },
         {
           icon: 'gs-迪卢克.webp',
@@ -390,7 +390,7 @@ export function buildHelpGroups() {
           icon: 'gs-艾尔海森.webp',
           module: 'bbs_coin',
           title: '#米游币签到',
-          desc: '个人签到：立即处理本人全部米游社账号',
+          desc: '个人签到：处理本人有 CK 的账号；失效先刷新，仍失效清除 CK',
         },
         {
           icon: 'gs-流浪者.webp',

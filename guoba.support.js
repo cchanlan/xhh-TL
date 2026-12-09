@@ -474,13 +474,13 @@ export function supportGuoba() {
         {
           field: 'auto_sign_enable',
           label: '启用米游社签到',
-          bottomHelpMessage: '支持原神、星铁、绝区零、星布谷地。群内发送 #全部签到：群友签到本人全部角色，主人签到 bot 全部 CK 角色；主人 #开启自动签到 / #关闭自动签到 管理全量计划。个人仍可发送 #原神签到 等手动指令，旧个人自动订阅已取消。',
+          bottomHelpMessage: '支持原神、星铁、绝区零、星布谷地。群内发送 #全部游戏签到：群友签到本人全部角色，主人签到 bot 全部 CK 角色；主人 #开启全部游戏签到 / #关闭全部游戏签到 管理全量计划。个人仍可发送 #原神签到 等手动指令，旧个人自动订阅已取消。',
           component: 'Switch'
         },
         {
           field: 'auto_sign_cron',
           label: '全部账号自动签到 cron',
-          bottomHelpMessage: '主人 #开启自动签到 后生效。默认每天 02:00：0 2 * * *，按机器人服务器时区执行；汇总发到开启时的群。',
+          bottomHelpMessage: '主人 #开启全部游戏签到 后生效。默认每天 02:00：0 2 * * *，按机器人服务器时区执行；汇总发到开启时的群。',
           component: 'Input',
           componentProps: { placeholder: '0 2 * * *' }
         },
@@ -488,7 +488,7 @@ export function supportGuoba() {
           field: 'auto_sign_theme',
           label: '自动签到汇总图主题',
           bottomHelpMessage:
-            '每日签到完成后发到群里的汇总图配色。浅色=白玻璃；深色=黑色半透明。留空则跟随「角色持有率主题 / 全部深渊主题」',
+            '每日签到完成后发到群里的汇总图配色。采用主帮助同款卡片，浅色为白底，深色为深紫底。留空则跟随「角色持有率主题 / 全部深渊主题」',
           component: 'Select',
           componentProps: {
             options: [
@@ -510,7 +510,7 @@ export function supportGuoba() {
           field: 'bbs_coin_enable',
           label: '启用米游币任务',
           bottomHelpMessage:
-            '与本页的「自动签到」是两回事：签到领原石走游戏 UID+cookie_token；米游币是社区任务（版块签到即拿满）赚币，走米游社账号+stoken。主人 #开启全部米游币签到 / #关闭全部米游币签到 统一管理 bot 全部存活账号，旧个人订阅已移除。#米游币签到 个人立即执行，#米游币余额 查本人余额，#自动米游币列表 查全量计划。普通 CK 缺少 stoken 的账号会明确计失败，需要本人扫码登录',
+            '与本页的「自动签到」是两回事：签到领原石走游戏 UID+cookie_token；米游币是社区任务（版块签到即拿满）赚币，走米游社账号+stoken。主人 #开启全部米游币签到 / #关闭全部米游币签到 统一管理 bot 有 CK 的账号，旧个人订阅已移除。#米游币签到 个人立即执行，#米游币余额 查本人余额，#自动米游币列表 查全量计划。没有 CK 的账号跳过，CK 失效先尝试刷新，确认仍失效后清除；网络、风控及社区权限不足保留凭据。已有 CK 但缺少社区 stoken 时提示本人扫码登录',
           component: 'Switch'
         },
         {
@@ -527,17 +527,17 @@ export function supportGuoba() {
           field: 'bbs_coin_games',
           label: '签到版块',
           bottomHelpMessage:
-            '填一个：gs=原神 sr=星铁 zzz=绝区零。规则已变——任一版块签到即拿满当日米游币，无需多版块；只有列表[0]会被签到，其余忽略。留空或填错则默认 gs（原神）',
+            '默认 gs（原神），只签到并展示这一个版块。如需更换可单填 sr（星铁）或 zzz（绝区零）；多项配置只取第一个有效版块，留空或填错仍用原神',
           component: 'Input',
           componentProps: {
-            placeholder: 'gs,sr,zzz'
+            placeholder: 'gs'
           }
         },
         {
           field: 'bbs_coin_theme',
           label: '米游币汇总图主题',
           bottomHelpMessage:
-            '每日任务完成后发到群里的汇总图配色。浅色=白玻璃；深色=黑色半透明。留空则跟随「自动签到主题 / 全部深渊主题」',
+            '每日任务完成后发到群里的汇总图配色。采用主帮助同款卡片，浅色为白底，深色为深紫底。留空则跟随「自动签到主题 / 全部深渊主题」',
           component: 'Select',
           componentProps: {
             options: [

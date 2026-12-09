@@ -2746,7 +2746,8 @@
       "dependencies": [
         "shared_account",
         "shared_fonts",
-        "shared_sqlite"
+        "shared_sqlite",
+        "shared_sign_cookie"
       ],
       "entries": [
         {
@@ -2761,22 +2762,23 @@
       "dependencyVersions": {
         "shared_account": "2.1.4",
         "shared_fonts": "2.1.0-0e53a82b3dea",
-        "shared_sqlite": "2.1.0-b965389ca310"
+        "shared_sqlite": "2.1.0-b965389ca310",
+        "shared_sign_cookie": "2.1.0"
       },
-      "version": "2.1.9",
-      "package": "packages/auto_sign/2.1.9.xhmp",
-      "sha256": "808909f7a1b675817f7f6a1c11c038f5ea2cf188f86cf7ba21a758607381f3fa",
-      "bytes": 104350,
+      "version": "2.1.12",
+      "package": "packages/auto_sign/2.1.12.xhmp",
+      "sha256": "a86d299e8951802305291ebe6a234d5434e0280d7c1d3960daedf0ae1974cbf3",
+      "bytes": 143522,
       "files": [
         {
           "path": "apps/autoSign.js",
-          "size": 20762,
-          "sha256": "6e6d630e3122df0b6e719b55ffb16a0634011592e7a41ca9b090c6aa10e0b417"
+          "size": 20626,
+          "sha256": "b59fe7f554137de7d765f23d2da079f8f00f623177ecb142de59ef7933f8b2a4"
         },
         {
           "path": "resources/auto_sign/auto_sign.html",
-          "size": 6769,
-          "sha256": "df2a7d6fec6d49aaa2850174658ac0a50a91a8eb3f543733d75b88c76a67e1d4"
+          "size": 37353,
+          "sha256": "52fd5ed3f296adcb6d5be01d8a5e3f55e7e57cc4f29f678401c14ddba85de581"
         },
         {
           "path": "resources/auto_sign/hyg.png",
@@ -2784,19 +2786,29 @@
           "sha256": "c6dbfa3a330dac6153301b2a083abab2b539674b46ca8bc22b4f320c68c5ffaa"
         },
         {
+          "path": "resources/auto_sign/mys-logo.webp",
+          "size": 7406,
+          "sha256": "9680e72f149cb780ced3b3804fc6e50f093b5fcd99d87a339b7c2d55d9ae7de4"
+        },
+        {
+          "path": "resources/auto_sign/mys-mascot.png",
+          "size": 21045,
+          "sha256": "276414012e54995636eea537ba95ea2dcd5b30b64e43bb7fbd5f3eb40ccff46c"
+        },
+        {
           "path": "utils/allSignAccounts.js",
-          "size": 3815,
-          "sha256": "2f4a09593479dbb6f7038855076b4e7cc2e4ce8a44936959dc99a48e1dbe43d7"
+          "size": 3571,
+          "sha256": "2f2a1e31888ba59f3a6446c22f17d350b3b58006f99d490b25f09c79385a6e1d"
         },
         {
           "path": "utils/hygAccounts.js",
-          "size": 3345,
-          "sha256": "84f3c9dc02adf86956c25fcd754dc91c156071fdc56c221852f51f24204f24ae"
+          "size": 3133,
+          "sha256": "2b620b30b221ec450bdd5fd631c37d1376afac85a94d222c322a5def22aa4123"
         },
         {
           "path": "utils/signClient.js",
-          "size": 13334,
-          "sha256": "c61f67ba452c100ce922c2ffc6cab273aaa57984666b6442318d787b2d9bad65"
+          "size": 13338,
+          "sha256": "c40bf314e5d734a9698bfedac7ae9315f01919b82654935e3ec727a80aac0932"
         }
       ]
     },
@@ -2831,7 +2843,8 @@
       "dependencies": [
         "shared_account",
         "shared_sqlite",
-        "shared_fonts"
+        "shared_fonts",
+        "shared_sign_cookie"
       ],
       "entries": [
         {
@@ -2846,27 +2859,38 @@
       "dependencyVersions": {
         "shared_account": "2.1.4",
         "shared_sqlite": "2.1.0-b965389ca310",
-        "shared_fonts": "2.1.0-0e53a82b3dea"
+        "shared_fonts": "2.1.0-0e53a82b3dea",
+        "shared_sign_cookie": "2.1.0"
       },
-      "version": "2.1.5",
-      "package": "packages/bbs_coin/2.1.5.xhmp",
-      "sha256": "639debc3128499b306414220274d56016a315587bd5bf5106ec04f4f6efa4862",
-      "bytes": 33174,
+      "version": "2.1.10",
+      "package": "packages/bbs_coin/2.1.10.xhmp",
+      "sha256": "1c5433320d6087cbd82aa2883d9c182dfda134cf624803e131b69129ff497013",
+      "bytes": 74790,
       "files": [
         {
           "path": "apps/autoBbsCoin.js",
-          "size": 19559,
-          "sha256": "deb41af8f5f2087f38f4c7b65fcf1ef9081e4a5f963519aebd728bd3bf48fa3b"
+          "size": 21777,
+          "sha256": "f8244c052505d498c37d514e87894ea2dabc599863cc3d31986e033192f2b4c3"
         },
         {
           "path": "resources/bbs_coin/bbs_coin.html",
-          "size": 7854,
-          "sha256": "1bd55dd232f03132846a4a327f2ea025f4f07e630d4d7ac458a1dc1ea0f2e378"
+          "size": 38405,
+          "sha256": "7823dc709350e1d026434c7c9c6342eada3ea919e42a04650a0925579defa657"
+        },
+        {
+          "path": "resources/bbs_coin/mys-logo.webp",
+          "size": 7406,
+          "sha256": "9680e72f149cb780ced3b3804fc6e50f093b5fcd99d87a339b7c2d55d9ae7de4"
+        },
+        {
+          "path": "resources/bbs_coin/mys-mascot.png",
+          "size": 21045,
+          "sha256": "276414012e54995636eea537ba95ea2dcd5b30b64e43bb7fbd5f3eb40ccff46c"
         },
         {
           "path": "utils/bbsCoinClient.js",
-          "size": 33825,
-          "sha256": "72c6d9393b2a71a0a1a7f9d5b749730acd5feced5a2f9862fd784c7ab32392d9"
+          "size": 34342,
+          "sha256": "357d0e6db3e8036965851d71a7f10f6277d3effcee6931663b0d2d88ccc23803"
         }
       ]
     },
@@ -4033,6 +4057,33 @@
           "path": "utils/wavesData.js",
           "size": 20066,
           "sha256": "2806207e99299ded1b3ec634f0c8c4ec1d8a09e8d8705bfdde33722e4cee0ffa"
+        }
+      ]
+    },
+    {
+      "id": "shared_sign_cookie",
+      "label": "签到凭据管理",
+      "description": "游戏签到与米游币签到共用的凭据刷新和失效清理。",
+      "coreApi": 2,
+      "dependencies": [
+        "shared_account"
+      ],
+      "entries": [],
+      "internal": true,
+      "minCoreVersion": "2.1.0",
+      "minNodeVersion": "18.17.0",
+      "dependencyVersions": {
+        "shared_account": "2.1.4"
+      },
+      "version": "2.1.0",
+      "package": "packages/shared_sign_cookie/2.1.0.xhmp",
+      "sha256": "5d73c59ffdbc0c554833a1165114c3fc4f7595d98315d03df840875f19926bcd",
+      "bytes": 5222,
+      "files": [
+        {
+          "path": "utils/signCookieLifecycle.js",
+          "size": 9169,
+          "sha256": "626e0c4f8022a9ccc38008b71e99460baadea2e1f3e285ef908533a90a851d68"
         }
       ]
     }
