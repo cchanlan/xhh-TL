@@ -226,7 +226,7 @@ coin_shop_enable: true
 coin_shop_public_url: ""
 # 单个用户最多保留多少个待执行预约
 coin_shop_max_plans: 20
-# 到点后最多尝试次数（仅官方明确未兑换且允许重试时），1～8
-coin_shop_attempts: 5
-# 重试间隔毫秒，500～5000；验证码、限流、结果不明会停止
-coin_shop_retry_ms: 1000
+# 到点后最多尝试次数（仅官方明确未兑换且允许重试时），1～10
+coin_shop_attempts: 10
+# 可重试回复后的额外等待毫秒，0～5000；0为立即继续，验证码、限流、结果不明会停止
+coin_shop_retry_ms: 0
