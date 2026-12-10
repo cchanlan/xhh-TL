@@ -2739,6 +2739,56 @@
       "files": []
     },
     {
+      "id": "shared_sqlite",
+      "label": "SQLite 读取兼容层",
+      "description": "SQLite 读取兼容层",
+      "coreApi": 2,
+      "dependencies": [],
+      "entries": [],
+      "internal": true,
+      "minCoreVersion": "2.1.0",
+      "minNodeVersion": "18.17.0",
+      "dependencyVersions": {},
+      "version": "2.1.0-b965389ca310",
+      "package": "packages/shared_sqlite/2.1.0-b965389ca310.xhmp",
+      "sha256": "8638b69beaae91938a17d14e95e61a6b31ed5648986ce7eea41e1795619e6da2",
+      "bytes": 6473,
+      "files": [
+        {
+          "path": "utils/sqlite.js",
+          "size": 10301,
+          "sha256": "57107d23e217806c70816b87384b273c5d7e4b13c6867c0cc1ddccc4ef98d3d8"
+        }
+      ]
+    },
+    {
+      "id": "shared_sign_cookie",
+      "label": "签到凭据管理",
+      "description": "游戏签到与米游币签到共用的凭据刷新和失效清理。",
+      "coreApi": 2,
+      "dependencies": [
+        "shared_account"
+      ],
+      "entries": [],
+      "internal": true,
+      "minCoreVersion": "2.1.0",
+      "minNodeVersion": "18.17.0",
+      "dependencyVersions": {
+        "shared_account": "2.1.4"
+      },
+      "version": "2.1.1",
+      "package": "packages/shared_sign_cookie/2.1.1.xhmp",
+      "sha256": "0c3b150b520e9e610daf357472c6f9f87e835be9b398221343420c6176d35bb5",
+      "bytes": 5386,
+      "files": [
+        {
+          "path": "utils/signCookieLifecycle.js",
+          "size": 9498,
+          "sha256": "6260b24d3aff4e263fa63ceb2308a08f81efe5e53d898a7eed3652faeef3e4dc"
+        }
+      ]
+    },
+    {
       "id": "auto_sign",
       "label": "米游社自动签到",
       "description": "四游戏个人签到与全部 CK 角色签到，主人可开启每日凌晨 2 点全量自动签到。",
@@ -2763,12 +2813,12 @@
         "shared_account": "2.1.4",
         "shared_fonts": "2.1.0-0e53a82b3dea",
         "shared_sqlite": "2.1.0-b965389ca310",
-        "shared_sign_cookie": "2.1.0"
+        "shared_sign_cookie": "2.1.1"
       },
-      "version": "2.1.12",
-      "package": "packages/auto_sign/2.1.12.xhmp",
-      "sha256": "a86d299e8951802305291ebe6a234d5434e0280d7c1d3960daedf0ae1974cbf3",
-      "bytes": 143522,
+      "version": "2.1.13",
+      "package": "packages/auto_sign/2.1.13.xhmp",
+      "sha256": "e849a3e6454a8bcdb6cb5e8a8c10fd8d6e1a5745feb9405ff5f85cd744cd4254",
+      "bytes": 143523,
       "files": [
         {
           "path": "apps/autoSign.js",
@@ -2813,29 +2863,6 @@
       ]
     },
     {
-      "id": "shared_sqlite",
-      "label": "SQLite 读取兼容层",
-      "description": "SQLite 读取兼容层",
-      "coreApi": 2,
-      "dependencies": [],
-      "entries": [],
-      "internal": true,
-      "minCoreVersion": "2.1.0",
-      "minNodeVersion": "18.17.0",
-      "dependencyVersions": {},
-      "version": "2.1.0-b965389ca310",
-      "package": "packages/shared_sqlite/2.1.0-b965389ca310.xhmp",
-      "sha256": "8638b69beaae91938a17d14e95e61a6b31ed5648986ce7eea41e1795619e6da2",
-      "bytes": 6473,
-      "files": [
-        {
-          "path": "utils/sqlite.js",
-          "size": 10301,
-          "sha256": "57107d23e217806c70816b87384b273c5d7e4b13c6867c0cc1ddccc4ef98d3d8"
-        }
-      ]
-    },
-    {
       "id": "bbs_coin",
       "label": "米游币社区任务",
       "description": "完成米游币社区任务，查询余额并管理自动任务。",
@@ -2860,12 +2887,12 @@
         "shared_account": "2.1.4",
         "shared_sqlite": "2.1.0-b965389ca310",
         "shared_fonts": "2.1.0-0e53a82b3dea",
-        "shared_sign_cookie": "2.1.0"
+        "shared_sign_cookie": "2.1.1"
       },
-      "version": "2.1.10",
-      "package": "packages/bbs_coin/2.1.10.xhmp",
-      "sha256": "1c5433320d6087cbd82aa2883d9c182dfda134cf624803e131b69129ff497013",
-      "bytes": 74790,
+      "version": "2.1.11",
+      "package": "packages/bbs_coin/2.1.11.xhmp",
+      "sha256": "87067f0822d8335328fb4f6d416a06044c0e0aaa5a93d83be6693f3e4efefb72",
+      "bytes": 74791,
       "files": [
         {
           "path": "apps/autoBbsCoin.js",
@@ -3070,15 +3097,15 @@
         "shared_account": "2.1.4",
         "shared_fonts": "2.1.0-0e53a82b3dea"
       },
-      "version": "2.1.10",
-      "package": "packages/shared_stamina/2.1.10.xhmp",
-      "sha256": "7fa498db334ecd817c54f87fbc4cc6f75fcab481e46c7a5832932a6adcb866fd",
-      "bytes": 2031634,
+      "version": "2.1.11",
+      "package": "packages/shared_stamina/2.1.11.xhmp",
+      "sha256": "59e52fd3ddc532d653fc018f6ec1a2576672e7cc13ccf85fce932ade8e271a30",
+      "bytes": 2031483,
       "files": [
         {
           "path": "resources/Tl/Portrait.html",
-          "size": 4284,
-          "sha256": "de25c9d3d22b783faf20b1610ec09c641bcd9859d7860ffec07987ea85bda7fa"
+          "size": 4293,
+          "sha256": "e36f9ef601b8d6144ea9fe0ca595d9f1b70dfd55d2f3ad7239f1d896f7be11a2"
         },
         {
           "path": "resources/Tl/Remind.html",
@@ -3242,8 +3269,8 @@
         },
         {
           "path": "resources/Tl/portrait.css",
-          "size": 9177,
-          "sha256": "be84c624e14509eaf362e620ccc44a80d916fd4944e68064222a396d7caf3303"
+          "size": 9559,
+          "sha256": "57a6d97d6839e401d84498828fa51acacfd7901d38d3f95c88206e3f7fec5b16"
         },
         {
           "path": "resources/Tl/remind.css",
@@ -3296,11 +3323,11 @@
       "minCoreVersion": "2.1.4",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {
-        "shared_stamina": "2.1.10"
+        "shared_stamina": "2.1.11"
       },
-      "version": "2.1.7",
-      "package": "packages/expedition_push/2.1.7.xhmp",
-      "sha256": "e1f500319b74ec976190ab4ef556d460a606394c4b26cbc5781bb6007dd7f641",
+      "version": "2.1.8",
+      "package": "packages/expedition_push/2.1.8.xhmp",
+      "sha256": "a1531964d6b3a7d2b6ecb87a56f91587159c84e62687d175589a8effecaae797",
       "bytes": 12648,
       "files": [
         {
@@ -3594,11 +3621,11 @@
       "minCoreVersion": "2.1.0",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {
-        "shared_stamina": "2.1.10"
+        "shared_stamina": "2.1.11"
       },
-      "version": "2.1.10",
-      "package": "packages/shared_delivery/2.1.10.xhmp",
-      "sha256": "a6fe64b3ae7d60624293fb5f32e482dfedef4475d5d06a1ed2a3a64966d34a28",
+      "version": "2.1.11",
+      "package": "packages/shared_delivery/2.1.11.xhmp",
+      "sha256": "c52fafa5bf39f289f20098a2ab0c77de8ac8908e76f3230fdf06c5c0a825afbb",
       "bytes": 7738,
       "files": [
         {
@@ -3627,11 +3654,11 @@
       "minCoreVersion": "2.1.0",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {
-        "shared_delivery": "2.1.10"
+        "shared_delivery": "2.1.11"
       },
-      "version": "2.1.10",
-      "package": "packages/resin_push/2.1.10.xhmp",
-      "sha256": "e59be599007199847117c9f24ca69b7081056ca4c88d04d568ebee95788ed266",
+      "version": "2.1.11",
+      "package": "packages/resin_push/2.1.11.xhmp",
+      "sha256": "e4588e0caf28ed23616e466b590faf826eae08c01f6b9759be9101e32a1af440",
       "bytes": 13818,
       "files": [
         {
@@ -3660,11 +3687,11 @@
       "minCoreVersion": "2.1.0",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {
-        "shared_delivery": "2.1.10"
+        "shared_delivery": "2.1.11"
       },
-      "version": "2.1.10",
-      "package": "packages/resin_timer/2.1.10.xhmp",
-      "sha256": "2a24cc6771b4fa2ee11b74ba1792f87e92ea3ad47993382e78bbad4555ca43c7",
+      "version": "2.1.11",
+      "package": "packages/resin_timer/2.1.11.xhmp",
+      "sha256": "d6c5cbd99f910413805ad47a641ba51b9a510ca4b27788503dd7a2051884e70b",
       "bytes": 22457,
       "files": [
         {
@@ -3988,11 +4015,11 @@
       "minCoreVersion": "2.1.0",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {
-        "shared_stamina": "2.1.10"
+        "shared_stamina": "2.1.11"
       },
-      "version": "2.1.10",
-      "package": "packages/tl/2.1.10.xhmp",
-      "sha256": "e41d79df7e0f1b5899d63e598ac6f8d0e5c48cdc062d680096b1164aa06aa726",
+      "version": "2.1.11",
+      "package": "packages/tl/2.1.11.xhmp",
+      "sha256": "8b021dbce9ea1b39a6c70c0c506612225ba95fb6f4f303b6c9be163bb3a8b377",
       "bytes": 9396,
       "files": [
         {
@@ -4045,45 +4072,18 @@
       "minCoreVersion": "2.1.0",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {
-        "tl": "2.1.10",
+        "tl": "2.1.11",
         "shared_sqlite": "2.1.0-b965389ca310"
       },
-      "version": "2.1.10",
-      "package": "packages/waves/2.1.10.xhmp",
-      "sha256": "b8e0f3a13f3c244732f3dfd1b2961a80842353ce21bfb9134224d6363c66d2bc",
+      "version": "2.1.11",
+      "package": "packages/waves/2.1.11.xhmp",
+      "sha256": "939eb310fe87199f32bebc1121f662602c89508e0a0b9683acd92bd2dc2372e6",
       "bytes": 12819,
       "files": [
         {
           "path": "utils/wavesData.js",
           "size": 20066,
           "sha256": "2806207e99299ded1b3ec634f0c8c4ec1d8a09e8d8705bfdde33722e4cee0ffa"
-        }
-      ]
-    },
-    {
-      "id": "shared_sign_cookie",
-      "label": "签到凭据管理",
-      "description": "游戏签到与米游币签到共用的凭据刷新和失效清理。",
-      "coreApi": 2,
-      "dependencies": [
-        "shared_account"
-      ],
-      "entries": [],
-      "internal": true,
-      "minCoreVersion": "2.1.0",
-      "minNodeVersion": "18.17.0",
-      "dependencyVersions": {
-        "shared_account": "2.1.4"
-      },
-      "version": "2.1.0",
-      "package": "packages/shared_sign_cookie/2.1.0.xhmp",
-      "sha256": "5d73c59ffdbc0c554833a1165114c3fc4f7595d98315d03df840875f19926bcd",
-      "bytes": 5222,
-      "files": [
-        {
-          "path": "utils/signCookieLifecycle.js",
-          "size": 9169,
-          "sha256": "626e0c4f8022a9ccc38008b71e99460baadea2e1f3e285ef908533a90a851d68"
         }
       ]
     }
