@@ -323,7 +323,8 @@ function applyPending(){
     let hash=''
     if(existed){
       const bytes=fs.readFileSync(target);hash=sha256(bytes)
-      if(old.has(name)&&hash!==old.get(name).sha256) throw new Error('模块文件有本地修改，请先恢复或删除它再操作：'+name)
+      // 已提前写入且与已验证目标包完全一致的文件可继续登记；真实自定义改动及卸载仍受保护。
+      if(old.has(name)&&hash!==old.get(name).sha256&&hash!==next.get(name)?.sha256) throw new Error('模块文件有本地修改，请先恢复或删除它再操作：'+name)
       if(!old.has(name)){
         const baseline=state.migration==='required'?readJson(path.join(root,'config','legacy-files.json')).files:{}
         if(hash!==next.get(name)?.sha256 && hash!==baseline[name]) throw new Error('安装目标存在自定义文件，请先备份或删除它：'+name)
