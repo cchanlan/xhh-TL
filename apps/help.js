@@ -351,6 +351,19 @@ export function buildHelpGroups() {
       ],
     },
     {
+      group: '鸣潮兑换码',
+      desc: '需早柚 xwuid 登录 · 本人当前鸣潮官服账号',
+      color: 'cyan',
+      list: [
+        { icon: 'ww-01.webp', module: 'ww_redeem', title: 'ww使用兑换码 [码1 码2]',
+          desc: '不带码自动获取 w兑换码 同源当前码；可手动输入，最多20个，同次登录间隔5秒' },
+        { icon: 'ww-02.webp', module: 'ww_redeem', title: 'ww验证123456 / ww验证码123456',
+          desc: '仅私聊；可加空格。需要短信时五分钟内验证，完成后接续原兑换任务' },
+        { icon: 'ww-03.webp', module: 'ww_redeem', title: 'ww兑换记录',
+          desc: '查看本人当前账号最近的逐码结果；未确认的兑换不会自动重发' },
+      ],
+    },
+    {
       group: '米游社签到',
       desc: '原神 / 星铁 / 绝区零 / 星布谷地 · 需登录',
       color: 'orange',
@@ -550,6 +563,7 @@ const SUB_HELP_WORDS = [
   { key: 'gs_damage', word: '队伍', group: '原神 · 队伍伤害', icon: 'gs-胡桃.webp', desc: '队伍 DPS、自定义手法、换装模拟与详细用法' },
   { key: 'sr_abyss', word: '星铁深渊', group: '星铁 · 全部深渊', icon: 'sr-黄泉.webp', desc: '混沌 / 虚构 / 末日 / 异相四模式合一' },
   { key: 'sr_gacha', word: '抽卡记录', group: '星铁 · 抽卡记录', icon: 'sr-卡芙卡.webp', desc: '更新、查看、导入小助手与星穹工坊记录' },
+  { key: 'ww_redeem', word: '鸣潮兑换', group: '鸣潮兑换码', icon: 'ww-01.webp', desc: '早柚xwuid账号 · 单码/多码兑换 · 短信续接与记录' },
   { key: 'redeem', word: '兑换码', group: '兑换码 · 国服三游戏', icon: 'gs-丽莎.webp', desc: '原神 / 星铁 / 绝区零兑换码与自动订阅' },
   { key: 'sign', word: '签到', group: '米游社签到', icon: 'signin.webp', desc: '个人手动签到、全部账号自动签到与状态' },
   { key: 'bbs_coin', word: '米游币', group: '米游币任务', icon: 'gs-艾尔海森.webp', desc: '社区任务、余额、个人商城与兑换预约' },

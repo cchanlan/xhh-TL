@@ -15,6 +15,7 @@ import { isInstalled, moduleError, isModuleLoaded } from './moduleManager.js'
 export const MODULES = {
   tl: { key: 'Tl', label: '体力查询' },
   waves: { key: 'waves_tl_enable', label: '鸣潮体力' },
+  ww_redeem: { key: 'waves_redeem_enable', label: '鸣潮兑换码' },
   expedition_push: { key: 'expedition_push_enable', label: '原神派遣到期提醒' },
   resin_push: { key: 'resin_push_enable', label: '体力阈值推送' },
   resin_timer: { key: 'resin_timer_enable', label: '质变仪 / 洞天宝钱到期提醒' },

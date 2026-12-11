@@ -192,6 +192,20 @@ export function supportGuoba() {
           },
         },
         {
+          field: 'waves_redeem_enable',
+          label: '启用鸣潮兑换码',
+          bottomHelpMessage: '需单独安装「鸣潮兑换码」模块，并通过早柚 XutheringWavesUID（xwuid）发送 xw登录 登录本人鸣潮官服账号。只发 ww使用兑换码 自动兑换 w兑换码 同源当前码；也可手动带码，同次登录间隔5秒；首次短信验证支持五分钟内私聊 ww验证123456 续接。',
+          component: 'Switch'
+        },
+        {
+          field: 'waves_redeem_gsuid_db',
+          block: false,
+          label: '鸣潮兑换码数据库路径',
+          bottomHelpMessage: '只读访问早柚 xwuid 的 GsData.db，按发指令者当前绑定UID读取Token。留空直接复用上方「gsuid_core 数据库路径」（waves_tl_gsuid_db）；两项都空才自动探测；跨主机需提供机器人能直接读取的共享/挂载路径。',
+          component: 'InputTextArea',
+          componentProps: { rows: 2, placeholder: '/root/gsuid_core/data/GsData.db' }
+        },
+        {
           field: 'waves_tl_timeout',
           label: '库街区超时（秒）',
           bottomHelpMessage: '请求库街区接口的等待上限，超时该 UID 不出图。默认 15 秒',

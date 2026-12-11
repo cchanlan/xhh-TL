@@ -59,6 +59,11 @@ waves_tl_enable: false
 waves_tl_gsuid_db: ""
 # 请求库街区接口的超时（秒）
 waves_tl_timeout: 15
+
+# 鸣潮兑换码：需在模块中心单独安装；依赖早柚 XutheringWavesUID（xwuid）的本人 Token。
+waves_redeem_enable: true
+# 留空复用上方 waves_tl_gsuid_db；两项都空才自动探测；只读访问 GsData.db。
+waves_redeem_gsuid_db: ""
 abyss_priority: -98
 # 星铁全部深渊（*全部深渊 / *深渊总览 / #星铁全部深渊）
 all_abyss: true

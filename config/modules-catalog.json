@@ -4086,6 +4086,79 @@
           "sha256": "2806207e99299ded1b3ec634f0c8c4ec1d8a09e8d8705bfdde33722e4cee0ffa"
         }
       ]
+    },
+    {
+      "id": "ww_redeem",
+      "label": "鸣潮兑换码",
+      "description": "依赖早柚xwuid本人Token；自动获取当前码或手动批量，同次登录间隔5秒。",
+      "coreApi": 2,
+      "dependencies": [
+        "shared_sqlite"
+      ],
+      "entries": [
+        {
+          "path": "apps/wavesRedeem.js",
+          "export": "wavesRedeem"
+        }
+      ],
+      "internal": false,
+      "requiresMiao": false,
+      "minCoreVersion": "2.1.6",
+      "minNodeVersion": "18.17.0",
+      "dependencyVersions": {
+        "shared_sqlite": "2.1.0-b965389ca310"
+      },
+      "version": "2.1.0",
+      "package": "packages/ww_redeem/2.1.0.xhmp",
+      "sha256": "7ad84fcf22bd23895d8aa950bb2534b3e37e9a02a42fcc3fa0b7ca938ef55d90",
+      "bytes": 13018440,
+      "files": [
+        {
+          "path": "apps/wavesRedeem.js",
+          "size": 3643,
+          "sha256": "550b808c66607d7bcb0a3c6dfd69d1d7899d11bc4a6229b3a49353fce5e62e72"
+        },
+        {
+          "path": "resources/ww_redeem/THIRD-PARTY-NOTICES.txt",
+          "size": 34674,
+          "sha256": "9e60338b186a9f68ddbad209eabbdc7f6d16d210d475a233309b13bd2eacd957"
+        },
+        {
+          "path": "resources/ww_redeem/bin/manifest.json",
+          "size": 525,
+          "sha256": "ab4657cc10bb9b728004a0beb8cb1711b28b3f58a961d991737066a043e315d5"
+        },
+        {
+          "path": "resources/ww_redeem/bin/ww-core-linux-arm64",
+          "size": 7536764,
+          "sha256": "0448be036fc4a64ce038b7b9261ea683b3b318f6eabeef7d7913ef0da0a12efc"
+        },
+        {
+          "path": "resources/ww_redeem/bin/ww-core-linux-x64",
+          "size": 9109628,
+          "sha256": "2b26f401fc33e1d7994667a753540987a4b2b237d53d9e5ab9e963a3c388fc5a"
+        },
+        {
+          "path": "resources/ww_redeem/bin/ww-core-windows-x64.exe",
+          "size": 9302528,
+          "sha256": "465216e4673932b2da8eaf86f4bc67c11367c70449c2f18a2dc8dc341b554ab1"
+        },
+        {
+          "path": "utils/wavesRedeemAccount.js",
+          "size": 2379,
+          "sha256": "2568a9cd3deabd632c45f2df49d8d552a97e0409c0e0017eb1b3f11475a5a51c"
+        },
+        {
+          "path": "utils/wavesRedeemClient.js",
+          "size": 9352,
+          "sha256": "a417014830c5448bd4a953ce0a290b839b2720395f5a1315a7e11e99d6a13dcc"
+        },
+        {
+          "path": "utils/wavesRedeemCodes.js",
+          "size": 3741,
+          "sha256": "08377ebc8c503581418854864f1681bc3336c4d01211a4da14a0025db3d29fee"
+        }
+      ]
     }
   ]
 }
