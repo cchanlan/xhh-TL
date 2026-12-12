@@ -29,6 +29,7 @@ export const MODULES = {
   abyss_team: { key: 'abyss_team', label: '深渊配队' },
   hard_team: { key: 'hard_team', label: '危战配队' },
   hold_rate: { key: 'hold_rate', label: '角色持有率' },
+  gs_wiki: { key: 'gs_wiki_enable', label: '原神图鉴' },
   team_damage: { key: 'team_damage', label: '队伍伤害' },
   // 小剧诗（miniRoleCombat.js）与幻想角色（role_combat.js）共用同一个键：
   // 过去 role_combat 只拦住了小剧诗，幻想角色漏在外面，锅巴说明与实现不符

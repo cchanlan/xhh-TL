@@ -58,7 +58,7 @@ function withIconSrc(groups) {
  * 所以至少 2 处必然复用 —— 「全部图标互不重复」这个目标本身做不到，别再按它改。
  * 只有新出现的、不在这张表里的重复才值得告警。
  */
-const DUP_ICON_TOLERATED = new Set(['gs-胡桃.webp', 'gs-钟离.webp', 'gs-夜兰.webp', 'spark.webp'])
+const DUP_ICON_TOLERATED = new Set(['gs-胡桃.webp', 'gs-钟离.webp', 'gs-夜兰.webp', 'gs-logo.webp', 'spark.webp'])
 
 /**
  * 图标唯一性自检：撞图时告警（新增指令时容易撞图）
@@ -181,6 +181,20 @@ export function buildHelpGroups() {
           // toggleUidDisplay 的 redis key 是 xhh:show_uid:<qq>，没有 game 维度 —— 确实一次管四游戏
           desc: '统一设置卡片是否显示 UID（与「#开启原神体力」不同，那个是控制总览含哪几个游戏）',
         },
+      ],
+    },
+    {
+      group: '原神 · 图鉴',
+      desc: 'nanoka 图鉴 · 含未实装',
+      color: 'cyan',
+      list: [
+        { icon: 'gs-logo.webp', module: 'gs_wiki', title: '#名称 / #名称图鉴', desc: '#苍耀、#绝缘套；含未实装武器与圣遗物，同名可加分类或用词条编号' },
+        { icon: 'gs-logo.webp', module: 'gs_wiki', title: '#肇史套 / #遥天套', desc: '新套装别名：肇史、遥天/翠华/奉翠华引，均可加「套」' },
+        { icon: 'gs-logo.webp', module: 'gs_wiki', title: '#角色名专武 / #角色别名专武', desc: '例如 #玛薇卡专武、#火神专武、#草神专武；支持已知角色专武' },
+        { icon: 'gs-logo.webp', module: 'gs_wiki', title: '#原神图鉴 [分类] 名称', desc: '也可用 #小火花图鉴、#xhh图鉴；分类支持武器、圣遗物、敌人/怪物、背包/材料、洞天/家具等' },
+        { icon: 'gs-logo.webp', module: 'gs_wiki', title: '#原神图鉴 名称 详情 / 全文', desc: '查看完整内容；指定章节：#原神图鉴 名称 章节 章节名；末尾加 第2页 翻页' },
+        { icon: 'gs-logo.webp', module: 'gs_wiki', title: '#原神图鉴目录', desc: '别名 #小火花图鉴目录、#xhh图鉴目录' },
+        { icon: 'gs-logo.webp', module: 'gs_wiki', title: '#小火花图鉴更新 / #xhh图鉴更新', desc: '主人更新目录与正式/测试版本' },
       ],
     },
     {
@@ -557,6 +571,7 @@ export function buildHelpGroups() {
  *    再套一层子帮助等于让用户多点一次。
  */
 const SUB_HELP_WORDS = [
+  { key: 'gs_wiki', word: '原神图鉴', group: '原神 · 图鉴', icon: 'gs-logo.webp', desc: '武器、圣遗物、怪物等；含未实装资料' },
   { key: 'tl', word: '体力查询', group: '体力查询', icon: 'gs-logo.webp', icon2: 'sr-logo.webp', desc: '体力总览、单游戏查询、阈值推送、屏蔽列表' },
   { key: 'gs_score', word: '原神成绩', group: '原神 · 成绩汇总', icon: 'gs-钟离.webp', desc: '全部深渊、配队、持有率、小剧诗与幻想角色' },
   // 入口词不能用 #队伍伤害帮助 —— 那是 teamDamage.js 出详细用法教程图的自有指令

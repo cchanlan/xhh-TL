@@ -3408,6 +3408,70 @@
       ]
     },
     {
+      "id": "gs_wiki",
+      "label": "原神图鉴",
+      "description": "Nanoka 原神图鉴，收录未实装武器与圣遗物，支持专武和圣遗物别名；目录、详情与已镜像图片从 GitCode 按需读取。",
+      "coreApi": 2,
+      "dependencies": [],
+      "entries": [
+        {
+          "path": "apps/gsWiki.js",
+          "export": "gsWiki"
+        }
+      ],
+      "internal": false,
+      "requiresMiao": false,
+      "minCoreVersion": "2.1.6",
+      "minNodeVersion": "18.17.0",
+      "dependencyVersions": {},
+      "version": "2.1.15",
+      "package": "packages/gs_wiki/2.1.15.xhmp",
+      "sha256": "744cae662786bd5ff8c0f0b46359afa5d5a78f4d7a9dc7a2c51e3ad78b9f4cac",
+      "bytes": 1049126,
+      "files": [
+        {
+          "path": "apps/gsWiki.js",
+          "size": 5626,
+          "sha256": "277761ce732e200459feea1b6f0824fc694dc7992bf71f53464d77dcb77ea941"
+        },
+        {
+          "path": "resources/gs_wiki/gs_wiki.html",
+          "size": 30730,
+          "sha256": "73b9b3b37e1fa9e9c770a3cd6b8bbfd144df0030d260b84b0e79dbdb66b336b6"
+        },
+        {
+          "path": "resources/gs_wiki/index.json",
+          "size": 5144121,
+          "sha256": "4ccac7b1093d18f1441bf8b0a3245798cff21be4bc37c69be2bb07166c2cc236"
+        },
+        {
+          "path": "utils/gsWikiAssets.js",
+          "size": 2367,
+          "sha256": "c437beabeb723f8c0e9cb50e59c9dba7b366ab7156f36aa6080e2ecba7bfc172"
+        },
+        {
+          "path": "utils/gsWikiClient.js",
+          "size": 7436,
+          "sha256": "d259f9dba3ec7eb47c1b082c3ab2655371c002dc0ed86d6f256287ba1ccf30b0"
+        },
+        {
+          "path": "utils/gsWikiNames.js",
+          "size": 14589,
+          "sha256": "02da6f87fee59e54f8585493e22b191f9e5a8be2929613615aad4c8f6fe873a2"
+        },
+        {
+          "path": "utils/gsWikiPagination.js",
+          "size": 3466,
+          "sha256": "af463065342f2d0ae8bea6def5a5fc152df69eb5ef999b18d8f9f94c0420f3fa"
+        },
+        {
+          "path": "utils/gsWikiView.js",
+          "size": 16681,
+          "sha256": "8bef1bd3d820ff5658373797c62d31635dcd0e2abde6e70d108c7b209f13a814"
+        }
+      ]
+    },
+    {
       "id": "hard_team",
       "label": "危战配队",
       "description": "查看幽境危战配队，结合角色信息选择挑战阵容。",

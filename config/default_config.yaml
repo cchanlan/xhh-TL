@@ -105,6 +105,9 @@ hold_rate: true
 hold_rate_theme: ""
 hold_rate_priority: -98
 
+gs_wiki_enable: true
+gs_wiki_priority: 9
+
 # ===== 队伍伤害（#队伍伤害）=====
 # 提瓦特小助手的队伍伤害计算，面板取 miao-plugin 的角色面板缓存（需先 #更新面板）
 #   基础：#队伍伤害 钟离,班尼特,香菱,行秋

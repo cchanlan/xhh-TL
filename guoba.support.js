@@ -364,6 +364,19 @@ export function supportGuoba() {
         },
         { component: 'Divider' },
         {
+          field: 'gs_wiki_enable',
+          label: '启用原神图鉴',
+          bottomHelpMessage: '发送 #苍耀、#火神专武、#绝缘套 或 #原神图鉴 名称 查询',
+          component: 'Switch'
+        },
+        {
+          field: 'gs_wiki_priority',
+          label: '原神图鉴优先级',
+          bottomHelpMessage: '数字越小越优先，默认9；调整后重启机器人',
+          component: 'InputNumber',
+          componentProps: { min: -10000, max: 10000, precision: 0 }
+        },
+        {
           field: 'hold_rate',
           label: '启用角色持有率',
           bottomHelpMessage:
