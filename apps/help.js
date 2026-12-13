@@ -188,13 +188,13 @@ export function buildHelpGroups() {
       desc: 'nanoka 图鉴 · 含未实装',
       color: 'cyan',
       list: [
-        { icon: 'gs-logo.webp', module: 'gs_wiki', title: '#名称 / #名称图鉴', desc: '#苍耀、#绝缘套。查同名物品用 #原石图鉴、#尘歌壶图鉴、#精准计算图鉴' },
-        { icon: 'gs-logo.webp', module: 'gs_wiki', title: '#肇史套 / #遥天套', desc: '新套装别名：肇史、遥天/翠华/奉翠华引，均可加「套」' },
-        { icon: 'gs-logo.webp', module: 'gs_wiki', title: '#角色名专武 / #角色别名专武', desc: '#玛薇卡专武、#火神专武、#草神专武。#女皇专武、#冰神专武 均可查银昼' },
-        { icon: 'gs-logo.webp', module: 'gs_wiki', title: '#原神图鉴 [分类] 名称', desc: '也可用 #小火花图鉴、#xhh图鉴；分类支持武器、圣遗物、敌人/怪物、背包/材料、洞天/家具等' },
-        { icon: 'gs-logo.webp', module: 'gs_wiki', title: '#原神图鉴 名称 详情 / 全文', desc: '查看完整内容；指定章节：#原神图鉴 名称 章节 章节名；末尾加 第2页 翻页' },
-        { icon: 'gs-logo.webp', module: 'gs_wiki', title: '#原神图鉴目录', desc: '别名 #小火花图鉴目录、#xhh图鉴目录' },
-        { icon: 'gs-logo.webp', module: 'gs_wiki', title: '#小火花图鉴更新 / #xhh图鉴更新', desc: '主人更新目录与正式/测试版本' },
+        { icon: 'gs-wiki-原石.webp', module: 'gs_wiki', title: '#名称 / #名称图鉴', desc: '#苍耀、#绝缘套。查同名物品用 #原石图鉴、#尘歌壶图鉴、#精准计算图鉴' },
+        { icon: 'gs-wiki-遥天奉翠华引.webp', module: 'gs_wiki', title: '#肇史套 / #遥天套', desc: '新套装别名：肇史、遥天/翠华/奉翠华引，均可加「套」' },
+        { icon: 'gs-wiki-银昼.webp', module: 'gs_wiki', title: '#角色名专武 / #角色别名专武', desc: '#玛薇卡专武、#火神专武、#草神专武。#女皇专武、#冰神专武 均可查银昼' },
+        { icon: 'gs-wiki-尘歌壶.webp', module: 'gs_wiki', title: '#原神图鉴 [分类] 名称', desc: '也可用 #小火花图鉴、#xhh图鉴；分类支持武器、圣遗物、敌人/怪物、背包/材料、洞天/家具等' },
+        { icon: 'gs-wiki-大英雄的经验.webp', module: 'gs_wiki', title: '#原神图鉴 名称 详情 / 全文', desc: '查看完整内容；指定章节：#原神图鉴 名称 章节 章节名；末尾加 第2页 翻页' },
+        { icon: 'gs-wiki-智识之冕.webp', module: 'gs_wiki', title: '#原神图鉴目录', desc: '别名 #小火花图鉴目录、#xhh图鉴目录' },
+        { icon: 'gs-wiki-纠缠之缘.webp', module: 'gs_wiki', title: '#小火花图鉴更新 / #xhh图鉴更新', desc: '主人更新目录与正式/测试版本' },
       ],
     },
     {
@@ -291,6 +291,18 @@ export function buildHelpGroups() {
           title: '#队伍伤害帮助',
           desc: '手法与换装的全部写法说明（出图）',
         },
+      ],
+    },
+    {
+      group: '星铁 · 图鉴',
+      desc: '光锥、遗器、位面饰品与物品',
+      color: 'purple',
+      list: [
+        { icon: 'sr-wiki-星琼.webp', module: 'sr_wiki', title: '*名称 / *名称图鉴', desc: '也可用 #星铁 或 #* 前缀。*于夜色中、*量子套、*星轨专票、*星琼图鉴' },
+        { icon: 'sr-wiki-当第一声阿哈响起.webp', module: 'sr_wiki', title: '*角色名专武 / *角色别名专武', desc: '*阿哈专武、*虚照专武、*黄泉专武、*希儿专武。内置喵喵光锥、套装和部件别名' },
+        { icon: 'sr-wiki-繁星璀璨的天才.webp', module: 'sr_wiki', title: '#星铁图鉴 [分类] 名称', desc: '光锥/武器、遗器、隧洞遗器、位面饰品/饰品、物品/材料/背包。同名可用词条编号' },
+        { icon: 'sr-wiki-命运的足迹.webp', module: 'sr_wiki', title: '*名称 详情 / 全文', desc: '末尾加 第2页 翻页；单查章节用 *名称 章节 章节名' },
+        { icon: 'sr-wiki-星轨专票.webp', module: 'sr_wiki', title: '*图鉴目录 / *图鉴更新', desc: '也可用 #星铁图鉴目录、#星铁图鉴更新。仅主人可更新目录' },
       ],
     },
     {
@@ -580,6 +592,7 @@ const SUB_HELP_WORDS = [
   { key: 'gs_score', word: '原神成绩', group: '原神 · 成绩汇总', icon: 'gs-钟离.webp', desc: '全部深渊、配队、持有率、小剧诗与幻想角色' },
   // 入口词不能用 #队伍伤害帮助 —— 那是 teamDamage.js 出详细用法教程图的自有指令
   { key: 'gs_damage', word: '队伍', group: '原神 · 队伍伤害', icon: 'gs-胡桃.webp', desc: '队伍 DPS、自定义手法、换装模拟与详细用法' },
+  { key: 'sr_wiki', word: '星铁图鉴', group: '星铁 · 图鉴', icon: 'sr-logo.webp', desc: '光锥、遗器、位面饰品和物品图鉴' },
   { key: 'sr_abyss', word: '星铁深渊', group: '星铁 · 全部深渊', icon: 'sr-黄泉.webp', desc: '混沌 / 虚构 / 末日 / 异相四模式合一' },
   { key: 'sr_gacha', word: '抽卡记录', group: '星铁 · 抽卡记录', icon: 'sr-卡芙卡.webp', desc: '更新、查看、导入小助手与星穹工坊记录' },
   { key: 'ww_redeem', word: '鸣潮兑换', group: '鸣潮兑换码', icon: 'ww-01.webp', desc: '早柚xwuid账号 · 单码/多码兑换 · 短信续接与记录' },

@@ -4233,6 +4233,70 @@
           "sha256": "08377ebc8c503581418854864f1681bc3336c4d01211a4da14a0025db3d29fee"
         }
       ]
+    },
+    {
+      "id": "sr_wiki",
+      "label": "星铁图鉴",
+      "description": "查询光锥、隧洞遗器、位面饰品与物品。按需下载，缓存可在其他设置手动清理。",
+      "coreApi": 2,
+      "dependencies": [],
+      "entries": [
+        {
+          "path": "apps/srWiki.js",
+          "export": "srWiki"
+        }
+      ],
+      "internal": false,
+      "requiresMiao": false,
+      "minCoreVersion": "2.1.6",
+      "minNodeVersion": "18.17.0",
+      "dependencyVersions": {},
+      "version": "2.1.0",
+      "package": "packages/sr_wiki/2.1.0.xhmp",
+      "sha256": "86a1c450d675eff43083805a2d67a377785fed4e6cb32e59bb3caef246e0deb0",
+      "bytes": 89442,
+      "files": [
+        {
+          "path": "apps/srWiki.js",
+          "size": 7150,
+          "sha256": "23f396ce6218659e34cf9c08d0af9f77958a551f9d64b4f3111159829242233a"
+        },
+        {
+          "path": "resources/sr_wiki/index.json",
+          "size": 224464,
+          "sha256": "51ac4f8d8639426ac811252c4d34c3c63bedd7cdeb5d19c740dc0cef24b53670"
+        },
+        {
+          "path": "resources/sr_wiki/sr_wiki.html",
+          "size": 9524,
+          "sha256": "707fc3dcf267b8a8c1873ba085a91524510b64daf918c02269010e2f56da07d6"
+        },
+        {
+          "path": "utils/srWikiAliases.js",
+          "size": 23774,
+          "sha256": "4f3093fc4628ad01d0a6e7679ae551e228d74b59844dcb8c49b125762f942aaf"
+        },
+        {
+          "path": "utils/srWikiCache.js",
+          "size": 3904,
+          "sha256": "93b2d04ccc8afa0f7cd6083b4df471f0894976fe0f2a4c86a9048b49ac45574e"
+        },
+        {
+          "path": "utils/srWikiClient.js",
+          "size": 6238,
+          "sha256": "297f039ae98f905665ac2ed0fbd551e1acc103c6e712041af6346243f408f3bf"
+        },
+        {
+          "path": "utils/srWikiNames.js",
+          "size": 6960,
+          "sha256": "cd4298f0068b4d61b76ea938a591a3573d13c5e0860e07e2b097b8a32270c4da"
+        },
+        {
+          "path": "utils/srWikiView.js",
+          "size": 10125,
+          "sha256": "aec4258859e6c7532b4d8fd19b17397fd007cb07a59bb5eda7d48792c61a8e5e"
+        }
+      ]
     }
   ]
 }

@@ -34,6 +34,7 @@ export const MODULES = {
   // 小剧诗（miniRoleCombat.js）与幻想角色（role_combat.js）共用同一个键：
   // 过去 role_combat 只拦住了小剧诗，幻想角色漏在外面，锅巴说明与实现不符
   role_combat: { key: 'role_combat', label: '幻想真境剧诗 / 小剧诗' },
+  sr_wiki: { key: 'sr_wiki_enable', label: '星铁图鉴' },
   sr_all_abyss: { key: 'all_abyss', label: '星铁全部深渊' },
   sr_gacha: { key: 'sr_gacha_enable', label: '星铁抽卡记录' },
   nanoka: { key: 'nanoka_abyss_enable', label: '版本配置（深渊/剧诗/危战）' },

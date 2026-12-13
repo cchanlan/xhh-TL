@@ -65,6 +65,10 @@ waves_redeem_enable: true
 # 留空复用上方 waves_tl_gsuid_db；两项都空才自动探测；只读访问 GsData.db。
 waves_redeem_gsuid_db: ""
 abyss_priority: -98
+# 星铁图鉴（*名称 / #星铁图鉴 名称）
+sr_wiki_enable: true
+sr_wiki_priority: 9
+
 # 星铁全部深渊（*全部深渊 / *深渊总览 / #星铁全部深渊）
 all_abyss: true
 all_abyss_render_mode: desktop
