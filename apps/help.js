@@ -188,7 +188,7 @@ export function buildHelpGroups() {
       desc: 'nanoka 图鉴 · 含未实装',
       color: 'cyan',
       list: [
-        { icon: 'gs-logo.webp', module: 'gs_wiki', title: '#名称 / #名称图鉴', desc: '#苍耀、#绝缘套；含未实装武器与圣遗物，同名可加分类或用词条编号' },
+        { icon: 'gs-logo.webp', module: 'gs_wiki', title: '#名称 / #名称图鉴', desc: '#苍耀、#绝缘套。查同名物品用 #原石图鉴、#尘歌壶图鉴、#精准计算图鉴' },
         { icon: 'gs-logo.webp', module: 'gs_wiki', title: '#肇史套 / #遥天套', desc: '新套装别名：肇史、遥天/翠华/奉翠华引，均可加「套」' },
         { icon: 'gs-logo.webp', module: 'gs_wiki', title: '#角色名专武 / #角色别名专武', desc: '例如 #玛薇卡专武、#火神专武、#草神专武；支持已知角色专武' },
         { icon: 'gs-logo.webp', module: 'gs_wiki', title: '#原神图鉴 [分类] 名称', desc: '也可用 #小火花图鉴、#xhh图鉴；分类支持武器、圣遗物、敌人/怪物、背包/材料、洞天/家具等' },

@@ -3424,15 +3424,15 @@
       "minCoreVersion": "2.1.6",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {},
-      "version": "2.1.15",
-      "package": "packages/gs_wiki/2.1.15.xhmp",
-      "sha256": "744cae662786bd5ff8c0f0b46359afa5d5a78f4d7a9dc7a2c51e3ad78b9f4cac",
-      "bytes": 1049126,
+      "version": "2.1.17",
+      "package": "packages/gs_wiki/2.1.17.xhmp",
+      "sha256": "e82d2031c5ad58b6757f2fea36cabedb5dd2b2662b6f4540c0528e70f0840ca3",
+      "bytes": 1050005,
       "files": [
         {
           "path": "apps/gsWiki.js",
-          "size": 5626,
-          "sha256": "277761ce732e200459feea1b6f0824fc694dc7992bf71f53464d77dcb77ea941"
+          "size": 6121,
+          "sha256": "203031706e059c219cad91f30f1e4f66a4b565a12ee7f4483d634e050c332a6a"
         },
         {
           "path": "resources/gs_wiki/gs_wiki.html",
@@ -3456,8 +3456,8 @@
         },
         {
           "path": "utils/gsWikiNames.js",
-          "size": 14589,
-          "sha256": "02da6f87fee59e54f8585493e22b191f9e5a8be2929613615aad4c8f6fe873a2"
+          "size": 15538,
+          "sha256": "3c638346687ad6c2df3cbc512221af65b8c2f39a80b0973fcb055fc53611d5f4"
         },
         {
           "path": "utils/gsWikiPagination.js",
