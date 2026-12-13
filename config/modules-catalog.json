@@ -3429,20 +3429,20 @@
       "minCoreVersion": "2.1.6",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {},
-      "version": "2.1.17",
-      "package": "packages/gs_wiki/2.1.17.xhmp",
-      "sha256": "e82d2031c5ad58b6757f2fea36cabedb5dd2b2662b6f4540c0528e70f0840ca3",
-      "bytes": 1050005,
+      "version": "2.1.20",
+      "package": "packages/gs_wiki/2.1.20.xhmp",
+      "sha256": "d46b6265cbefb6e47e0ffa40a5816eb548f3d1c3d46a575320de8551efc39f22",
+      "bytes": 1052433,
       "files": [
         {
           "path": "apps/gsWiki.js",
-          "size": 6121,
-          "sha256": "203031706e059c219cad91f30f1e4f66a4b565a12ee7f4483d634e050c332a6a"
+          "size": 7497,
+          "sha256": "26f89491d5b480eb842cf87bc2ecbd7424124d44591c89b32a09cedb73daa82c"
         },
         {
           "path": "resources/gs_wiki/gs_wiki.html",
-          "size": 30730,
-          "sha256": "73b9b3b37e1fa9e9c770a3cd6b8bbfd144df0030d260b84b0e79dbdb66b336b6"
+          "size": 28008,
+          "sha256": "3f924eac103529093fa55a448702f58cb97acad5a2c5e172e2a59d1d2d677e6d"
         },
         {
           "path": "resources/gs_wiki/index.json",
@@ -3451,18 +3451,23 @@
         },
         {
           "path": "utils/gsWikiAssets.js",
-          "size": 2367,
-          "sha256": "c437beabeb723f8c0e9cb50e59c9dba7b366ab7156f36aa6080e2ecba7bfc172"
+          "size": 3998,
+          "sha256": "1310df699934340033ebd4e979b7369a21f98c956e100240b87a3617ba0ea096"
+        },
+        {
+          "path": "utils/gsWikiCache.js",
+          "size": 3898,
+          "sha256": "0bc85e8d5c01729d5cc3a6af0905495f410e7d42b8960d74d545b5c5fdf4d9e5"
         },
         {
           "path": "utils/gsWikiClient.js",
-          "size": 7436,
-          "sha256": "d259f9dba3ec7eb47c1b082c3ab2655371c002dc0ed86d6f256287ba1ccf30b0"
+          "size": 6826,
+          "sha256": "70e04ffc27874687fecf9a3ff5b088dd98c86767c24662cc6fcd2bec72ecacc1"
         },
         {
           "path": "utils/gsWikiNames.js",
-          "size": 15538,
-          "sha256": "3c638346687ad6c2df3cbc512221af65b8c2f39a80b0973fcb055fc53611d5f4"
+          "size": 15886,
+          "sha256": "583cf7d25e4525b64e1e747c3329a06fc6efebccabe87487f7b33838ec3a7639"
         },
         {
           "path": "utils/gsWikiPagination.js",

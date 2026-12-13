@@ -690,6 +690,15 @@ export function supportGuoba() {
         },
         { component: 'Divider' },
         {
+          field: 'gs_wiki_cache_action', label: '原神图鉴缓存', component: 'GButtons',
+          bottomHelpMessage: '只清理本机 temp/ystj 中的小火花图鉴缓存。下次查询时重新下载，不会定时清理。',
+          componentProps: { buttons: [{
+            label: '清理图鉴缓存', action: 'clearGsWikiCache', danger: true,
+            confirm: confirmation('确定清理本机的原神图鉴目录、详情、图片和成图缓存吗？下次查询会重新下载。'),
+          }] },
+        },
+        { component: 'Divider' },
+        {
           field: 'tmp_clean_enable',
           label: '启用 tmp 定时清理',
           bottomHelpMessage: '自动清理 plugins/xhh-TL/data/tmp 下的渲染临时图',
@@ -752,6 +761,23 @@ export function supportGuoba() {
         ]},bottomHelpMessage:'看不到上方按钮时，选择操作后点击保存。操作完成后重新打开本页，避免重复提交。'}
       ],
       actions: {
+        async clearGsWikiCache(_args, { Result }) {
+          try {
+            if (!fs.existsSync(path.join(__dirname, 'utils/gsWikiCache.js'))) {
+              return Result.error('请先安装或更新原神图鉴模块并重启机器人。')
+            }
+            const { clearWikiCache } = await import('./utils/gsWikiCache.js')
+            const result = await clearWikiCache()
+            if (result.busy) return Result.error('图鉴正在查询或清理中，请稍后再试。')
+            if (result.failed) return Result.error(`已清理 ${result.removed} 个文件，还有 ${result.failed} 个文件无法删除，请检查文件占用和权限。`)
+            return Result.ok({}, result.removed
+              ? `已清理 ${result.removed} 个图鉴缓存文件，释放 ${(result.bytes / 1048576).toFixed(2)} MB。`
+              : '暂无需要清理的图鉴缓存。')
+          } catch (error) {
+            globalThis.logger?.error?.('[小火花图鉴] 清理失败', error)
+            return Result.error('清理失败，请检查 temp/ystj 目录和文件权限。')
+          }
+        },
         moduleInstall: (args,ctx)=>moduleAction('install',args,ctx),
         moduleUninstall: (args,ctx)=>moduleAction('uninstall',args,ctx),
         moduleUpdate: (args,ctx)=>moduleAction('update',args,ctx),
@@ -774,7 +800,7 @@ export function supportGuoba() {
         }
         const config=readUserConfig()
         for(const [key,value] of Object.entries(data)) {
-          if(key.startsWith('module_')||key==='__proto__'||key==='constructor'||key==='prototype') continue
+          if(key==='gs_wiki_cache_action'||key.startsWith('module_')||key==='__proto__'||key==='constructor'||key==='prototype') continue
           config[key]=value
         }
         writeUserConfig(config)
