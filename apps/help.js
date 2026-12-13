@@ -433,7 +433,11 @@ export function buildHelpGroups() {
         },
         {
           icon: 'spark.webp', module: 'coin_shop', title: '#米游币商城',
-          desc: '私聊打开个人商城：浏览、兑换、预约到点尝试；需本人UID和完整CK',
+          desc: '群里发指令，机器人优先私发链接。也可私聊，支持全角 ＃ 或省略前缀',
+        },
+        {
+          icon: 'coin_shop/mys-mascot.png', module: 'coin_shop', title: '#商城确认 六位数字',
+          desc: '私信失败时，请把自己页面上的指令发回原群。可用全角 ＃，可省略前缀或空格',
         },
       ],
     },

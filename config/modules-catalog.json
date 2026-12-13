@@ -2957,7 +2957,7 @@
     {
       "id": "coin_shop",
       "label": "米游币商城",
-      "description": "私聊打开个人商城，浏览商品、兑换与预约到点尝试。",
+      "description": "优先私发商城链接，私聊失败时在原群确认登录。支持浏览、兑换和预约。",
       "coreApi": 2,
       "dependencies": [
         "shared_account"
@@ -2975,25 +2975,25 @@
       "dependencyVersions": {
         "shared_account": "2.1.4"
       },
-      "version": "2.1.12",
-      "package": "packages/coin_shop/2.1.12.xhmp",
-      "sha256": "aef4af07a888e1ee8812fe8b76f0e00433d41359dbc9265d416941f3be0d4512",
-      "bytes": 72612,
+      "version": "2.1.16",
+      "package": "packages/coin_shop/2.1.16.xhmp",
+      "sha256": "e88ee920b1955f17d62a0ade18d597fb5cd3ee7e252a3ada9d1a50ba16e8a2cd",
+      "bytes": 78215,
       "files": [
         {
           "path": "apps/coinShop.js",
-          "size": 1346,
-          "sha256": "63927697103374d2b1f4842ca11aaa7311c0ee10d7366512403553a5bf5edeab"
+          "size": 2651,
+          "sha256": "fad7cae5c30eada625f49e851552321ef12e1a0f9800964c43095ef8a867e93b"
         },
         {
           "path": "resources/coin_shop/app.js",
-          "size": 14835,
-          "sha256": "d7ab7e6a45bd18d17eda9624fee9ac41217233a772fc9093f5a47e3e9a8f724d"
+          "size": 16301,
+          "sha256": "7409a493f6f2c99698408f42653349b2ac981a8548ece812f24f20a928dac35c"
         },
         {
           "path": "resources/coin_shop/index.html",
-          "size": 3999,
-          "sha256": "d44a1d5d0d967058e067ae8b6bba854a69ff0e20af2d47385472c4f3d110ce00"
+          "size": 4516,
+          "sha256": "86b1c5a25345c7a4fdd51c73bfdd8fafc28adeb64ab38c30c702bdf41347fcb0"
         },
         {
           "path": "resources/coin_shop/mys-logo.webp",
@@ -3026,9 +3026,14 @@
           "sha256": "64233f5710816f78e9a8c50866fe6c2c8132d93484a651d899cfd4d8e5c5dae9"
         },
         {
+          "path": "utils/coinShopDelivery.js",
+          "size": 4097,
+          "sha256": "877edd4a6ee6ef85e81e47d5cebdd4f5834b2ec81b6a2a1872cbe605eae130ec"
+        },
+        {
           "path": "utils/coinShopRuntime.js",
-          "size": 4051,
-          "sha256": "bc23832f13412fa96ebc551fd6486047c2516f909e7fb84b3282603800e00378"
+          "size": 4510,
+          "sha256": "4a4804927379bbcb9724a22feb27c28a5e6c6f120cb79ef558d1bc9af3a97cc5"
         },
         {
           "path": "utils/coinShopService.js",
@@ -3037,13 +3042,13 @@
         },
         {
           "path": "utils/coinShopStore.js",
-          "size": 5941,
-          "sha256": "ff8160b0568613e08a1026dbd0badc3cde45a506397f0de893b36670b4e154bc"
+          "size": 8768,
+          "sha256": "379c97a87bdebb1cf00e38f864994905cf8be78850db3e527e661fd8e2f70d6b"
         },
         {
           "path": "utils/coinShopWeb.js",
-          "size": 7056,
-          "sha256": "536eb8ac975669e0b0b3871c5498065ec342aff881617eae80c35720c0bf8dee"
+          "size": 8079,
+          "sha256": "3f43c0ab726b1e42386517598e8779f088c2abdca0abe79a003097c671f3f8d2"
         }
       ]
     },

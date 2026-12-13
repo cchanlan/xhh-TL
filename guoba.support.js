@@ -613,7 +613,7 @@ export function supportGuoba() {
           component: 'Switch'
         },
         { component: 'SOFT_GROUP_BEGIN', ifShow: false, label: '米游币商城' },
-        { field: 'coin_shop_enable', label: '启用米游币商城', component: 'Switch', bottomHelpMessage: '需安装同名模块。私聊 #米游币商城 获取专属链接，浏览、立即兑换或预约到点尝试。关闭后网页不可用，预约暂停。' },
+        { field: 'coin_shop_enable', label: '启用米游币商城', component: 'Switch', bottomHelpMessage: '需安装同名模块。发送 #米游币商城 获取专属链接。优先私发给本人，私信发送失败时在原群回复，由本人确认登录。关闭后网页不可用，预约暂停。' },
         { field: 'coin_shop_public_url', label: '商城访问地址', component: 'Input', bottomHelpMessage: '复用现有网页端口，JiuLi使用2536。留空沿用宿主Bot.url；反向代理时填写可访问的HTTP/HTTPS地址，商城路径自动为 /xhh-shop/。不另开端口。' },
         { field: 'coin_shop_max_plans', label: '每人预约上限', component: 'InputNumber', componentProps: { min: 1, max: 50 }, bottomHelpMessage: '待执行预约数量，默认20。历史记录持续保留。' },
         { field: 'coin_shop_attempts', label: '到点尝试次数', component: 'InputNumber', componentProps: { min: 1, max: 10 }, bottomHelpMessage: '默认10次，成功即停。仅官方明确尚未开放或服务繁忙时重试；验证码、限流或提交结果不明立即停止。' },
