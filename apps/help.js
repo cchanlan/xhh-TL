@@ -208,7 +208,7 @@ export function buildHelpGroups() {
           title: '#全部深渊',
           // 这条只有原神：星铁同名功能走 * 前缀（见下方「星铁 · 全部深渊」板块），
           // 不带 * 的 #全部深渊 就是原神，所以标题不加游戏名，desc 里点明去处
-          desc: '原神：螺旋 + 危战 + 小剧诗 三列合一；星铁同名功能发 *全部深渊',
+          desc: '原神：螺旋 12 层 + 危战 + 小剧诗 三列合一；星铁同名功能发 *全部深渊',
         },
         {
           icon: 'gs-莫娜.webp',
@@ -276,7 +276,7 @@ export function buildHelpGroups() {
         {
           icon: 'gs-夜兰.webp',
           module: 'team_damage',
-          title: '#队伍伤害 …队伍… 钟离e,班尼特q,香菱q',
+          title: '#队伍伤害 钟离,班尼特,香菱,行秋 钟离长e,班尼特q,香菱q,e',
           desc: '自定义手法：e/长e/短e/q/zj/a1~a6，同角色连招可省名',
         },
         {
@@ -702,6 +702,14 @@ export class help extends plugin {
 
     const groups = withIconSrc([section])
     try {
+      if (entry.key === 'gs_damage' && e.runtime?.render) {
+        // 支持独立更新核心：旧模块继续使用通用子帮助。
+        const damage = await import('./teamDamage.js').catch(() => null)
+        if (damage?.renderDamageQuickHelp) {
+          const result = await damage.renderDamageQuickHelp(e, groups[0].list)
+          return result === false ? e.reply(groupsToText(groups), quoteEnabled()) : result
+        }
+      }
       return await this.renderHelpImage(e, {
         groups,
         title: `小火花帮助 · ${section.group}`,

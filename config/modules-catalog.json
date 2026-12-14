@@ -83,11 +83,31 @@
       "dependencyVersions": {
         "shared_account": "2.1.4"
       },
-      "version": "2.1.5",
-      "package": "packages/shared_gs/2.1.5.xhmp",
-      "sha256": "fe7cf7e58089e7ff22ee37e6903c7f3a5ec428be7acb2cf025d3b2ef06cf8b92",
-      "bytes": 5524,
+      "version": "2.1.6",
+      "package": "packages/shared_gs/2.1.6.xhmp",
+      "sha256": "5af880a055e698cfb031d5e1a7e3154eb8d20ef1e0232ba8d6fedaf3a7bb676c",
+      "bytes": 13609,
       "files": [
+        {
+          "path": "resources/folio/base.css",
+          "size": 5878,
+          "sha256": "42617f54843d723ec14eb204d6491eb0605927ac7a100e657576d7c9bc3533c7"
+        },
+        {
+          "path": "resources/folio/cards.css",
+          "size": 3320,
+          "sha256": "abf43e0553cdbc7702b41aef0b20681b016922853dc33c4d176d67f388e16677"
+        },
+        {
+          "path": "resources/folio/sky.html",
+          "size": 3075,
+          "sha256": "bb998b1c3d5993b45fe8d052518c31eebd8113b3883494e7e0449586e4b7374d"
+        },
+        {
+          "path": "utils/gsFolio.js",
+          "size": 1570,
+          "sha256": "27bc27a2355987e6ea8beed3139b5fc43fe8334a22e8b6dfce40a33011726096"
+        },
         {
           "path": "utils/gsHelper.js",
           "size": 4818,
@@ -153,28 +173,28 @@
       "minCoreVersion": "2.1.0",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {
-        "shared_gs": "2.1.5",
+        "shared_gs": "2.1.6",
         "shared_fonts": "2.1.0-0e53a82b3dea"
       },
-      "version": "2.1.8",
-      "package": "packages/abyss_team/2.1.8.xhmp",
-      "sha256": "44794f6916e6ba78d8c1a078eda11783efce79ecb2aa48c44c33296d633f0d1a",
-      "bytes": 13913,
+      "version": "2.1.9",
+      "package": "packages/abyss_team/2.1.9.xhmp",
+      "sha256": "9711c8622eac754c9dba04b9984417427e79a7e0ddc42c15edc98856302d45ee",
+      "bytes": 8510,
       "files": [
         {
           "path": "apps/abyssTeam.js",
-          "size": 9546,
-          "sha256": "c696db8b46597bfe37bdf180774fb922508027a412d79b4aa54f251619a4c311"
+          "size": 9823,
+          "sha256": "9c9a06fac2e801972652d3be3ad832d090f2328b8f2394c3dd08cff7c9f0e811"
         },
         {
           "path": "resources/abyss_team/abyss_team.css",
-          "size": 13907,
-          "sha256": "45a6dfbecfad174823b62c1ee3d6de255bacfab86351f1893df9bc2b7d6c5ba5"
+          "size": 70,
+          "sha256": "0827ea98afa95d49a7176ad7634d32d3c4102fc4cb8ebbd29ddc402e4f4cc3c4"
         },
         {
           "path": "resources/abyss_team/abyss_team.html",
-          "size": 4904,
-          "sha256": "6654370dcc533f02c76eb4f238b99c79f57f973429cf1c2b097bfd6973718aa5"
+          "size": 4063,
+          "sha256": "a580e251c2750a0ec857ffcd125b17175b6296679568c285b9f50601196fc8b5"
         }
       ]
     },
@@ -3382,33 +3402,33 @@
       "minCoreVersion": "2.1.0",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {
-        "shared_gs": "2.1.5",
+        "shared_gs": "2.1.6",
         "shared_fonts": "2.1.0-0e53a82b3dea"
       },
-      "version": "2.1.8",
-      "package": "packages/gs_all_abyss/2.1.8.xhmp",
-      "sha256": "e7bf09a538bfb967598ec43329d995386fcbeb3efaa5d8ac0abb1a59506adb7f",
-      "bytes": 28949,
+      "version": "2.1.9",
+      "package": "packages/gs_all_abyss/2.1.9.xhmp",
+      "sha256": "f527d559584af813a849093774075fead04f21fdb062ac5ed28ee4334a3192df",
+      "bytes": 21411,
       "files": [
         {
           "path": "apps/gsAllAbyss.js",
-          "size": 29404,
-          "sha256": "043df7d0578a60478bbcd8542563cd8d0619646ad6059cbb309d4b2693d4a61c"
+          "size": 22533,
+          "sha256": "ea6b0f34e6da733d6660e798616ddb5b20af311842b109cbe34ce5db61558b2b"
         },
         {
           "path": "resources/gs_all_abyss/char-mcard.html",
           "size": 986,
-          "sha256": "073f10bfcee48b2a3729b3ce58be552f8b45b50a7590e992a4abfb8f81638de0"
+          "sha256": "06fdee258dc6f1d0a3f7c7ef1aedcd834355cb4b9b0b31da204eacfe82e4b0bb"
         },
         {
           "path": "resources/gs_all_abyss/gs_all_abyss.css",
-          "size": 22095,
-          "sha256": "8d7f282a75cbc403b1ccc13e34b462451906ddf0456c3f28454bb0f8d207c685"
+          "size": 11276,
+          "sha256": "b62c987b061dec8ea46a508be8cbd1ec513ed46c2034953054add92f46741ec4"
         },
         {
           "path": "resources/gs_all_abyss/gs_all_abyss.html",
-          "size": 11852,
-          "sha256": "c6240f844a7baf863918445e777ea195931db57aaf10ebd5cc09d9d07f9a6b23"
+          "size": 7195,
+          "sha256": "644674e20ed0dac70414c94b8c58a67b43d0d9d2726dce65214b7fa2f364420e"
         }
       ]
     },
@@ -3501,28 +3521,28 @@
       "minCoreVersion": "2.1.0",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {
-        "shared_gs": "2.1.5",
+        "shared_gs": "2.1.6",
         "shared_fonts": "2.1.0-0e53a82b3dea"
       },
-      "version": "2.1.8",
-      "package": "packages/hard_team/2.1.8.xhmp",
-      "sha256": "fd74ae607710ecc46b88bf5e08dc5547f20821a93385213ab60c790e331558af",
-      "bytes": 13761,
+      "version": "2.1.9",
+      "package": "packages/hard_team/2.1.9.xhmp",
+      "sha256": "4161742c3553f7f58bfedf290a61a80ffd6b6a9bc840019575443034d1ea4670",
+      "bytes": 8172,
       "files": [
         {
           "path": "apps/hardTeam.js",
-          "size": 8452,
-          "sha256": "1ea9dee100acabe158d45af35837defaf94c747c5a63bdbbd79e27002276045f"
+          "size": 8698,
+          "sha256": "481a99d5f5a310c68bda97be5df58e63257d42a1e82420ea2772a48480c83b09"
         },
         {
           "path": "resources/hard_team/hard_team.css",
-          "size": 13962,
-          "sha256": "b6169663eec34501ce198fef083faf1683c3ba0a12fa933cee1685cbfe73fefb"
+          "size": 70,
+          "sha256": "0827ea98afa95d49a7176ad7634d32d3c4102fc4cb8ebbd29ddc402e4f4cc3c4"
         },
         {
           "path": "resources/hard_team/hard_team.html",
-          "size": 4139,
-          "sha256": "f11d8c6dbd8efcbf521719cc2e7fa365c18496c5ac37acaad5d6bc4690af5c6b"
+          "size": 3946,
+          "sha256": "929fff75b29502af8569d6f45c76ed80edee4c1bfcc9cc5816494108ee076872"
         }
       ]
     },
@@ -3546,28 +3566,28 @@
       "minCoreVersion": "2.1.0",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {
-        "shared_gs": "2.1.5",
+        "shared_gs": "2.1.6",
         "shared_fonts": "2.1.0-0e53a82b3dea"
       },
-      "version": "2.1.8",
-      "package": "packages/hold_rate/2.1.8.xhmp",
-      "sha256": "72607239811336a40169a1d5cc97e4ec6af140c14ae486f7619fc3b700cc2277",
-      "bytes": 11549,
+      "version": "2.1.9",
+      "package": "packages/hold_rate/2.1.9.xhmp",
+      "sha256": "bdd77a2f89703e6c10a41662aca3d69de08d54b600b71b6b71d1a9ad11fc3c9f",
+      "bytes": 6299,
       "files": [
         {
           "path": "apps/holdRate.js",
-          "size": 4792,
-          "sha256": "61dc11503d8fc7cb3db134b4bf4fa911f12ec0df458f299ad1c9b8a7b1390010"
+          "size": 5308,
+          "sha256": "ea86180db0eb95035d3cbe5d806e6718c4f095e8b5b9403a366094a43a3e3ef8"
         },
         {
           "path": "resources/hold_rate/hold_rate.css",
-          "size": 13627,
-          "sha256": "a53a709884c081379ea47e54601d241aef1e03706cd38fff31769ec3f6b21116"
+          "size": 71,
+          "sha256": "81082e96b482e9d09cf832f994c0ec52bade42f0468f98673582bd432ac825d5"
         },
         {
           "path": "resources/hold_rate/hold_rate.html",
-          "size": 4570,
-          "sha256": "b219e953471f811b92f606aaa14929361e97fe77d9ac194e0f44ddb9853a83e7"
+          "size": 4018,
+          "sha256": "603a5df3f2515bd0290788a5947a98a1ba66747f9b271b70deeca2cad7e28988"
         }
       ]
     },
@@ -3805,44 +3825,79 @@
       "minCoreVersion": "2.1.0",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {
-        "shared_gs": "2.1.5",
+        "shared_gs": "2.1.6",
         "shared_fonts": "2.1.0-0e53a82b3dea",
         "shared_versions": "2.1.0-0e6a650cb52b"
       },
-      "version": "2.1.8",
-      "package": "packages/role_combat/2.1.8.xhmp",
-      "sha256": "352e1371e429a5b30ef2f28cc5523b753e953c711fdfd1402b82458e0d541381",
-      "bytes": 31742,
+      "version": "2.1.9",
+      "package": "packages/role_combat/2.1.9.xhmp",
+      "sha256": "b5a02f89037aae92881561bc45b18184f2ad7d0d5fb7b876a10e99e736f10d82",
+      "bytes": 80082,
       "files": [
         {
           "path": "apps/miniRoleCombat.js",
-          "size": 14302,
-          "sha256": "2f0f904b7108fceb96371623054e159a4367bca5e83f440b13c9f7929bf8cfb6"
+          "size": 14491,
+          "sha256": "fe9bf37a89959cde8a4c24721e43327533770e3239ddd53f35d8a3b575325a41"
         },
         {
           "path": "apps/role_combat.js",
-          "size": 16884,
-          "sha256": "31ec56488528a07d2da0cdcaf36c6612ba36adb3fb94abe4d1abce70fd6178bb"
+          "size": 18121,
+          "sha256": "90b1c5c070a42c5ee73196672cd1899ebf8ce1ffc3d822ae320183f187696a45"
+        },
+        {
+          "path": "resources/role_combat/elements/anemo.png",
+          "size": 10519,
+          "sha256": "dae0d86f8d44f80e950677fde5a83d76cb99afcf562448af9d17bdeda85e34cc"
+        },
+        {
+          "path": "resources/role_combat/elements/cryo.png",
+          "size": 10243,
+          "sha256": "66c5ff6d8905b937d09664a6f1d6df0ff75ffb5ccc2a9bd289f7541557cdac35"
+        },
+        {
+          "path": "resources/role_combat/elements/dendro.png",
+          "size": 10108,
+          "sha256": "aad5c1943cb32b719c0e32020f782e2083357ede91b44c91bd4638c2dd6e25ab"
+        },
+        {
+          "path": "resources/role_combat/elements/electro.png",
+          "size": 8641,
+          "sha256": "79901c5a94e5b8774c7bccff3f58434d91b85af9cfa79a441a6ca136ee327c91"
+        },
+        {
+          "path": "resources/role_combat/elements/geo.png",
+          "size": 9576,
+          "sha256": "1b22e18b7c5fb1697a0c5f8ddfe7564732da16256dac2eb34022affec0c40b0f"
+        },
+        {
+          "path": "resources/role_combat/elements/hydro.png",
+          "size": 8834,
+          "sha256": "cf256a7e2af88ea8850d4ae2740725c13b4e32c362e51815d90b82a0a2c350b9"
+        },
+        {
+          "path": "resources/role_combat/elements/pyro.png",
+          "size": 9819,
+          "sha256": "c8f2b3a8eb16e3e4e77d8976a8d781b80879d1b9b98014e1456f09f68f09ef27"
         },
         {
           "path": "resources/role_combat/mini_role_combat.css",
-          "size": 13200,
-          "sha256": "41baaaab41ab21d8c0a40d90ee80889a8ca3cc3c6992b3d9f5c332b8d34a6891"
+          "size": 4161,
+          "sha256": "2fb3e575d56dc1440fce3dfae4e8ae8b4d35a1b6a249cb7de6432d4f2789d4ba"
         },
         {
           "path": "resources/role_combat/mini_role_combat.html",
-          "size": 5277,
-          "sha256": "8a5f6a528d42cf333ce5ac8f4015a82221f481ca59862f6a7a6629cd30cb0974"
+          "size": 5373,
+          "sha256": "445db44160d9359cc60864638e02dc1821820261acb08da15a3e6e3bc9c723b3"
         },
         {
           "path": "resources/role_combat/role_combat.css",
-          "size": 16412,
-          "sha256": "c3888f27f506636564adfad94316800a2d4e6faf4b43234c2b7259560946d818"
+          "size": 5008,
+          "sha256": "dc0bcf96c7fbf1a9b9a04924ea75cc890947e4b8d578da5bcfdc8ab1d0bafe7f"
         },
         {
           "path": "resources/role_combat/role_combat.html",
-          "size": 6009,
-          "sha256": "17caccd115c6563e80e2bf811a2419986ae95bb45f8a3134c501d03d0b908e53"
+          "size": 8034,
+          "sha256": "1131be8e67efaf32fccece5d6e2c49ec42e407f7108eb30e087b06aadbad0651"
         }
       ]
     },
@@ -3903,10 +3958,10 @@
         "shared_account": "2.1.4",
         "shared_fonts": "2.1.0-0e53a82b3dea"
       },
-      "version": "2.1.7",
-      "package": "packages/sr_all_abyss/2.1.7.xhmp",
-      "sha256": "1002675f1de18f003bbb0fc72762a183d41ab3660396438bde0d20410bbece66",
-      "bytes": 2684153,
+      "version": "2.1.8",
+      "package": "packages/sr_all_abyss/2.1.8.xhmp",
+      "sha256": "aeae3b10dfee11232fe6eeaa77752021aea96acb07d8fc3ce1683e41327c213f",
+      "bytes": 2674216,
       "files": [
         {
           "path": "apps/Abyss.js",
@@ -3915,18 +3970,18 @@
         },
         {
           "path": "apps/allAbyssModule.js",
-          "size": 28089,
-          "sha256": "07d9aee4be548f29f066475750e3b80b5d9fad176a40f3e5615e2e5ff0268d8d"
+          "size": 20081,
+          "sha256": "db30ba0db98e6156e5941d4b689f0038826ca97c5d5bf7e6fb1833bdd00e5e73"
         },
         {
           "path": "resources/all-abyss-mobile.html",
-          "size": 6240,
-          "sha256": "0f5ccfe6ea817bbf94c22d56631a0f29ec0b50509c452e8171b7138772c41d5e"
+          "size": 76,
+          "sha256": "7a33f3391de49ca78aebaa17564d259a6fde89233a6d82a28909d7ed0a2f0944"
         },
         {
           "path": "resources/all-abyss.html",
-          "size": 7864,
-          "sha256": "445e491cbe40c554df60e256961e14a938d58d5aa8e14aea96132d57cb9dc87d"
+          "size": 4629,
+          "sha256": "f71081249dec08b20c180cdfb3467c3c6f6c422faa77edd459694dee3ce5e4ee"
         },
         {
           "path": "resources/background.png",
@@ -3935,8 +3990,8 @@
         },
         {
           "path": "resources/sr_all_abyss.css",
-          "size": 19276,
-          "sha256": "e791f918dcd467e1856af60a7746c6a60abc9b6214af1cca90bab3a4bd971a49"
+          "size": 7517,
+          "sha256": "7ad14034b576e592458679548e7a7b0934b5dcc4ac02e7fb4f651c3d4abd906e"
         }
       ]
     },
@@ -4035,33 +4090,33 @@
       "minCoreVersion": "2.1.0",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {
-        "shared_gs": "2.1.5",
+        "shared_gs": "2.1.6",
         "shared_fonts": "2.1.0-0e53a82b3dea"
       },
-      "version": "2.1.7",
-      "package": "packages/team_damage/2.1.7.xhmp",
-      "sha256": "76c514cf35aa51d256c1e3926654f6c7d099d95501db6291257ab656a556634c",
-      "bytes": 41428,
+      "version": "2.1.8",
+      "package": "packages/team_damage/2.1.8.xhmp",
+      "sha256": "9d1416b550b2699aca7fe262d515e8dea6a38d053dd08736b1c07c30bcdf1ab5",
+      "bytes": 41724,
       "files": [
         {
           "path": "apps/teamDamage.js",
-          "size": 26216,
-          "sha256": "c322ddb95c2dc313eb64dc9e875091c07329c855cc8d4a9c9773f39e7b435f16"
+          "size": 27495,
+          "sha256": "1db23536b617a3dc706a9b21c00928d8f1de109dba137b99a50448e53037b14e"
         },
         {
           "path": "resources/team_damage/team_damage.css",
-          "size": 16215,
-          "sha256": "5692c9dacd9be46b0fedede73e650191c420a67836a2ea8ee79ebf75831687ec"
+          "size": 7465,
+          "sha256": "d179f4bc4d247d8dae972cc69736a0357fdcff5410b8ec0e5a2e7a5e947d07c6"
         },
         {
           "path": "resources/team_damage/team_damage.html",
-          "size": 6446,
-          "sha256": "98e631a4dd56832c93c8b043c49802f3ae4975af5f6f846c78a9e7883a183d44"
+          "size": 7696,
+          "sha256": "2865feb3f305e4c610ba6dcaed1bcb3c512161708aede4368a983cc04b56fa50"
         },
         {
           "path": "resources/team_damage/team_damage_help.html",
-          "size": 3275,
-          "sha256": "f8d8c55dac85cb05711ffba566a5eb793c9f36836e11ae2029a530e196ea580d"
+          "size": 5786,
+          "sha256": "38913cf2378fea0dc800aa7b5a35aeef1e00086d2d94ade419ef6db7c619ce46"
         },
         {
           "path": "utils/teyvatDamage.js",

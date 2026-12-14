@@ -298,7 +298,7 @@ export function supportGuoba() {
         {
           field: 'gs_all_abyss_theme',
           label: '全部深渊主题',
-          bottomHelpMessage: '毛玻璃遮罩配色。浅色=白玻璃；深色=黑色半透明',
+          bottomHelpMessage: '原神图鉴配色，可选暖色浅底或深色背景',
           component: 'Select',
           componentProps: {
             options: [
@@ -330,7 +330,7 @@ export function supportGuoba() {
         {
           field: 'abyss_team_theme',
           label: '深渊配队主题',
-          bottomHelpMessage: '毛玻璃遮罩配色。浅色=白玻璃；深色=黑色半透明。留空则跟随「全部深渊主题」',
+          bottomHelpMessage: '原神图鉴配色，可选暖色浅底或深色背景。留空则跟随「全部深渊主题」',
           component: 'Select',
           componentProps: {
             options: [
@@ -362,7 +362,7 @@ export function supportGuoba() {
         {
           field: 'hard_team_theme',
           label: '危战配队主题',
-          bottomHelpMessage: '毛玻璃遮罩配色。浅色=白玻璃；深色=黑色半透明。留空则跟随「全部深渊主题」',
+          bottomHelpMessage: '原神图鉴配色，可选暖色浅底或深色背景。留空则跟随「全部深渊主题」',
           component: 'Select',
           componentProps: {
             options: [
@@ -407,7 +407,7 @@ export function supportGuoba() {
         {
           field: 'hold_rate_theme',
           label: '角色持有率主题',
-          bottomHelpMessage: '毛玻璃遮罩配色。浅色=白玻璃；深色=黑色半透明。留空则跟随「全部深渊主题」',
+          bottomHelpMessage: '原神图鉴配色，可选暖色浅底或深色背景。留空则跟随「全部深渊主题」',
           component: 'Select',
           componentProps: {
             options: [
@@ -496,7 +496,7 @@ export function supportGuoba() {
         {
           field: 'all_abyss',
           label: '启用星铁全部深渊查询',
-          bottomHelpMessage: '是否启用星铁全部深渊三合一查询（混沌回忆、虚构叙事、末日幻影）。关掉后 *全部深渊 / *深渊总览 / #星铁全部深渊 不再响应，帮助图里该板块一并隐藏',
+          bottomHelpMessage: '是否启用星铁全部深渊四模式查询（混沌回忆、末日幻影、虚构叙事、异相仲裁）。关掉后 *全部深渊 / *深渊总览 / #星铁全部深渊 不再响应，帮助图里该板块一并隐藏',
           component: 'Switch'
         },
         {
