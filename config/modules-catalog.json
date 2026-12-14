@@ -3637,30 +3637,85 @@
         "shared_versions": "2.1.0-0e6a650cb52b",
         "shared_fonts": "2.1.0-0e53a82b3dea"
       },
-      "version": "2.1.0-66f635df27fe",
-      "package": "packages/nanoka/2.1.0-66f635df27fe.xhmp",
-      "sha256": "3bf22b56a222d691d7fa4c15cf763ec1295a34764353fc14c8b555689c700b9f",
-      "bytes": 30392,
+      "version": "2.1.1",
+      "package": "packages/nanoka/2.1.1.xhmp",
+      "sha256": "f22b31fbf9f59c61ace0812a635e0556f573f5310bea32bfd1877deec3455d87",
+      "bytes": 91924,
       "files": [
         {
           "path": "apps/nanokaAbyss.js",
-          "size": 34840,
-          "sha256": "127e7b9ea48448c0db5a422f97603f41f5357c6a5cdd0f6d499623fb5215bcea"
+          "size": 35094,
+          "sha256": "7323882c7fc0752d5d41291fe666e42bb257800e4a0123d3b24b6bf4e5036dbb"
         },
         {
-          "path": "resources/leyline_luna/leyline_luna.html",
-          "size": 9373,
-          "sha256": "4fa42cc63deb5329f44d599222a8bb1d56a33088d339a3fc9fc42ddee4841af0"
+          "path": "resources/nanoka_abyss/elements/anemo.png",
+          "size": 10519,
+          "sha256": "dae0d86f8d44f80e950677fde5a83d76cb99afcf562448af9d17bdeda85e34cc"
         },
         {
-          "path": "resources/nanoka_abyss/nanoka_abyss.css",
-          "size": 12751,
-          "sha256": "8d49cc68774b0ea32b9f2328ccebbc2bb1afb56059b3de59dde8674f86a1320c"
+          "path": "resources/nanoka_abyss/elements/cryo.png",
+          "size": 10243,
+          "sha256": "66c5ff6d8905b937d09664a6f1d6df0ff75ffb5ccc2a9bd289f7541557cdac35"
         },
         {
-          "path": "resources/nanoka_abyss/nanoka_abyss.html",
-          "size": 23008,
-          "sha256": "322d53670a991f4f430f999f39c07ea932446f8e3cf3a0136aebd0aacd07f930"
+          "path": "resources/nanoka_abyss/elements/dendro.png",
+          "size": 10108,
+          "sha256": "aad5c1943cb32b719c0e32020f782e2083357ede91b44c91bd4638c2dd6e25ab"
+        },
+        {
+          "path": "resources/nanoka_abyss/elements/electro.png",
+          "size": 8641,
+          "sha256": "79901c5a94e5b8774c7bccff3f58434d91b85af9cfa79a441a6ca136ee327c91"
+        },
+        {
+          "path": "resources/nanoka_abyss/elements/geo.png",
+          "size": 9576,
+          "sha256": "1b22e18b7c5fb1697a0c5f8ddfe7564732da16256dac2eb34022affec0c40b0f"
+        },
+        {
+          "path": "resources/nanoka_abyss/elements/hydro.png",
+          "size": 8834,
+          "sha256": "cf256a7e2af88ea8850d4ae2740725c13b4e32c362e51815d90b82a0a2c350b9"
+        },
+        {
+          "path": "resources/nanoka_abyss/elements/pyro.png",
+          "size": 9819,
+          "sha256": "c8f2b3a8eb16e3e4e77d8976a8d781b80879d1b9b98014e1456f09f68f09ef27"
+        },
+        {
+          "path": "resources/nanoka_abyss/gi.css",
+          "size": 9476,
+          "sha256": "bf047c11ffba998dca5d3769b8b3a0632545f5b637642f42b56e0c685c0dff50"
+        },
+        {
+          "path": "resources/nanoka_abyss/gi.html",
+          "size": 10217,
+          "sha256": "a953cca984a1a62d717a94c4e4d5fcde4253d82fd21f60be007e712091b43817"
+        },
+        {
+          "path": "resources/nanoka_abyss/gs-base.css",
+          "size": 5878,
+          "sha256": "42617f54843d723ec14eb204d6491eb0605927ac7a100e657576d7c9bc3533c7"
+        },
+        {
+          "path": "resources/nanoka_abyss/gs-sky.html",
+          "size": 3075,
+          "sha256": "bb998b1c3d5993b45fe8d052518c31eebd8113b3883494e7e0449586e4b7374d"
+        },
+        {
+          "path": "resources/nanoka_abyss/hsr.css",
+          "size": 10700,
+          "sha256": "326b437903db0d3460e4010f33666845ac38cc7008df5a09a61a273a85f8a7dd"
+        },
+        {
+          "path": "resources/nanoka_abyss/hsr.html",
+          "size": 4370,
+          "sha256": "6d9ec8a92b0a70d591c289df19b6fd22a2ab05f3e331deecdd853bdc7d88e656"
+        },
+        {
+          "path": "utils/nanokaView.js",
+          "size": 3388,
+          "sha256": "f8feb583aea6d2879ce22b8b7cbf707563694f5559834018b7e74ad7b055d890"
         }
       ]
     },
@@ -4071,6 +4126,70 @@
       ]
     },
     {
+      "id": "sr_wiki",
+      "label": "星铁图鉴",
+      "description": "查询光锥、隧洞遗器、位面饰品与物品。按需下载，缓存可在其他设置手动清理。",
+      "coreApi": 2,
+      "dependencies": [],
+      "entries": [
+        {
+          "path": "apps/srWiki.js",
+          "export": "srWiki"
+        }
+      ],
+      "internal": false,
+      "requiresMiao": false,
+      "minCoreVersion": "2.1.6",
+      "minNodeVersion": "18.17.0",
+      "dependencyVersions": {},
+      "version": "2.1.0",
+      "package": "packages/sr_wiki/2.1.0.xhmp",
+      "sha256": "86a1c450d675eff43083805a2d67a377785fed4e6cb32e59bb3caef246e0deb0",
+      "bytes": 89442,
+      "files": [
+        {
+          "path": "apps/srWiki.js",
+          "size": 7150,
+          "sha256": "23f396ce6218659e34cf9c08d0af9f77958a551f9d64b4f3111159829242233a"
+        },
+        {
+          "path": "resources/sr_wiki/index.json",
+          "size": 224464,
+          "sha256": "51ac4f8d8639426ac811252c4d34c3c63bedd7cdeb5d19c740dc0cef24b53670"
+        },
+        {
+          "path": "resources/sr_wiki/sr_wiki.html",
+          "size": 9524,
+          "sha256": "707fc3dcf267b8a8c1873ba085a91524510b64daf918c02269010e2f56da07d6"
+        },
+        {
+          "path": "utils/srWikiAliases.js",
+          "size": 23774,
+          "sha256": "4f3093fc4628ad01d0a6e7679ae551e228d74b59844dcb8c49b125762f942aaf"
+        },
+        {
+          "path": "utils/srWikiCache.js",
+          "size": 3904,
+          "sha256": "93b2d04ccc8afa0f7cd6083b4df471f0894976fe0f2a4c86a9048b49ac45574e"
+        },
+        {
+          "path": "utils/srWikiClient.js",
+          "size": 6238,
+          "sha256": "297f039ae98f905665ac2ed0fbd551e1acc103c6e712041af6346243f408f3bf"
+        },
+        {
+          "path": "utils/srWikiNames.js",
+          "size": 6960,
+          "sha256": "cd4298f0068b4d61b76ea938a591a3573d13c5e0860e07e2b097b8a32270c4da"
+        },
+        {
+          "path": "utils/srWikiView.js",
+          "size": 10125,
+          "sha256": "aec4258859e6c7532b4d8fd19b17397fd007cb07a59bb5eda7d48792c61a8e5e"
+        }
+      ]
+    },
+    {
       "id": "team_damage",
       "label": "队伍伤害",
       "description": "读取喵喵面板，计算队伍伤害并比较搭配。",
@@ -4286,70 +4405,6 @@
           "path": "utils/wavesRedeemCodes.js",
           "size": 3741,
           "sha256": "08377ebc8c503581418854864f1681bc3336c4d01211a4da14a0025db3d29fee"
-        }
-      ]
-    },
-    {
-      "id": "sr_wiki",
-      "label": "星铁图鉴",
-      "description": "查询光锥、隧洞遗器、位面饰品与物品。按需下载，缓存可在其他设置手动清理。",
-      "coreApi": 2,
-      "dependencies": [],
-      "entries": [
-        {
-          "path": "apps/srWiki.js",
-          "export": "srWiki"
-        }
-      ],
-      "internal": false,
-      "requiresMiao": false,
-      "minCoreVersion": "2.1.6",
-      "minNodeVersion": "18.17.0",
-      "dependencyVersions": {},
-      "version": "2.1.0",
-      "package": "packages/sr_wiki/2.1.0.xhmp",
-      "sha256": "86a1c450d675eff43083805a2d67a377785fed4e6cb32e59bb3caef246e0deb0",
-      "bytes": 89442,
-      "files": [
-        {
-          "path": "apps/srWiki.js",
-          "size": 7150,
-          "sha256": "23f396ce6218659e34cf9c08d0af9f77958a551f9d64b4f3111159829242233a"
-        },
-        {
-          "path": "resources/sr_wiki/index.json",
-          "size": 224464,
-          "sha256": "51ac4f8d8639426ac811252c4d34c3c63bedd7cdeb5d19c740dc0cef24b53670"
-        },
-        {
-          "path": "resources/sr_wiki/sr_wiki.html",
-          "size": 9524,
-          "sha256": "707fc3dcf267b8a8c1873ba085a91524510b64daf918c02269010e2f56da07d6"
-        },
-        {
-          "path": "utils/srWikiAliases.js",
-          "size": 23774,
-          "sha256": "4f3093fc4628ad01d0a6e7679ae551e228d74b59844dcb8c49b125762f942aaf"
-        },
-        {
-          "path": "utils/srWikiCache.js",
-          "size": 3904,
-          "sha256": "93b2d04ccc8afa0f7cd6083b4df471f0894976fe0f2a4c86a9048b49ac45574e"
-        },
-        {
-          "path": "utils/srWikiClient.js",
-          "size": 6238,
-          "sha256": "297f039ae98f905665ac2ed0fbd551e1acc103c6e712041af6346243f408f3bf"
-        },
-        {
-          "path": "utils/srWikiNames.js",
-          "size": 6960,
-          "sha256": "cd4298f0068b4d61b76ea938a591a3573d13c5e0860e07e2b097b8a32270c4da"
-        },
-        {
-          "path": "utils/srWikiView.js",
-          "size": 10125,
-          "sha256": "aec4258859e6c7532b4d8fd19b17397fd007cb07a59bb5eda7d48792c61a8e5e"
         }
       ]
     }
