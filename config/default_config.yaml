@@ -109,6 +109,9 @@ hold_rate: true
 hold_rate_theme: ""
 hold_rate_priority: -98
 
+# 图鉴 GitCode 资源仓只读令牌（可选，原神与星铁图鉴共用；留空或失效时匿名读取，也可用环境变量 XHH_GITCODE_TOKEN）
+gitcode_token: ""
+
 gs_wiki_enable: true
 gs_wiki_priority: 9
 

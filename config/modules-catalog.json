@@ -3449,10 +3449,10 @@
       "minCoreVersion": "2.1.6",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {},
-      "version": "2.1.21",
-      "package": "packages/gs_wiki/2.1.21.xhmp",
-      "sha256": "b356d0cb58c6e722e5da071bc18d1f98ef9b8734633dbe8ec7e67e59bbeb694d",
-      "bytes": 1051562,
+      "version": "2.1.22",
+      "package": "packages/gs_wiki/2.1.22.xhmp",
+      "sha256": "c3b75340eb5067c3f18698bd4baf81ba93327de5eb6b0b0c4cafcfdbfc93089e",
+      "bytes": 1052877,
       "files": [
         {
           "path": "apps/gsWiki.js",
@@ -3471,8 +3471,8 @@
         },
         {
           "path": "utils/gsWikiAssets.js",
-          "size": 3973,
-          "sha256": "843b3e74fda46f5fb6cf0aac58235747b774115113dc01c64e8edf7fb91b2d86"
+          "size": 4236,
+          "sha256": "d4b9e0dc767d9551773b2541ba94b479ddeec4eeb5c6e4ae5859b53ab6f0c8bf"
         },
         {
           "path": "utils/gsWikiCache.js",
@@ -3481,8 +3481,8 @@
         },
         {
           "path": "utils/gsWikiClient.js",
-          "size": 6826,
-          "sha256": "70e04ffc27874687fecf9a3ff5b088dd98c86767c24662cc6fcd2bec72ecacc1"
+          "size": 9098,
+          "sha256": "4c7f74851f1cb4417e1a47bd550719b511b6365a5323846590607bb3c9611bce"
         },
         {
           "path": "utils/gsWikiNames.js",
@@ -4142,10 +4142,10 @@
       "minCoreVersion": "2.1.6",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {},
-      "version": "2.1.0",
-      "package": "packages/sr_wiki/2.1.0.xhmp",
-      "sha256": "86a1c450d675eff43083805a2d67a377785fed4e6cb32e59bb3caef246e0deb0",
-      "bytes": 89442,
+      "version": "2.1.1",
+      "package": "packages/sr_wiki/2.1.1.xhmp",
+      "sha256": "80a1f9a3f1e3919b200e598347a888b58fd91740768a8bd26411a75f350fb5cf",
+      "bytes": 90708,
       "files": [
         {
           "path": "apps/srWiki.js",
@@ -4174,8 +4174,8 @@
         },
         {
           "path": "utils/srWikiClient.js",
-          "size": 6238,
-          "sha256": "297f039ae98f905665ac2ed0fbd551e1acc103c6e712041af6346243f408f3bf"
+          "size": 8765,
+          "sha256": "828e15c0ab457fd1d8fd89fdea761c91143cae0762ba2342916f120c6dcd2f8b"
         },
         {
           "path": "utils/srWikiNames.js",

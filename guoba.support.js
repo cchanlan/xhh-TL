@@ -724,6 +724,14 @@ export function supportGuoba() {
         },
         { component: 'Divider' },
         {
+          field: 'gitcode_token',
+          label: 'GitCode 只读令牌',
+          bottomHelpMessage: '可选。原神图鉴与星铁图鉴读取 GitCode 资源仓时使用，可减少匿名请求触发的 429 频控。请在 GitCode 创建仅含读权限的访问令牌后填写，也可通过环境变量 XHH_GITCODE_TOKEN 设置；留空或令牌失效时自动匿名读取。令牌只保存在本机，不写入日志或模块包，修改后重启生效',
+          component: 'Input',
+          componentProps: { placeholder: '留空匿名读取（可选）' }
+        },
+        { component: 'Divider' },
+        {
           field: 'gs_wiki_cache_action', label: '原神图鉴缓存', component: 'GButtons',
           bottomHelpMessage: '只清理本机 temp/ystj 中的小火花图鉴缓存。下次查询时重新下载，不会定时清理。',
           componentProps: { buttons: [{
