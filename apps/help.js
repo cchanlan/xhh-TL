@@ -391,7 +391,7 @@ export function buildHelpGroups() {
     },
     {
       group: '米游社签到',
-      desc: '原神 / 星铁 / 绝区零 / 星布谷地 · 需登录',
+      desc: '原神 / 星铁 / 绝区零 / 星布谷地 / 崩坏3 · 需登录',
       color: 'orange',
       list: [
         { icon: 'signin.webp', module: 'auto_sign', title: '#全部游戏签到',
@@ -401,9 +401,9 @@ export function buildHelpGroups() {
         {
           icon: 'gs-迪卢克.webp',
           module: 'auto_sign',
-          // 四游戏手动签到合并展示，完整别名放在说明。
-          title: '#原神/星铁/绝区零/星布谷地签到',
-          desc: '立即签到；别名：原神 yuanshen / ys；星铁 崩铁 / 星穹铁道 / xt；绝区零 zzz；星布谷地 星布 / 谷地 / hyg / planet',
+          // 五游戏手动签到合并展示，完整别名放在说明，不另增崩坏3卡片。
+          title: '#原神/星铁/绝区零/星布谷地/崩坏3签到',
+          desc: '立即签到；别名：原神 yuanshen / ys；星铁 崩铁 / 星穹铁道 / xt；绝区零 zzz；星布谷地 星布 / 谷地 / hyg / planet；崩坏3 崩坏三 / 崩三 / bh3（全部区服角色）',
         },
         {
           icon: 'gs-七七.webp',

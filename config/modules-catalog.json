@@ -2811,7 +2811,7 @@
     {
       "id": "auto_sign",
       "label": "米游社自动签到",
-      "description": "四游戏个人签到与全部 CK 角色签到，主人可开启每日凌晨 2 点全量自动签到。",
+      "description": "五游戏个人签到与全部 CK 角色签到，崩坏3逐区服处理全部角色；主人可开启每日凌晨 2 点全量自动签到。",
       "coreApi": 2,
       "dependencies": [
         "shared_account",
@@ -2835,20 +2835,25 @@
         "shared_sqlite": "2.1.0-b965389ca310",
         "shared_sign_cookie": "2.1.1"
       },
-      "version": "2.1.13",
-      "package": "packages/auto_sign/2.1.13.xhmp",
-      "sha256": "e849a3e6454a8bcdb6cb5e8a8c10fd8d6e1a5745feb9405ff5f85cd744cd4254",
-      "bytes": 143523,
+      "version": "2.1.15",
+      "package": "packages/auto_sign/2.1.15.xhmp",
+      "sha256": "2f47ef50b2ed0aea60a8712d7a153b06934bc1a76336c4b5b6bd2cdc401af2ae",
+      "bytes": 230185,
       "files": [
         {
           "path": "apps/autoSign.js",
-          "size": 20626,
-          "sha256": "b59fe7f554137de7d765f23d2da079f8f00f623177ecb142de59ef7933f8b2a4"
+          "size": 21362,
+          "sha256": "ffe5d3156eb32461c3928688cf4c006af4bb20b39323d1150db570b1feefcfcb"
         },
         {
           "path": "resources/auto_sign/auto_sign.html",
           "size": 37353,
           "sha256": "52fd5ed3f296adcb6d5be01d8a5e3f55e7e57cc4f29f678401c14ddba85de581"
+        },
+        {
+          "path": "resources/auto_sign/bh3.png",
+          "size": 84772,
+          "sha256": "9a3fd6077d0caf963e3ffec2921e8a501d20172c0b2ba063b76013bd1a42c856"
         },
         {
           "path": "resources/auto_sign/hyg.png",
@@ -2867,8 +2872,13 @@
         },
         {
           "path": "utils/allSignAccounts.js",
-          "size": 3571,
-          "sha256": "2f2a1e31888ba59f3a6446c22f17d350b3b58006f99d490b25f09c79385a6e1d"
+          "size": 3691,
+          "sha256": "ea03233024c9b84362d111f2be178ab5b7ec46562a7cc661733f05de5ddb839e"
+        },
+        {
+          "path": "utils/bh3Accounts.js",
+          "size": 3111,
+          "sha256": "0396afdfd7d7577433b6ffa33529f048dfe774f993479297646290a8d6cbe879"
         },
         {
           "path": "utils/hygAccounts.js",
@@ -2877,8 +2887,8 @@
         },
         {
           "path": "utils/signClient.js",
-          "size": 13338,
-          "sha256": "c40bf314e5d734a9698bfedac7ae9315f01919b82654935e3ec727a80aac0932"
+          "size": 13907,
+          "sha256": "9adc4d231039c66d235984be69e1f81bd151ab30ab3be1a6afaac822d11ef51d"
         }
       ]
     },
