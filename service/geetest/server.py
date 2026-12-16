@@ -54,7 +54,7 @@ UA = f'miHoYoBBS/{APP_VERSION}'
 
 # 星铁 / 绝区零 申请极验要带 x-rpc-challenge_game（原神不带）。
 # 不传 game 时按原神走——zzz 的验证码会过不掉，表现为「发 zzz 体力却在过原神的码」。
-CHALLENGE_GAME = {'sr': '6', 'zzz': '8', 'hyg': '10', 'planet': '10'}
+CHALLENGE_GAME = {'bh3': '1', 'sr': '6', 'zzz': '8', 'hyg': '10', 'planet': '10'}
 
 _lock = threading.Lock()
 _stats = {'ok': 0, 'fail': 0, 'rounds': 0, 'total_s': 0.0}
@@ -107,7 +107,7 @@ def _paths(client_type, game=None):
     """
     if str(client_type or CLIENT_TYPE) == '2':
         return 'misc/api/createVerification', 'is_high=false', 'misc/api/verifyVerification'
-    gid = '10' if str(game or '').lower() in ('hyg', 'planet') else '2'
+    gid = {'bh3': '1', 'hyg': '10', 'planet': '10'}.get(str(game or '').lower(), '2')
     return 'misc/wapi/createVerification', f'gids={gid}&is_high=false', 'misc/wapi/verifyVerfication'
 
 
@@ -239,7 +239,7 @@ class Handler(BaseHTTPRequestHandler):
             avg_s = (st['total_s'] / st['ok']) if st['ok'] else 0
             return self._send(200, {
                 'ok': True,
-                'capabilities': {'games': ['gs', 'sr', 'zzz', 'hyg'], 'risk_verification': True, 'geetest_v4': False},
+                'capabilities': {'games': ['gs', 'sr', 'zzz', 'hyg', 'bh3'], 'risk_verification': True, 'geetest_v4': False},
                 'stats': {
                     'success': st['ok'], 'failed': st['fail'],
                     'successRate': f'{st["ok"] / total * 100:.0f}%' if total else '-',

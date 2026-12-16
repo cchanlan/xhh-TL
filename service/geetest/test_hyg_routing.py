@@ -15,6 +15,12 @@ class Routing(unittest.TestCase):
  def test_hyg_headers_and_query(self):
   self.env['create_verification']('test-cookie','caller-id','caller-fp','5','hyg')
   url,kw=self.calls[0];self.assertIn('gids=10',url);self.assertEqual(kw['headers']['x-rpc-challenge_game'],'10');self.assertEqual(kw['headers']['x-rpc-device_id'],'caller-id');self.assertEqual(kw['headers']['x-rpc-device_fp'],'caller-fp')
+ def test_bh3_all_routes(self):
+  self.env['create_verification']('test-cookie','caller-id','caller-fp','5','bh3')
+  url,kw=self.calls[0];self.assertIn('gids=1',url);self.assertEqual(kw['headers']['x-rpc-challenge_game'],'1');self.assertEqual(kw['headers']['x-rpc-device_id'],'caller-id')
+  self.env['verify_verification']('test','challenge','validate','seccode','caller-id','caller-fp','5','bh3')
+  url,kw=self.calls[1];self.assertIn('/misc/wapi/verifyVerfication',url);self.assertEqual(kw['headers']['x-rpc-challenge_game'],'1');self.assertEqual(kw['headers']['x-rpc-device_fp'],'caller-fp')
+  self.env['create_verification']('test',client_type='2',game='bh3');url,kw=self.calls[2];self.assertIn('/misc/api/createVerification?is_high=false',url);self.assertEqual(kw['headers']['x-rpc-challenge_game'],'1')
  def test_hyg_app_paths(self):
   self.env['create_verification']('test',client_type='2',game='hyg');url,kw=self.calls[0];self.assertIn('/misc/api/createVerification?is_high=false',url);self.assertEqual(kw['headers']['x-rpc-challenge_game'],'10')
  def test_verify_same_identity(self):
