@@ -1,0 +1,84 @@
+import { encodeImage, extractRenderBuffer } from './renderImage.js'
+
+// 明确的适配器标识，不根据账号/OpenID形状猜协议，也不借其它在线账号。
+export function eventBot(e) {
+  if (e?.bot) return e.bot
+  const id = e?.self_id, root = globalThis.Bot
+  if (id == null || !root) return null
+  for (const table of [root.bots, root]) {
+    const bot = table instanceof Map ? table.get(id) || table.get(String(id)) : table?.[id]
+    if (bot && String(bot.uin ?? bot.self_id ?? id) === String(id)) return bot
+  }
+  if (!Array.isArray(root.uin) && String(root.uin ?? root.self_id ?? '') === String(id)) return root
+  return null
+}
+export function isQQBot(e) {
+  const bot = eventBot(e)
+  return [bot?.adapter?.id, typeof bot?.adapter === 'string' ? bot.adapter : '', e?.adapter?.id, bot?.version?.id]
+    .some(id => String(id || '').toLowerCase() === 'qqbot')
+}
+export function supportsNativeImage(e) {
+  if (!isQQBot(e)) return false
+  const sdk = eventBot(e)?.sdk
+  return ['sendGroupMessage', 'sendPrivateMessage', 'sendChannelMessage', 'sendDirectMessage', 'sendGuildMessage']
+    .some(name => typeof sdk?.[name] === 'function')
+}
+export const imageFormatForEvent = (e, preferred) => isQQBot(e) && preferred === 'webp' ? 'jpeg' : preferred
+
+function kind(bytes) {
+  if (!Buffer.isBuffer(bytes)) return ''
+  if (bytes.length >= 3 && bytes[0] === 255 && bytes[1] === 216 && bytes[2] === 255) return 'jpeg'
+  if (bytes.length >= 8 && bytes.subarray(0, 8).equals(Buffer.from([137,80,78,71,13,10,26,10]))) return 'png'
+  if (/^GIF8[79]a$/.test(bytes.toString('ascii', 0, 6))) return 'gif'
+  if (bytes.toString('ascii', 0, 4) === 'RIFF' && bytes.toString('ascii', 8, 12) === 'WEBP') return 'webp'
+  return ''
+}
+async function nativeImage(e, segment) {
+  const file = segment.file ?? segment.data?.file ?? segment.url ?? segment.data?.url
+  // 网络图片交给SDK处理，不由插件任意抓取URL，也不上传到其它QQ号/外部图床。
+  if (typeof file === 'string' && /^https?:\/\//i.test(file)) return { type: 'image', file }
+  let buffer = extractRenderBuffer(file)
+  if (!buffer?.length) throw new Error('图片数据不可用，请重新生成后重试')
+  const format = kind(buffer)
+  if (!format) throw new Error('图片格式无法识别，请重新生成后重试')
+  if (format === 'webp') {
+    buffer = await encodeImage(buffer, { imgType: 'png' })
+    if (!['jpeg', 'png'].includes(kind(buffer))) throw new Error('QQBot图片转换失败，请检查宿主sharp依赖')
+  }
+  // raw绕开Markdown编排，但保留适配器已配置的压缩/大小限制能力。
+  const bot = eventBot(e), adapter = bot?.adapter
+  if (typeof adapter?.compressImage === 'function') {
+    const compressed = await adapter.compressImage({ ...e, bot, self_id: e?.self_id ?? bot.uin }, buffer)
+    if (Buffer.isBuffer(compressed)) buffer = compressed
+  }
+  if (!['jpeg', 'png', 'gif'].includes(kind(buffer))) throw new Error('QQBot图片处理失败，请检查图片转换依赖')
+  return { type: 'image', file: buffer, ...(segment.summary ? { summary: segment.summary } : {}) }
+}
+export function containsImage(message) {
+  if (Array.isArray(message)) return message.some(containsImage)
+  return message?.type === 'image' || (message?.type === 'raw' && Array.isArray(message.data) && message.data.some(containsImage))
+}
+/** QQBot的raw段只绕过Markdown图床编排，仍由原e.reply/联系人维持被动回复、账号和序号。 */
+export async function prepareImageMessage(e, message) {
+  if (!supportsNativeImage(e)) return message
+  if (Array.isArray(message)) return Promise.all(message.map(item => prepareImageMessage(e, item)))
+  if (!message || typeof message !== 'object' || message.type !== 'image') return message
+  return { type: 'raw', data: [await nativeImage(e, message)] }
+}
+function confirmed(value) {
+  if (!value || typeof value !== 'object') return false
+  if (Array.isArray(value)) return value.some(confirmed)
+  if ([value.message_id, value.msg_id, value.id].flat().some(id => id != null && id !== '' && id !== false)) return true
+  return Array.isArray(value.data) ? value.data.some(confirmed) : false
+}
+/** 只拒绝明确失败；超时/未知不自动重发，适配器曾失败但最后有成功ID时以成功为准。 */
+export function checkImageReceipt(e, message, receipt) {
+  if (!isQQBot(e) || !containsImage(message) || confirmed(receipt)) return receipt
+  const errors = [receipt?.error, receipt?.errors].flat().filter(Boolean)
+  if (receipt === false || receipt?.ok === false || receipt?.success === false || errors.length ||
+    (receipt?.retcode != null && ![0,1].includes(Number(receipt.retcode)))) {
+    globalThis.logger?.warn?.('[xhh-TL][QQBot图片] 适配器明确返回发送失败（未自动重发），请检查适配器上传日志')
+    throw new Error('图片发送失败，请稍后重试；管理员可查看适配器上传日志')
+  }
+  return receipt
+}

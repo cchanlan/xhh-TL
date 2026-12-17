@@ -1,5 +1,6 @@
 import fs from 'fs'
 import path from 'path'
+import { fileURLToPath } from 'node:url'
 
 /** Extract an image buffer from the return shapes used by different Yunzai runtimes. */
 export function extractRenderBuffer(result) {
@@ -23,7 +24,10 @@ export function extractRenderBuffer(result) {
     } catch (_) {}
   }
 
-  const file = value.replace(/^file:\/\//, '')
+  let file = value
+  if (value.startsWith('file:')) {
+    try { file = fileURLToPath(value) } catch (_) { return null }
+  }
   for (const candidate of [file, path.resolve(file), path.resolve(process.cwd(), file)]) {
     try {
       if (fs.existsSync(candidate)) return fs.readFileSync(candidate)

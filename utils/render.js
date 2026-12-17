@@ -30,6 +30,8 @@ import { config, getRenderScaleValue, getRenderScaleStyle, getImageFormat } from
 import { extractRenderBuffer, encodeImage, hasSharp } from './renderImage.js'
 import { replyQuote, replyForward } from './replyHelper.js'
 import { resolveRenderPaths } from './renderPaths.js'
+import { imageFormatForEvent } from './qqbotImage.js'
+export { imageFormatForEvent } from './qqbotImage.js'
 
 const PLUGIN = 'xhh-TL'
 
@@ -80,7 +82,7 @@ export async function renderTpl(e, {
   // 目标格式：显式传的优先，否则读「输出图片类型」配置
   const target = format || getImageFormat()
   // 老调用点习惯用 webpQuality:false 表示「别压、就出 png」，保持这个语义
-  const outFormat = webpQuality === false ? 'png' : target
+  const outFormat = imageFormatForEvent(e, webpQuality === false ? 'png' : target)
   // 渲染器那一步固定出无损 png，交给下面 encodeImage 编成目标格式。
   //
   // ⚠️ 只有 sharp 不在、必须让渲染器直接出目标格式时才传别的值，而且**只传 jpeg**：
@@ -92,6 +94,7 @@ export async function renderTpl(e, {
   const canEncode = await hasSharp()
   const renderAs = (canEncode || outFormat === 'png') ? 'png' : 'jpeg'
 
+  let sending = false
   try {
     const resolved = resolveRenderPaths({ tpl, tplFile, ppath: data.ppath || ppath })
     const result = await e.runtime.render(plugin, tpl, data, {
@@ -121,10 +124,13 @@ export async function renderTpl(e, {
 
     if (reply === false) return buffer
     const img = segment.image(buffer)
-    return reply === 'forward' ? replyForward(e, img) : replyQuote(e, img)
+    sending = true
+    return await (reply === 'forward' ? replyForward(e, img) : replyQuote(e, img))
   } catch (err) {
     logger?.error?.(`[${PLUGIN}][出图] 渲染失败（${tpl}）:`, err)
-    if (reply !== false) e.reply('渲染失败，请稍后重试')
+    if (reply !== false) {
+      try { await e.reply(sending ? '图片发送失败，请稍后重试；管理员可查看适配器上传日志' : '渲染失败，请稍后重试') } catch (_) {}
+    }
     return false
   }
 }

@@ -7,6 +7,7 @@
  */
 
 import { config } from './pluginConfig.js'
+import { prepareImageMessage, checkImageReceipt, isQQBot } from './qqbotImage.js'
 
 /** 锅巴开关：是否引用触发消息 */
 export function quoteEnabled() {
@@ -94,26 +95,42 @@ export async function replyProgress(e, msg, { quote = true, recallSec = 30 } = {
 /** 单条结果（图/文）：引用触发消息（锅巴关掉 reply_quote 就不引用） */
 export async function replyQuote(e, msg) {
   if (!e?.reply) return null
-  return e.reply(msg, quoteEnabled())
+  return replyPrepared(e, msg, quoteEnabled())
 }
 
 /** 合并转发：不引用触发消息 */
 export async function replyForward(e, forwardMsg) {
   if (!e?.reply) return null
-  return e.reply(forwardMsg, false)
+  return replyPrepared(e, forwardMsg, false)
 }
 
 /** 不具备转发能力的协议逐条发送；已开始发送后的异常不盲目重发。 */
 export async function replySegments(e,segments,makeForward) {
   if(!e?.reply||!segments?.length)return false
   const channel=e.group||e.friend
-  if(typeof channel?.makeForwardMsg==='function' && typeof makeForward==='function') {
+  if(!isQQBot(e) && typeof channel?.makeForwardMsg==='function' && typeof makeForward==='function') {
     let forward
     try { forward=await makeForward(e,segments) }
     catch(error) {globalThis.logger?.debug?.('[xhh-TL] 合并转发构造不可用，改为逐条发送')}
     if(forward)return replyForward(e,forward)
   }
   let result
-  for(const item of segments)result=await e.reply(item,false)
+  for(const item of segments)result=await replyPrepared(e,item,false)
   return result
+}
+
+/** 所有图片回到原事件通道；不修改事件/适配器，也不寻找另一个机器人发送。 */
+export async function replyPrepared(e, message, quote = false) {
+  if (!e?.reply) return null
+  const prepared = await prepareImageMessage(e, message)
+  return checkImageReceipt(e, prepared, await e.reply(prepared, quote))
+}
+export async function replyImage(e, file, quote = false) {
+  const image = typeof globalThis.segment?.image === 'function' ? globalThis.segment.image(file) : { type: 'image', file }
+  return replyPrepared(e, image, quote)
+}
+export async function replyToContact(e, contact, message) {
+  if (typeof contact?.sendMsg !== 'function') throw new Error('当前协议不支持目标消息发送')
+  const prepared = await prepareImageMessage(e, message)
+  return checkImageReceipt(e, prepared, await contact.sendMsg(prepared))
 }

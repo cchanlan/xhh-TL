@@ -14,7 +14,8 @@ export const storeDir = path.join(root, 'data', 'module-manager')
 export const stateFile = path.join(storeDir, 'state.json')
 export const sha256 = data => crypto.createHash('sha256').update(data).digest('hex')
 export const CORE_API = 2
-export const CORE_VERSION = '2.1.9'
+// 版本门槛与发布元数据同源，避免只升package后仍被旧常量拦住模块更新。
+export const CORE_VERSION = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version
 const RESERVED = new Set(['__proto__','constructor','prototype','tostring','valueof','hasownproperty','__definegetter__','__definesetter__'])
 const validId = id => typeof id==='string' && /^[a-z][a-z0-9_]{0,63}$/.test(id) && !RESERVED.has(id.toLowerCase())
 function atLeast(actual,required){
@@ -83,7 +84,7 @@ export function getModuleSource(directory = root) {
 }
 const CORE_FILES = new Set([
   'utils/moduleStore.js', 'utils/moduleManager.js', 'utils/moduleCatalog.js',
-  'utils/modules.js', 'utils/pluginConfig.js', 'utils/render.js', 'utils/renderPaths.js', 'utils/renderImage.js',
+  'utils/modules.js', 'utils/pluginConfig.js', 'utils/render.js', 'utils/renderPaths.js', 'utils/renderImage.js', 'utils/qqbotImage.js',
   'utils/replyHelper.js', 'utils/delivery.js', 'utils/taskLifecycle.js', 'utils/moduleOptional.js', 'apps/help.js', 'apps/manage.js',
 ].map(name=>name.toLowerCase()))
 

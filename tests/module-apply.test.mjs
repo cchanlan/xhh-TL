@@ -71,3 +71,12 @@ test('中途写入失败回滚至更新前字节，保留已提前写入的目�
   h.bootModules();assert.equal(h.state().lastError,'fixture write failed');assert.equal(h.state().installed.fixture.version,'2.1.0');assert.deepEqual(h.state().pending,h.initial.pending)
   assert.equal(h.read(template),'new-template');assert.equal(h.read(code),'old-code');assert.equal(fs.existsSync(path.join(h.storeDir,'transaction.json')),false)
 }))
+
+
+test('模块核心版本门槛随发布package版本更新，不残留旧常量',()=>{
+ const published=JSON.parse(fs.readFileSync(path.join(root,'package.json'),'utf8')).version
+ assert.equal(CORE_VERSION,published)
+ const meta=bundle('2.1.0',contents.old).meta
+ meta.minCoreVersion=published
+ assert.doesNotThrow(()=>validateCatalog({schema:1,coreApi:CORE_API,minCoreVersion:published,minNodeVersion:'18.17.0',modules:[meta]}))
+})

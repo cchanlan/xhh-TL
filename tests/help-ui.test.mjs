@@ -63,3 +63,13 @@ test('业务安装/启用/加载过滤仍由同一帮助入口处理，主子图
   assert.ok(app.includes('未启用或未加载'));assert.ok(app.includes('重新开启后需重启'));
   assert.ok(html.includes("subTitle ? 'hp-detail' : 'hp-index'"));
 });
+
+
+test('鸣潮兑换码帮助与历史别名在注册、内部识别及主帮助中一致',()=>{
+ const code=app.slice(app.indexOf('const SUB_HELP_WORDS = ['),app.indexOf('export class help extends'))
+ const {words,reg,index}=new Function(code.replace(/^export /gm,"")+';return {words:SUB_HELP_WORDS,reg:SUB_HELP_REG,index:buildHelpIndex}')()
+ const entry=words.find(row=>row.key==='ww_redeem')
+ for(const message of ['#鸣潮兑换码帮助','#鸣潮兑换帮助','鸣潮兑换码帮助']){assert.ok(reg.test(message),message);assert.ok(entry.reg.test(message),message)}
+ assert.ok(reg.test('#原神版本帮助'));assert.ok(words.find(row=>row.key==='gs_version').reg.test('#原神版本帮助'))
+ const out=index([{group:'鸣潮兑换码',list:[]}]);assert.match(out[0].list[0].title,/#鸣潮兑换码帮助/);assert.match(out[0].list[0].title,/#鸣潮兑换帮助/)
+})

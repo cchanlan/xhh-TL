@@ -610,18 +610,18 @@ const SUB_HELP_WORDS = [
   { key: 'sr_wiki', word: '星铁图鉴', group: '星铁 · 图鉴', icon: 'sr-logo.webp', desc: '光锥、遗器、位面饰品和物品图鉴' },
   { key: 'sr_abyss', word: '星铁深渊', group: '星铁 · 全部深渊', icon: 'sr-黄泉.webp', desc: '混沌 / 虚构 / 末日 / 异相四模式合一' },
   { key: 'sr_gacha', word: '抽卡记录', group: '星铁 · 抽卡记录', icon: 'sr-卡芙卡.webp', desc: '更新、查看、导入小助手与星穹工坊记录' },
-  { key: 'ww_redeem', word: '鸣潮兑换', group: '鸣潮兑换码', icon: 'ww-01.webp', desc: '早柚xwuid账号 · 单码/多码兑换 · 短信续接与记录' },
+  { key: 'ww_redeem', word: '鸣潮兑换码', aliases: ['鸣潮兑换'], group: '鸣潮兑换码', icon: 'ww-01.webp', desc: '早柚xwuid账号 · 单码/多码兑换 · 短信续接与记录' },
   { key: 'redeem', word: '兑换码', group: '兑换码 · 国服三游戏', icon: 'gs-丽莎.webp', desc: '原神 / 星铁 / 绝区零兑换码与自动订阅' },
   { key: 'sign', word: '签到', group: '米游社签到', icon: 'signin.webp', desc: '个人手动签到、全部账号自动签到与状态' },
   { key: 'bbs_coin', word: '米游币', group: '米游币任务', icon: 'gs-艾尔海森.webp', desc: '社区任务、余额、个人商城与兑换预约' },
   { key: 'gs_version', word: '原神版本', group: '原神 · 版本配置', icon: 'gs-雷电将军.webp', desc: '版本深渊、剧诗、危战配置与期数回看' },
   { key: 'sr_version', word: '星铁版本', group: '星铁 · 版本配置', icon: 'sr-景元.webp', desc: '混沌、虚构、末日、异相各模式配置' },
-].map((item) => ({ ...item, reg: new RegExp(`^\\s*#?${item.word}帮助\\s*$`) }))
+].map((item) => ({ ...item, words: [item.word, ...(item.aliases || [])], reg: new RegExp(`^\\s*#?(?:${[item.word, ...(item.aliases || [])].join('|')})帮助\\s*$`) }))
 
 const SUB_HELP_BY_GROUP = new Map(SUB_HELP_WORDS.map((item) => [item.group, item]))
 
 /** 子帮助指令：#体力查询帮助 / #原神成绩帮助 / #抽卡记录帮助 … */
-const SUB_HELP_REG = new RegExp(`^\\s*#?(?:${SUB_HELP_WORDS.map((i) => `${i.word}帮助`).join('|')})\\s*$`)
+const SUB_HELP_REG = new RegExp(`^\\s*#?(?:${SUB_HELP_WORDS.flatMap((i) => i.words.map(word => `${word}帮助`)).join('|')})\\s*$`)
 
 /**
  * 由完整指令表生成主图：业务板块的入口收进一个「功能模块」导航板块
@@ -639,7 +639,7 @@ export function buildHelpIndex(groups) {
       rest.push(g)
       continue
     }
-    entries.push({ icon: entry.icon, icon2: entry.icon2, title: `#${entry.word}帮助`, desc: entry.desc, color: g.color })
+    entries.push({ icon: entry.icon, icon2: entry.icon2, title: entry.words.map(word => `#${word}帮助`).join(' / '), desc: entry.desc, color: g.color })
   }
   return entries.length
     ? [{ group: '功能模块', desc: '点入口看该模块的全部指令', color: 'blue', list: entries }, ...rest]
