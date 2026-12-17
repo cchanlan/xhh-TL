@@ -4417,6 +4417,65 @@
           "sha256": "08377ebc8c503581418854864f1681bc3336c4d01211a4da14a0025db3d29fee"
         }
       ]
+    },
+    {
+      "id": "strategy",
+      "label": "角色攻略",
+      "description": "原神与星铁角色攻略，检查现有作者新帖并更新原攻略图，支持来源筛选、持久缓存及失败保留旧数据。",
+      "coreApi": 2,
+      "dependencies": [],
+      "entries": [
+        {
+          "path": "apps/strategy.js",
+          "export": "strategy"
+        }
+      ],
+      "internal": false,
+      "requiresMiao": false,
+      "minCoreVersion": "2.1.8",
+      "minNodeVersion": "18.17.0",
+      "dependencyVersions": {},
+      "version": "2.1.2",
+      "package": "packages/strategy/2.1.2.xhmp",
+      "sha256": "0d42e6bd173f3694c371414d997ab8816d182ea4796f1df9d4cf0a293fdcdcbf",
+      "bytes": 105365,
+      "files": [
+        {
+          "path": "apps/strategy.js",
+          "size": 7822,
+          "sha256": "4ae24d75549209d00aff2fa83b74c0a5358e4ad3fdd71335b043e69ae654ae9c"
+        },
+        {
+          "path": "resources/strategy/catalog.json",
+          "size": 309541,
+          "sha256": "0bbecb33fbb82b0cdc7eedf93300196a65921f3a0aae1a518af75277ec7e1641"
+        },
+        {
+          "path": "resources/strategy/updates.json",
+          "size": 3221,
+          "sha256": "dcf3d936c9fde086cccc531f6497dc459d6838b1951d5b1149fb7f1ec455c14b"
+        },
+        {
+          "path": "utils/strategyAuthors.js",
+          "size": 12843,
+          "sha256": "e4a4f1ed86886c87c934d3f503a60fe889594ed6b7f1bf4a021935d09341f73f"
+        },
+        {
+          "path": "utils/strategyCatalog.js",
+          "size": 7244,
+          "sha256": "856c36db9c3b9443c6f6503a1a5f8e630b32c2ffb996a439cff8a6c0d682f97a"
+        },
+        {
+          "path": "utils/strategyNames.js",
+          "size": 3361,
+          "sha256": "621830fe9d589367cfc103af9695ca0bb84796b260c5c988a188a8305f24f9a7"
+        },
+        {
+          "path": "utils/strategyStore.js",
+          "size": 8851,
+          "sha256": "94889c1214898504e31103c38982535ce944aa128a8438962b4baaac828cb630"
+        }
+      ]
     }
   ]
 }

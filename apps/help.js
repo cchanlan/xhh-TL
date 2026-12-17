@@ -184,6 +184,20 @@ export function buildHelpGroups() {
       ],
     },
     {
+      group: '角色攻略',
+      desc: '原神 / 星铁 · 仅沿用现有攻略来源', color: 'blue',
+      list: [
+        { icon: 'gs-logo.webp', module: 'strategy', title: '#角色名攻略 / *角色名攻略',
+          desc: '原神用 #，星铁用 * 或 #星铁；也可 #原神攻略 胡桃、#小火花攻略 胡桃；“功略”同样支持。直接发送原攻略图，保留作者与原帖链接' },
+        { icon: 'spark.webp', module: 'strategy', title: '#原神攻略来源 / #星铁攻略来源',
+          desc: '查看现有作者名单及当前选择；#攻略来源 默认原神，*攻略来源 查看星铁' },
+        { icon: 'gs-钟离.webp', module: 'strategy', title: '#设置原神攻略来源 1,2',
+          desc: '仅主人；支持作者名称或序号，逗号分隔；星铁同理。改为“全部”恢复全部来源，设置持久保存；锅巴也可修改' },
+        { icon: 'gs-胡桃.webp', module: 'strategy', title: '#攻略更新',
+          desc: '仅主人；拉取资源仓并检查现有作者的新帖，更新攻略原图；也可 #原神攻略更新、#星铁攻略更新。仅查近期帖子，无法确认或检查失败时保留旧图' },
+      ],
+    },
+    {
       group: '原神 · 图鉴',
       desc: 'nanoka 图鉴 · 含未实装',
       color: 'cyan',
@@ -587,6 +601,7 @@ export function buildHelpGroups() {
  *    再套一层子帮助等于让用户多点一次。
  */
 const SUB_HELP_WORDS = [
+  { key: 'strategy', word: '攻略', group: '角色攻略', icon: 'spark.webp', desc: '原神 / 星铁 · 现有来源攻略图与作者筛选' },
   { key: 'gs_wiki', word: '原神图鉴', group: '原神 · 图鉴', icon: 'gs-logo.webp', desc: '武器、圣遗物、怪物等；含未实装资料' },
   { key: 'tl', word: '体力查询', group: '体力查询', icon: 'gs-logo.webp', icon2: 'sr-logo.webp', desc: '体力总览、单游戏查询、阈值推送、屏蔽列表' },
   { key: 'gs_score', word: '原神成绩', group: '原神 · 成绩汇总', icon: 'gs-钟离.webp', desc: '全部深渊、配队、持有率、小剧诗与幻想角色' },

@@ -531,6 +531,17 @@ export function supportGuoba() {
             '启用抽卡查询、更新、强制重建、小助手文件导入和星穹工坊云端导入。关闭后隐藏帮助板块，抽卡链接交给其它插件处理',
           component: 'Switch'
         },
+        { component: 'SOFT_GROUP_BEGIN', ifShow: false, label: '角色攻略' },
+        { field: 'strategy_enable', label: '启用角色攻略', component: 'Switch',
+          bottomHelpMessage: '原神与星铁角色攻略，发送现有作者的原攻略图；不用安装喵喵，保留作者和原帖链接。' },
+        { field: 'strategy_priority', label: '攻略指令优先级', component: 'InputNumber',
+          bottomHelpMessage: '数字越小越优先，默认 -110；发送 #胡桃攻略、*流萤攻略 查询。', componentProps: { min: -9999, max: 9999 } },
+        { field: 'strategy_gs_authors', label: '原神攻略来源', component: 'Input',
+          bottomHelpMessage: '留空全部；填写当前来源名称或序号，多个用逗号分隔。群内 #原神攻略来源 查看名单；主人也可 #设置原神攻略来源 1,2。' },
+        { field: 'strategy_update_pages', label: '攻略作者检查页数', component: 'InputNumber', componentProps: { min: 1, max: 5 },
+          bottomHelpMessage: '主人发送 #攻略更新 时自动拉取资源仓并检查现有作者的公开新帖。每作者每页20条，默认3页；不需要CK，不定时扫描，无法确认的图片和失败来源保留旧数据。' },
+        { field: 'strategy_sr_authors', label: '星铁攻略来源', component: 'Input',
+          bottomHelpMessage: '留空全部；填写当前来源名称或序号，多个用逗号分隔。#星铁攻略来源 查看名单；主人也可 #设置星铁攻略来源 全部。' },
         { component: 'SOFT_GROUP_BEGIN', ifShow: false, label: '签到与兑换' },
         {
           field: 'auto_sign_enable',
