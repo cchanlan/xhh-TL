@@ -3415,15 +3415,15 @@
         "shared_gs": "2.1.6",
         "shared_fonts": "2.1.0-0e53a82b3dea"
       },
-      "version": "2.1.9",
-      "package": "packages/gs_all_abyss/2.1.9.xhmp",
-      "sha256": "f527d559584af813a849093774075fead04f21fdb062ac5ed28ee4334a3192df",
-      "bytes": 21411,
+      "version": "2.1.11",
+      "package": "packages/gs_all_abyss/2.1.11.xhmp",
+      "sha256": "efc78fd54204286e4c7204e63a40081947c29eebbb51c4bc5cc8df2f3b7ef32f",
+      "bytes": 22195,
       "files": [
         {
           "path": "apps/gsAllAbyss.js",
-          "size": 22533,
-          "sha256": "ea6b0f34e6da733d6660e798616ddb5b20af311842b109cbe34ce5db61558b2b"
+          "size": 23406,
+          "sha256": "a1a77e6a8843a331eac17e13b4caf26334fa23e1b3a382a21dd2e5721180f8bc"
         },
         {
           "path": "resources/gs_all_abyss/char-mcard.html",
@@ -3432,13 +3432,13 @@
         },
         {
           "path": "resources/gs_all_abyss/gs_all_abyss.css",
-          "size": 11276,
-          "sha256": "b62c987b061dec8ea46a508be8cbd1ec513ed46c2034953054add92f46741ec4"
+          "size": 11806,
+          "sha256": "69ccf090c495aebbf087c2967da96ed8df248c87da82e26bc0624bb361a7256f"
         },
         {
           "path": "resources/gs_all_abyss/gs_all_abyss.html",
-          "size": 7195,
-          "sha256": "644674e20ed0dac70414c94b8c58a67b43d0d9d2726dce65214b7fa2f364420e"
+          "size": 7358,
+          "sha256": "f433838528a1b37870ceb4aa9c2e326baf68d67f3a6d9f8ca3873fe57ac48455"
         }
       ]
     },
@@ -3894,10 +3894,10 @@
         "shared_fonts": "2.1.0-0e53a82b3dea",
         "shared_versions": "2.1.0-0e6a650cb52b"
       },
-      "version": "2.1.9",
-      "package": "packages/role_combat/2.1.9.xhmp",
-      "sha256": "b5a02f89037aae92881561bc45b18184f2ad7d0d5fb7b876a10e99e736f10d82",
-      "bytes": 80082,
+      "version": "2.1.10",
+      "package": "packages/role_combat/2.1.10.xhmp",
+      "sha256": "edf7534ae4c80376c1f1cd8397ca43b4c99a27c5e3eabe379df0face27c280b2",
+      "bytes": 80054,
       "files": [
         {
           "path": "apps/miniRoleCombat.js",
@@ -3946,8 +3946,8 @@
         },
         {
           "path": "resources/role_combat/mini_role_combat.css",
-          "size": 4161,
-          "sha256": "2fb3e575d56dc1440fce3dfae4e8ae8b4d35a1b6a249cb7de6432d4f2789d4ba"
+          "size": 4156,
+          "sha256": "0b3cd87f76c986e16edb46c142865951b0aa6b2bd029a9be9dd980278fe924eb"
         },
         {
           "path": "resources/role_combat/mini_role_combat.html",
@@ -4023,10 +4023,10 @@
         "shared_account": "2.1.4",
         "shared_fonts": "2.1.0-0e53a82b3dea"
       },
-      "version": "2.1.8",
-      "package": "packages/sr_all_abyss/2.1.8.xhmp",
-      "sha256": "aeae3b10dfee11232fe6eeaa77752021aea96acb07d8fc3ce1683e41327c213f",
-      "bytes": 2674216,
+      "version": "2.1.11",
+      "package": "packages/sr_all_abyss/2.1.11.xhmp",
+      "sha256": "ef871d198ba0b74d5ca88347d7fde9d3544dc1e6970264dd9a7d48e497330349",
+      "bytes": 2675911,
       "files": [
         {
           "path": "apps/Abyss.js",
@@ -4035,8 +4035,8 @@
         },
         {
           "path": "apps/allAbyssModule.js",
-          "size": 20081,
-          "sha256": "db30ba0db98e6156e5941d4b689f0038826ca97c5d5bf7e6fb1833bdd00e5e73"
+          "size": 23089,
+          "sha256": "954bbca480bfba5eec724b03819ca1e0c4559976070a5ee3af061279a3ce0557"
         },
         {
           "path": "resources/all-abyss-mobile.html",
@@ -4045,8 +4045,8 @@
         },
         {
           "path": "resources/all-abyss.html",
-          "size": 4629,
-          "sha256": "f71081249dec08b20c180cdfb3467c3c6f6c422faa77edd459694dee3ce5e4ee"
+          "size": 4922,
+          "sha256": "16b39fa9892ec0e4fc28860a798afad78f5df19b58c7e2116831fc1a1274cb50"
         },
         {
           "path": "resources/background.png",
@@ -4055,8 +4055,8 @@
         },
         {
           "path": "resources/sr_all_abyss.css",
-          "size": 7517,
-          "sha256": "7ad14034b576e592458679548e7a7b0934b5dcc4ac02e7fb4f651c3d4abd906e"
+          "size": 7602,
+          "sha256": "a86816bbb55edb16be5d9aea2447fdf68f5610a2cf62bab5f5f46767008e29e1"
         }
       ]
     },
