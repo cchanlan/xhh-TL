@@ -60,7 +60,7 @@ function signPushSchema(task, title) {
     bottomHelpMessage:'请使用开启该计划的机器人。每台机器人只需添加一行。' }
   if (subscriptions.length === 1) bot.defaultValue = subscriptions[0]
   return {
-    field, label:title + '推送白名单', component:'GSubForm', defaultValue:[],
+    field, label:title + '推送白名单', component:'GSubForm', block:false, defaultValue:[],
     bottomHelpMessage:'留空时发到开启计划的群。添加后只推送到所选群和好友，未列出的机器人仍签到但不推送。手动签到不受影响。',
     componentProps:{ multiple:true, style:{contain:'inline-size',maxWidth:'100%'}, modalProps:{title:title+'推送对象'}, columnWidth:{ bot:200, groups:340, friends:300, __action__:100 }, schemas:[bot,
       {field:'groups',label:'接收群',component:'GSelectGroup',defaultValue:[],componentProps:{placeholder:'搜索群名或输入群号，按回车添加'}},
