@@ -25,6 +25,7 @@ export class manage extends plugin {
     if (updating) return e.reply('小火花更新正在进行中，请稍候。', quoteEnabled())
     updating = true
     const lines = []
+    let coreChanged = false
     try {
       await e.reply('正在检查并更新小火花本体和已安装模块…', quoteEnabled())
       try {
@@ -48,6 +49,7 @@ export class manage extends plugin {
             await exec('git', ['merge', '--ff-only', 'FETCH_HEAD'], { cwd: root, windowsHide: true, timeout: 60000 })
           }
           const after = (await exec('git', ['rev-parse', 'HEAD'], { cwd: root, windowsHide: true, timeout: 15000 })).stdout.trim()
+          coreChanged = before !== after
           lines.push(before === after ? '本体：已是最新版本。' : '本体：已更新，重启机器人后生效。')
         }
       } catch (error) {
@@ -59,7 +61,12 @@ export class manage extends plugin {
         lines.push('模块：' + await updateInstalledModules())
       } catch (error) {
         globalThis.logger?.error?.(`[xhh-TL][更新模块] ${error?.name || 'Error'}`)
-        lines.push('模块：' + (userFacingError(error) || '更新失败，请稍后重试；若本体刚更新，请先重启机器人后再试。'))
+        const message = userFacingError(error)
+        if (coreChanged && message?.includes('请先更新小火花核心')) {
+          lines.push('模块：仍在使用旧版核心，模块尚未更新。请先重启机器人，再发送 #小火花更新，提示模块已准备后再次重启。')
+        } else {
+          lines.push('模块：' + (message || '更新失败，请稍后重试；若本体刚更新，请先重启机器人后再试。'))
+        }
       }
       return await e.reply(lines.join('\n'), quoteEnabled())
     } finally {

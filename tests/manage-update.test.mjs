@@ -39,7 +39,7 @@ test('面板取消统一更新后不写pending，允许重试',async()=>{let don
 function commandSetup({dirty=false,changed=false,upstream=true,coreFails=false,moduleFails=false,moduleGate}={}){
  const calls=[],replies=[];let heads=0,updates=0
  const ctx={console,root:'/plugin',quoteEnabled:()=>false,plugin:class{constructor(o){Object.assign(this,o)}},mockExec:async(cmd,args,opts)=>{calls.push({cmd,args,opts});if(args[0]==='status')return {stdout:dirty?' M file':''};if(args[0]==='rev-parse'&&args[1]==='HEAD')return {stdout:changed&&heads++?'new':'old'};if(args[0]==='rev-parse'){if(!upstream)throw new Error('no upstream');return {stdout:'origin/main'}};if(args[0]==='symbolic-ref')return {stdout:'main'};if(args[0]==='remote')return {stdout:'origin\ngithub\n'};if(coreFails&&['pull','fetch'].includes(args[0]))throw new Error('network');return {stdout:''}},
- updateInstalledModules:async()=>{updates++;if(moduleGate)await moduleGate;if(moduleFails)throw new Error('模块下载失败，请稍后重试。');return '模块已准备，重启机器人后生效。'},userFacingError:e=>e.message,logger:{error(){}}}
+ updateInstalledModules:async()=>{updates++;if(moduleGate)await moduleGate;if(moduleFails)throw new Error(typeof moduleFails==='string'?moduleFails:'模块下载失败，请稍后重试。');return '模块已准备，重启机器人后生效。'},userFacingError:e=>e.message,logger:{error(){}}}
  vm.createContext(ctx);vm.runInContext(command+';globalThis.app=new manage();',ctx)
  const e={isMaster:true,reply:async text=>{replies.push(text);return true}}
  return {calls,replies,app:ctx.app,e,updates:()=>updates}
@@ -54,3 +54,9 @@ test('并发重复指令只执行一轮，完成后允许再次更新',async()=>
 test('已有普通与强制更新别名全部保留',()=>{const h=commandSetup(),reg=h.app.rule[0].reg;for(const cmd of ['小火花更新','小火花体力更新','体力插件更新','更新小火花','小火花强制更新','小火花体力强制更新','体力插件强制更新','强制更新小火花'])assert.ok(reg.test('#'+cmd),cmd);assert.equal(h.app.rule[0].permission,'master')})
 
 test('刷新目录期间取消，即使没有新包也不会误报完成',async()=>{let done;const gate=new Promise(r=>done=r);await withSetup({installed:[module('feature')],remote:[module('feature')],downloadGate:gate},async h=>{const first=h.updateInstalledModules();await new Promise(r=>setImmediate(r));h.startOperation('cancel');done();await assert.rejects(first,/停止|取消/);assert.equal(h.state().pending,null)})})
+
+test('本体快进后当前进程拒绝新模块时明确提示两次重启顺序',async()=>{
+ const h=commandSetup({changed:true,moduleFails:'请先更新小火花核心或 Node.js'})
+ await h.app.updatePlugin(h.e)
+ assert.match(h.replies.at(-1),/模块尚未更新.*重启机器人.*#小火花更新.*再次重启/)
+})

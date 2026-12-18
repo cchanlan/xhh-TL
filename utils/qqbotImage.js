@@ -6,8 +6,13 @@ export function eventBot(e) {
   const id = e?.self_id, root = globalThis.Bot
   if (id == null || !root) return null
   for (const table of [root.bots, root]) {
-    const bot = table instanceof Map ? table.get(id) || table.get(String(id)) : table?.[id]
-    if (bot && String(bot.uin ?? bot.self_id ?? id) === String(id)) return bot
+    // 注册表有时按数字机器人 ID 建 Map，用户 OpenID 始终保留原值。
+    const key = String(id)
+    const keys = [id, key]
+    if (/^[1-9]\d*$/.test(key) && Number.isSafeInteger(Number(key))) keys.push(Number(key))
+    const bot = table instanceof Map ? keys.map(k => table.get(k)).find(Boolean) : table?.[key]
+    const owned = table instanceof Map || Object.prototype.hasOwnProperty.call(table ?? {},key)
+    if (bot && String(bot.uin ?? bot.self_id ?? (owned ? key : '')) === key) return bot
   }
   if (!Array.isArray(root.uin) && String(root.uin ?? root.self_id ?? '') === String(id)) return root
   return null

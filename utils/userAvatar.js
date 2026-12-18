@@ -9,19 +9,33 @@ const localAvatar = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http
 const defaultPenguin = 'd3b86c828178ce7a598e86eb74c8dc1b1c3948f9cbd01aece8eeb3915a7dcc06'
 const avatarCache = new WeakMap()
 
+function appIdOf(bot) {
+  return [bot?.info?.appid, bot?.appid, bot?.appId, bot?.info?.appId,
+    bot?.config?.appid, bot?.config?.appId, bot?.sdk?.config?.appid, bot?.sdk?.config?.appId,
+    bot?.sdk?.options?.appid].map(scalar).find(v => /^\d+$/.test(v)) || ''
+}
+
 function context(e) {
   const root = globalThis.Bot
-  // 兼容单账号 Bot.appid。多账号框架的根代理可能随机选账号，不能用它补 AppID。
+  const self = scalar(e.self_id) || scalar(e.bot?.uin) || scalar(e.bot?.self_id)
+  // 多账号根代理的 appid 可能来自任意在线账号。先按本次事件查实例。
+  const indexed = self ? eventBot({ self_id: e.self_id ?? self }) : null
+  const rootId = scalar(root?.uin) || scalar(root?.self_id)
   const single = root && !root.bots && !Array.isArray(root.uin) &&
-    (!root.uin || !e.self_id || scalar(root.uin) === scalar(e.self_id)) ? root : null
-  const bot = eventBot(e) || single
-  const app = [bot?.info?.appid,bot?.appid,bot?.appId,bot?.info?.appId,bot?.config?.appid,
-    bot?.sdk?.config?.appid,single?.appid].map(scalar).find(v => /^\d+$/.test(v)) || ''
-  const official = isQQBot(e) || [bot?.adapter?.name,bot?.adapter?.id,e.adapter?.name,e.adapter]
+    (!indexed || indexed === root) && (!rootId || !self || rootId === self) &&
+    (rootId || !e.bot || e.bot === root || Object.hasOwn(root, 'appid')) ? root : null
+  const exact = indexed === root ? single : indexed
+  const candidate = e.bot === root ? single : e.bot
+  // 有些适配器用 AppID 或机器人频道 ID 作为 self_id，uin 仍是机器人 QQ 号。
+  const currentId = scalar(candidate?.uin) || scalar(candidate?.self_id)
+  const matches = !currentId || [currentId,scalar(candidate?.self_id),scalar(candidate?.info?.id)].includes(self) || appIdOf(candidate) === self
+  const bot = (matches && candidate) || exact || single
+  const app = appIdOf(bot) || appIdOf(exact) || appIdOf(single)
+  const official = isQQBot({ bot, adapter: e.adapter }) || [bot?.adapter?.name,bot?.adapter?.id,exact?.adapter?.id,e.adapter?.name,e.adapter]
     .some(name => /^(?:qqbot(?:adapter)?|qq-group-bot)$/i.test(scalar(name)))
   const ids = new Set([e.self_id,bot?.uin,bot?.self_id,bot?.info?.id,bot?.info?.user_id,
-    bot?.info?.uin,bot?.bot_id,bot?.sdk?.me?.id,bot?.id,app].map(scalar).filter(Boolean))
-  const separators = [bot?.adapter?.config?.sep,bot?.adapter?.sep,':','\uf03a'].filter(Boolean)
+    bot?.info?.uin,bot?.bot_id,bot?.sdk?.me?.id,bot?.id,exact?.info?.id,app].map(scalar).filter(Boolean))
+  const separators = [bot?.adapter?.config?.sep,bot?.adapter?.sep,exact?.adapter?.sep,':','\uf03a'].filter(Boolean)
   function bare(value) {
     const id = scalar(value)
     if (id.startsWith('qg_')) return id.slice(3)
@@ -63,7 +77,7 @@ async function attempt(fn, ms = 600) {
   catch { return undefined } finally { clearTimeout(timer) }
 }
 
-async function picture(src, bot, id, app, official, bare) {
+async function picture(src, bot, id, app, allowQQ, bare) {
   if (typeof src !== 'string' || !src || src === bot?.info?.avatar || src === await attempt(() => bot?.avatar)) return
   let bytes
   if (/^data:image\/(?:jpeg|png|webp|gif);base64,/i.test(src) && src.length < 2800000) {
@@ -74,7 +88,7 @@ async function picture(src, bot, id, app, official, bare) {
         !/(^|\.)(qlogo\.cn|qq\.com|qpic\.cn|qqcdn\.com)$/i.test(url.hostname)) return
     url.protocol = 'https:'
     const nk = url.searchParams.get('nk')
-    if (nk != null && (official || !qqNumber.test(id) || nk.replace(/\.jpg$/i,'') !== id)) return
+    if (nk != null && (!allowQQ || nk.replace(/\.jpg$/i,'') !== id)) return
     if (url.pathname.startsWith('/qqapp/')) {
       const [, , owner, user] = url.pathname.split('/')
       if (!/^\d+$/.test(owner) || (app && owner !== app) || decodeURIComponent(user) !== bare(id)) return
@@ -111,11 +125,20 @@ async function resolveAvatar(e, id) {
   const self = id === scalar(e.user_id)
   const guild = id.startsWith('qg_') || e.sub_type === 'guild' || !!(e.guild_id || e.raw?.guild_id)
   const group = !!(e.isGroup || e.group_id || e.group)
+  const allowQQ = !guild && qqNumber.test(id)
   const seen = new Set()
   async function load(src) {
     if (!src || seen.has(src)) return
     seen.add(src)
-    return attempt(() => picture(src,bot,id,app,official,bare),1600)
+    return attempt(() => picture(src,bot,id,app,allowQQ,bare),1600)
+  }
+  // 普通数字 QQ 先问成员/好友。非数字标识及明确的官机 OpenID 先走当前应用的 /640。
+  // 只在头像地址中剥离已确认的机器人前缀，频道 ID 继续使用频道成员资料。
+  const numeric = /^\d+$/.test(id)
+  const openId = !numeric || (official && !qqNumber.test(id))
+  if (!guild && app && openId && /^[a-zA-Z0-9_-]+$/.test(user)) {
+    const image = await load(`https://q.qlogo.cn/qqapp/${app}/${user}/640`)
+    if (image) return image
   }
   const pickers = group ? [() => bot?.pickMember?.(e.group_id,id), () => e.group?.pickMember?.(id), () => self && e.member]
     : [() => bot?.pickFriend?.(id), () => self && e.friend]
@@ -137,11 +160,7 @@ async function resolveAvatar(e, id) {
     const image = await load(await attempt(() => item.avatar || item.avatar_url))
     if (image) return image
   }
-  if (!guild && app && (official || !qqNumber.test(id)) && /^[a-zA-Z0-9_-]+$/.test(user)) {
-    const image = await load(`https://q.qlogo.cn/qqapp/${app}/${user}/640`)
-    if (image) return image
-  }
-  if (!official && !guild && qqNumber.test(id)) {
+  if (allowQQ) {
     const image = await load(`https://q1.qlogo.cn/g?b=qq&s=0&nk=${id}`)
     if (image) return image
   }
