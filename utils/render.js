@@ -1,3 +1,4 @@
+import { userAvatar } from './userAvatar.js'
 /**
  * 全插件统一出图入口。
  *
@@ -97,6 +98,10 @@ export async function renderTpl(e, {
   let sending = false
   try {
     const resolved = resolveRenderPaths({ tpl, tplFile, ppath: data.ppath || ppath })
+    // 用户卡片的 qq 是已经选定的查询对象。分图、分页沿用同一对象。
+    if (data.qq != null && (data.qqname != null || data.queryUser != null) && tpl !== 'Tl/Remind') {
+      data = { ...data, userAvatar: await userAvatar(e, data.qq) }
+    }
     const result = await e.runtime.render(plugin, tpl, data, {
       retType: 'base64',
       imgType: renderAs,

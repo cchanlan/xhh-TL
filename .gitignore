@@ -34,6 +34,7 @@ logs/
 !/utils/renderPaths.js
 !/utils/renderImage.js
 !/utils/qqbotImage.js
+!/utils/userAvatar.js
 !/utils/replyHelper.js
 /resources/*
 !/resources/help/
