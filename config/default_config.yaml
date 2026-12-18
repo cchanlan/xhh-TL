@@ -184,15 +184,17 @@ auto_sign_push_targets: []
 # 汇总图主题，留空跟随全局主题
 auto_sign_theme: ""
 
-# 全自动过码服务地址：撞码时插件会把 ck 发给它，它自动解滑块并回交米游社。
-# 默认用插件自带的公共过码服务（和 #过码部署 装出来的是同一套接口），
-# 装了插件就有自动过码，不需要额外部署。
-# 发 #过码部署 会在本机装一套，并把这里改成 http://127.0.0.1:8766/solve（不依赖公共服务）。
-# 也可以填别人部署的远程服务，如 http://服务器IP:8766/solve。
-# 没有可用服务时不影响使用：连不上就只提示「稍后再试」，不会引导用户手动操作。
-# ⚠️ 过码会把 ck 发给该地址的服务。留空会被自动补回默认地址；
-#    要关闭自动过码请关下面的 captcha_notice_enable。
-auto_verify_addr: "https://geetest.lyln114514.com/solve"
+# 自动过码：默认服务只接收极验参数，Cookie 由插件直接提交给米游社。
+# 升级时空地址和旧默认地址自动迁移；本地部署及自填服务的地址/token 保持不变。
+# 发 #过码部署 可切换到本机服务，并清空公共服务 token。
+# 只填网站根地址会自动补 /solve；自填 Cookie 全流程服务会收到账号 Cookie。
+auto_verify_addr: "https://mys.zvmiy.top/solve"
+# 公共服务的默认访问 token；换用其他服务时填写该服务自己的 token，无需鉴权则留空。
+auto_verify_token: "iI072am3f7TmLU9tkuYN3uWm8-Qr6GKj"
+# bearer / x-api-key / x-token / token（请求头） / query（URL token 参数） / body（JSON token 字段）
+auto_verify_token_type: "bearer"
+# auto 自动识别默认服务及 /geetest；cookie 为 Cookie 全流程；geetest 为仅解码模式。
+auto_verify_mode: "auto"
 
 # #过码部署 / #过码服务状态：一键装全自动过码服务（会拉 165M 依赖并起 pm2 进程）
 # 不想让任何人在群里触发部署的话关掉它；只影响部署指令，不影响已装好的服务

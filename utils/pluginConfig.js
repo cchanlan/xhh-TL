@@ -13,6 +13,7 @@ import os from 'os'
 import path from 'path'
 import { pathToFileURL, fileURLToPath } from 'url'
 import YAML from 'yaml'
+import { migrateSolverConfig, normalizeSolverAddress, PUBLIC_SOLVER } from './solverConfig.js'
 
 // 插件根目录按本文件位置反推（utils/ 的上一级），不跟 process.cwd() 走：
 // 拿 cwd 拼的话，只要有脚本不是在 Yunzai 根目录下 import 本模块，
@@ -140,16 +141,11 @@ export function mergeMissingDefaults() {
     changed = true
   }
 
-  // 过码地址迁移：老版本默认留空，升级后统一补成现在的默认公共过码服务。
-  // 只处理「缺失 / 空串 / null」——用户自己填的远程地址不碰；显式留空想关闭的老用户
-  // 也会被补上，这是有意为之：装了插件就该开箱即用，想关请到锅巴里关「撞码自动处理」。
-  if (!String(user.auto_verify_addr ?? '').trim()) {
-    const fallback = String(defaults.auto_verify_addr ?? '').trim()
-    if (fallback) {
-      user.auto_verify_addr = fallback
-      changed = true
-    }
-  }
+  // 升级时统一替换旧默认地址和 token，保留本地部署及用户自填服务。
+  const solverDir = path.join(pluginDir, 'service', 'geetest')
+  const localDeployed = ['server.py', 'w.py', 'start.sh', 'requirements.txt'].every(name => fs.existsSync(path.join(solverDir, name))) &&
+    ['bin/python', 'Scripts/python.exe'].some(name => fs.existsSync(path.join(solverDir, '.venv', name)))
+  if (migrateSolverConfig(user, defaults, { localDeployed })) changed = true
   // 手动过码已整体移除，旧配置项留着只会让人误会
   if ('auto_sign_verify_addr' in user) {
     delete user.auto_sign_verify_addr
@@ -182,6 +178,10 @@ export function readPluginConfig() {
   // 解析失败时降级成「只有默认值」（不写盘，不损坏文件），并已由 parseUserConfigFile 打日志
   const { ok, data: user } = parseUserConfigFile(userConfigPath)
   _cache = { ...defaults, ...user }
+  // 切回默认服务后立即恢复公共 token，无需等下一次重启。
+  if (normalizeSolverAddress(_cache.auto_verify_addr) === PUBLIC_SOLVER && !String(_cache.auto_verify_token ?? '').trim()) {
+    _cache.auto_verify_token = defaults.auto_verify_token || ''
+  }
   // 列表读取失败不能当成主动清空白名单，否则汇总会误发至原群。
   if (!ok) {
     _cache.auto_sign_push_targets = null

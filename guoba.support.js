@@ -1,4 +1,5 @@
 import { normalizeSignTargets } from './utils/signPush.js'
+import { isPublicSolverAddr, normalizeSolverAddress } from './utils/solverConfig.js'
 import { getCatalog, getState, initializeState, moduleOverview, queueOperation, refreshCatalog, startOperation, previewOperation, userFacingError } from './utils/moduleManager.js'
 import { isModuleEnabled, MODULES } from './utils/modules.js'
 import fs from 'node:fs'
@@ -676,11 +677,37 @@ export function supportGuoba() {
           field: 'auto_verify_addr',
           label: '过码服务地址',
           bottomHelpMessage:
-            '签到、体力和公共撞码处理共用此地址。默认用插件自带的公共过码服务 https://geetest.lyln114514.com/solve，装了就能自动过码，不用部署。发 #过码部署 会在本机装一套并把这里改成 http://127.0.0.1:8766/solve（不依赖公共服务）；也可以填别人部署的远程服务。⚠️ 过码会把 ck 发给该地址的服务。遇到验证码时尝试自动验证并重试；服务不可用或重试仍失败时提示稍后再试',
+            '签到、体力和公共撞码处理共用此地址。默认 https://mys.zvmiy.top/solve，自动携带默认 token，只发送验证码参数。填网站根地址会自动补 /solve。升级时空地址和旧默认自动切换，本地部署与自填服务保留。#过码部署 可切到本机服务；Cookie 全流程服务会收到账号 Cookie',
           component: 'Input',
           componentProps: {
-            placeholder: 'https://geetest.lyln114514.com/solve'
+            placeholder: 'https://mys.zvmiy.top/solve'
           }
+        },
+        {
+          field: 'auto_verify_token', label: '过码服务 token', component: 'Input',
+          componentProps: { type: 'password', autocomplete: 'new-password', placeholder: '无需鉴权的服务留空' },
+          bottomHelpMessage: '默认服务自动配置。换用其他服务时填写该服务的 token；无需鉴权则清空。只发给当前过码服务，不写入日志'
+        },
+        {
+          field: 'auto_verify_token_type', label: 'token 传递方式', component: 'Select',
+          componentProps: { options: [
+            { label: 'Authorization: Bearer（默认）', value: 'bearer' },
+            { label: 'X-API-Key 请求头', value: 'x-api-key' },
+            { label: 'X-Token 请求头', value: 'x-token' },
+            { label: 'token 请求头', value: 'token' },
+            { label: 'URL 的 token 参数', value: 'query' },
+            { label: 'JSON 的 token 字段', value: 'body' },
+          ] },
+          bottomHelpMessage: '按服务提供方说明选择，默认服务使用 Authorization: Bearer'
+        },
+        {
+          field: 'auto_verify_mode', label: '过码接口类型', component: 'Select',
+          componentProps: { options: [
+            { label: '自动识别（默认）', value: 'auto' },
+            { label: 'Cookie 全流程服务', value: 'cookie' },
+            { label: '极验参数解码服务', value: 'geetest' },
+          ] },
+          bottomHelpMessage: '自动识别默认服务和 /geetest 地址，其他地址沿用 Cookie 全流程。其他仅接收 gt/challenge 或 captcha_id 的服务请选择极验参数解码'
         },
         { component: 'Divider' },
         {
@@ -887,6 +914,10 @@ export function supportGuoba() {
         let config
         try { config = readUserConfig({ strict: true }) }
         catch (error) { return ctx.Result.error(error.message) }
+        // 从公共服务换到自填地址且未改 token 时，清掉旧公共凭据。
+        if (Object.hasOwn(data,'auto_verify_addr') && normalizeSolverAddress(data.auto_verify_addr) !== normalizeSolverAddress(config.auto_verify_addr) && isPublicSolverAddr(config.auto_verify_addr) && !isPublicSolverAddr(data.auto_verify_addr) && (!Object.hasOwn(data,'auto_verify_token') || data.auto_verify_token === config.auto_verify_token)) {
+          data.auto_verify_token = ''
+        }
         for(const [key,value] of Object.entries(data)) {
           if(key==='gs_wiki_cache_action'||key==='sr_wiki_cache_action'||key.startsWith('module_')||key==='__proto__'||key==='constructor'||key==='prototype') continue
           config[key]=value
