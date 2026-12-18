@@ -180,8 +180,13 @@ export function readPluginConfig() {
 
   const defaults = parseYamlFile(defaultConfigPath)
   // 解析失败时降级成「只有默认值」（不写盘，不损坏文件），并已由 parseUserConfigFile 打日志
-  const user = parseUserConfigFile(userConfigPath).data
+  const { ok, data: user } = parseUserConfigFile(userConfigPath)
   _cache = { ...defaults, ...user }
+  // 列表读取失败不能当成主动清空白名单，否则汇总会误发至原群。
+  if (!ok) {
+    _cache.auto_sign_push_targets = null
+    _cache.bbs_coin_push_targets = null
+  }
   _cacheKey = key
   return _cache
 }
@@ -265,8 +270,13 @@ export function reloadPluginConfig() {
 }
 
 /** 只读用户文件（不含 default 合并），锅巴用 */
-export function readUserConfig() {
+export function readUserConfig({ strict = false } = {}) {
   ensureUserConfig()
+  if (strict) {
+    const result = parseUserConfigFile(userConfigPath)
+    if (!result.ok) throw new Error('用户配置文件无法读取，请先修复 config.yaml。')
+    return result.data
+  }
   return parseYamlFile(userConfigPath)
 }
 

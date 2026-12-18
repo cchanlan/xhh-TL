@@ -412,7 +412,7 @@ export function buildHelpGroups() {
         { icon: 'signin.webp', module: 'auto_sign', title: '#全部游戏签到',
           desc: '群友：签到本人全部游戏角色；主人：签到 bot 全部账号；同账号、同角色自动去重；无 CK 跳过，失效先刷新，仍失效清除 CK' },
         { icon: 'signin.webp', module: 'auto_sign', title: '#开启全部游戏签到 / #关闭全部游戏签到',
-          desc: '仅主人：开启或关闭全部账号每日签到，默认凌晨 2 点开始，汇总发到开启时的群' },
+          desc: '仅主人：开启或关闭全部账号每日签到，默认凌晨 2 点开始，可在锅巴指定接收群和好友' },
         {
           icon: 'gs-迪卢克.webp',
           module: 'auto_sign',
@@ -438,7 +438,7 @@ export function buildHelpGroups() {
           icon: 'active.webp',
           module: 'bbs_coin',
           title: '#开启全部米游币签到',
-          desc: '仅主人：每天凌晨 2 点签到 bot 全部账号；停用发 #关闭全部米游币签到',
+          desc: '仅主人：每天凌晨 2 点签到全部账号，可在锅巴指定群和好友。停用发 #关闭全部米游币签到',
         },
         {
           icon: 'gs-艾尔海森.webp',
@@ -456,7 +456,7 @@ export function buildHelpGroups() {
           icon: 'sr-大黑塔.webp',
           module: 'bbs_coin',
           title: '#自动米游币列表',
-          desc: '#自动米游币列表 / #自动米游币状态；查看全量计划、执行时间和汇总群',
+          desc: '#自动米游币列表 / #自动米游币状态；查看全量计划、执行时间和推送范围',
         },
         {
           icon: 'spark.webp', module: 'coin_shop', title: '#米游币商城',

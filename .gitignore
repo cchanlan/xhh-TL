@@ -42,5 +42,6 @@ logs/
 !/resources/icon.png
 
 !/utils/delivery.js
+!/utils/signPush.js
 
 !/utils/taskLifecycle.js

@@ -2827,7 +2827,7 @@
       ],
       "internal": false,
       "requiresMiao": false,
-      "minCoreVersion": "2.1.11",
+      "minCoreVersion": "2.1.16",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {
         "shared_account": "2.1.5",
@@ -2835,15 +2835,15 @@
         "shared_sqlite": "2.1.0-b965389ca310",
         "shared_sign_cookie": "2.1.2"
       },
-      "version": "2.1.17",
-      "package": "packages/auto_sign/2.1.17.xhmp",
-      "sha256": "0d91b67c438ddff46302965f6cf69157f905cf5f8295baacf075562ad6581878",
-      "bytes": 230022,
+      "version": "2.1.18",
+      "package": "packages/auto_sign/2.1.18.xhmp",
+      "sha256": "b04ba3461cd0a79d9c9df05867f354f4df1fead46fffe15549b563a540a57410",
+      "bytes": 229952,
       "files": [
         {
           "path": "apps/autoSign.js",
-          "size": 21088,
-          "sha256": "d5ec66820ab1848cd17e4bcb92b849a382f6b3e6aef8121208eac0245c9e3610"
+          "size": 21095,
+          "sha256": "6852f9a63b0651ee75348d691cfe40c79101a8dd9759827b471166c923590eda"
         },
         {
           "path": "resources/auto_sign/auto_sign.html",
@@ -2911,7 +2911,7 @@
       ],
       "internal": false,
       "requiresMiao": false,
-      "minCoreVersion": "2.1.11",
+      "minCoreVersion": "2.1.16",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {
         "shared_account": "2.1.5",
@@ -2919,15 +2919,15 @@
         "shared_fonts": "2.1.0-0e53a82b3dea",
         "shared_sign_cookie": "2.1.2"
       },
-      "version": "2.1.13",
-      "package": "packages/bbs_coin/2.1.13.xhmp",
-      "sha256": "4fa306ba1b336985be49c5736020950f15f02a98ece15a952b7e5a200db13cf5",
-      "bytes": 74603,
+      "version": "2.1.14",
+      "package": "packages/bbs_coin/2.1.14.xhmp",
+      "sha256": "f73c82598f0a721fdbc2fefb8d390a11aeacc63e75b933664db66e595c3d10f4",
+      "bytes": 74526,
       "files": [
         {
           "path": "apps/autoBbsCoin.js",
-          "size": 21642,
-          "sha256": "00d7d5f6aa84e9cb00dd80e47da8c85e18e3f5cb954012a29954f96050bb05ae"
+          "size": 21183,
+          "sha256": "e9f54ecef253630e386285a195d7c61dade778c7ab4b89c6b9e0a744478aeefa"
         },
         {
           "path": "resources/bbs_coin/bbs_coin.html",

@@ -177,6 +177,8 @@ resin_timer_enable: true
 auto_sign_enable: true
 # 每天凌晨 2 点开始，按服务器时区执行；角色依次签到
 auto_sign_cron: "0 2 * * *"
+# 仅定时汇总。每行 {bot: "机器人号", groups: ["群号"], friends: ["好友号"]}，空表沿用开启群
+auto_sign_push_targets: []
 # 汇总图主题，留空跟随全局主题
 auto_sign_theme: ""
 
@@ -207,6 +209,8 @@ captcha_notice_enable: true
 bbs_coin_enable: true
 # 默认每天凌晨 2 点，与游戏签到共用队列依次执行
 bbs_coin_cron: "0 2 * * *"
+# 仅定时汇总。每行 {bot: "机器人号", groups: ["群号"], friends: ["好友号"]}，空表沿用开启群
+bbs_coin_push_targets: []
 # 仅签到第一个有效版块，默认 gs=原神；也可单选 sr=星铁 或 zzz=绝区零
 # 汇总只展示实际签到版块，不生成其他游戏的空行
 bbs_coin_games: "gs"

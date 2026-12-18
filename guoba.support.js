@@ -1,3 +1,4 @@
+import { normalizeSignTargets } from './utils/signPush.js'
 import { getCatalog, getState, initializeState, moduleOverview, queueOperation, refreshCatalog, startOperation, previewOperation, userFacingError } from './utils/moduleManager.js'
 import { isModuleEnabled, MODULES } from './utils/modules.js'
 import fs from 'node:fs'
@@ -42,6 +43,30 @@ async function clearWikiFiles(game, { Result }) {
   } catch (error) {
     globalThis.logger?.error?.(`[小火花${title}] 清理失败`, error)
     return Result.error(`清理失败，请检查 temp/${dir} 目录和文件权限。`)
+  }
+}
+
+function signPushSchema(task, title) {
+  const field = task + '_push_targets'
+  let subscriptions = []
+  try {
+    const data = JSON.parse(fs.readFileSync(path.join(__dirname,'data',task+'.json'),'utf8'))
+    subscriptions = Object.keys(data.all || {})
+  } catch { /* 未开启计划时也允许先填写机器人号。 */ }
+  const saved = readPluginConfig()[field]
+  const ids = new Set([...subscriptions, ...(Array.isArray(saved) ? saved.map(row => row?.bot).filter(Boolean).map(String) : [])])
+  const bot = { field:'bot', label:'发送机器人', component: ids.size ? 'Select' : 'Input',
+    componentProps:ids.size ? {showSearch:true,options:[...ids].map(value=>({value,label:value})),placeholder:'选择开启计划的机器人'} : {placeholder:'输入机器人账号'},
+    bottomHelpMessage:'请使用开启该计划的机器人。每台机器人只需添加一行。' }
+  if (subscriptions.length === 1) bot.defaultValue = subscriptions[0]
+  return {
+    field, label:title + '推送白名单', component:'GSubForm', defaultValue:[],
+    bottomHelpMessage:'留空时发到开启计划的群。添加后只推送到所选群和好友，未列出的机器人仍签到但不推送。手动签到不受影响。',
+    componentProps:{ multiple:true, style:{contain:'inline-size',maxWidth:'100%'}, modalProps:{title:title+'推送对象'}, schemas:[bot,
+      {field:'groups',label:'接收群',component:'GSelectGroup',defaultValue:[],componentProps:{placeholder:'搜索群名或输入群号，按回车添加'}},
+      {field:'friends',label:'接收好友',component:'GSelectFriend',defaultValue:[],componentProps:{placeholder:'搜索昵称或输入好友号，按回车添加'},
+        bottomHelpMessage:'群和好友至少选一项。官方机器人请使用该机器人的完整会话标识。'},
+    ]},
   }
 }
 
@@ -552,15 +577,16 @@ export function supportGuoba() {
         {
           field: 'auto_sign_cron',
           label: '全部账号自动签到 cron',
-          bottomHelpMessage: '主人 #开启全部游戏签到 后生效。默认每天 02:00：0 2 * * *，按机器人服务器时区执行；汇总发到开启时的群。',
+          bottomHelpMessage: '主人 #开启全部游戏签到 后生效。默认每天 02:00：0 2 * * *，按机器人服务器时区执行。',
           component: 'Input',
           componentProps: { placeholder: '0 2 * * *' }
         },
+        signPushSchema('auto_sign', '游戏签到'),
         {
           field: 'auto_sign_theme',
           label: '自动签到汇总图主题',
           bottomHelpMessage:
-            '每日签到完成后发到群里的汇总图配色。采用主帮助同款卡片，浅色为白底，深色为深紫底。留空则跟随「角色持有率主题 / 全部深渊主题」',
+            '每日签到完成后的汇总图配色。采用主帮助同款卡片，浅色为白底，深色为深紫底。留空则跟随「角色持有率主题 / 全部深渊主题」',
           component: 'Select',
           componentProps: {
             options: [
@@ -589,12 +615,13 @@ export function supportGuoba() {
           field: 'bbs_coin_cron',
           label: '米游币任务 cron',
           bottomHelpMessage:
-            '标准 5 段 cron（分 时 日 月 周）。默认每天 02:00：0 2 * * *，按服务器时区执行；与游戏签到共用队列依次处理，汇总发到开启时的群',
+            '标准 5 段 cron（分 时 日 月 周）。默认每天 02:00：0 2 * * *，按服务器时区执行；与游戏签到共用队列依次处理。',
           component: 'Input',
           componentProps: {
             placeholder: '0 2 * * *'
           }
         },
+        signPushSchema('bbs_coin', '米游币'),
         {
           field: 'bbs_coin_games',
           label: '签到版块',
@@ -609,7 +636,7 @@ export function supportGuoba() {
           field: 'bbs_coin_theme',
           label: '米游币汇总图主题',
           bottomHelpMessage:
-            '每日任务完成后发到群里的汇总图配色。采用主帮助同款卡片，浅色为白底，深色为深紫底。留空则跟随「自动签到主题 / 全部深渊主题」',
+            '每日任务完成后的汇总图配色。采用主帮助同款卡片，浅色为白底，深色为深紫底。留空则跟随「自动签到主题 / 全部深渊主题」',
           component: 'Select',
           componentProps: {
             options: [
@@ -845,7 +872,15 @@ export function supportGuoba() {
           try { previewOperation(action,data.module_target) }
           catch(error){globalThis.logger?.error?.('[xhh-TL][保存预检]',error);return ctx.Result.error(userFacingError(error)||'模块操作不可执行，请检查模块选择和当前状态。')}
         }
-        const config=readUserConfig()
+        data = { ...data }
+        for (const [key,title] of [['auto_sign_push_targets','游戏签到'],['bbs_coin_push_targets','米游币']]) {
+          if (!Object.hasOwn(data,key)) continue
+          try { data[key] = normalizeSignTargets(data[key]) }
+          catch (error) { return ctx.Result.error(title + '推送白名单：' + error.message) }
+        }
+        let config
+        try { config = readUserConfig({ strict: true }) }
+        catch (error) { return ctx.Result.error(error.message) }
         for(const [key,value] of Object.entries(data)) {
           if(key==='gs_wiki_cache_action'||key==='sr_wiki_cache_action'||key.startsWith('module_')||key==='__proto__'||key==='constructor'||key==='prototype') continue
           config[key]=value

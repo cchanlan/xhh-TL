@@ -89,12 +89,15 @@ function confirmed(value) {
   if ([value.message_id, value.msg_id, value.id].flat().some(id => id != null && id !== '' && id !== false)) return true
   return Array.isArray(value.data) ? value.data.some(confirmed) : false
 }
-/** 只拒绝明确失败；超时/未知不自动重发，适配器曾失败但最后有成功ID时以成功为准。 */
+/** 明确的成功消息 ID 优先于中间失败记录，未知状态不重发。 */
+export function deliveryRejected(receipt) {
+  if (confirmed(receipt)) return false
+  return receipt === false || receipt?.ok === false || receipt?.success === false ||
+    [receipt?.error, receipt?.errors].flat().some(Boolean) ||
+    (receipt?.retcode != null && ![0,1].includes(Number(receipt.retcode)))
+}
 export function checkImageReceipt(e, message, receipt) {
-  if (!isQQBot(e) || !containsImage(message) || confirmed(receipt)) return receipt
-  const errors = [receipt?.error, receipt?.errors].flat().filter(Boolean)
-  if (receipt === false || receipt?.ok === false || receipt?.success === false || errors.length ||
-    (receipt?.retcode != null && ![0,1].includes(Number(receipt.retcode)))) {
+  if (isQQBot(e) && containsImage(message) && deliveryRejected(receipt)) {
     globalThis.logger?.warn?.('[xhh-TL][QQBot图片] 适配器明确返回发送失败（未自动重发），请检查适配器上传日志')
     throw new Error('图片发送失败，请稍后重试；管理员可查看适配器上传日志')
   }
