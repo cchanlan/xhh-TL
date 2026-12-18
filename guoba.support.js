@@ -525,6 +525,12 @@ export function supportGuoba() {
           component: 'Switch'
         },
         {
+          field: 'sr_abyss_modes',
+          label: '启用星铁单模式战绩',
+          bottomHelpMessage: '是否启用 *混沌 / *虚构 / *末日 / 异相 单模式战绩；与 *全部深渊 分开控制。采用星铁图鉴风排版，混沌/虚构/末日的星启模式单独角标。关掉后这四个指令不再响应，帮助图里对应条目一并隐藏',
+          component: 'Switch'
+        },
+        {
           field: 'all_abyss_render_mode',
           label: '深渊渲染模式',
           bottomHelpMessage: '桌面端渲染(1200px宽)或手机端渲染(480px宽)',

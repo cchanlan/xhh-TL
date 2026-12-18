@@ -339,6 +339,18 @@ export function buildHelpGroups() {
           title: '*全部深渊上期 *上期全部深渊',
           desc: '查询上期四模式成绩',
         },
+        {
+          icon: 'sr-流萤.webp',
+          module: 'sr_abyss_modes',
+          title: '*混沌 *虚构 *末日 异相',
+          desc: '单模式战绩，星铁图鉴风；别名 *混沌回忆 *虚构叙事 *末日幻影 *异相仲裁，可加 上期',
+        },
+        {
+          icon: 'sr-知更鸟.webp',
+          module: 'sr_abyss_modes',
+          title: '*上期混沌 *上期虚构 *上期末日 *上期异相',
+          desc: '查询单个模式的上期战绩，星启模式单独角标',
+        },
       ],
     },
     {

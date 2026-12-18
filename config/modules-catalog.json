@@ -4003,7 +4003,7 @@
     {
       "id": "sr_all_abyss",
       "label": "星铁全部深渊",
-      "description": "汇总星铁混沌回忆、虚构叙事、末日幻影与异相仲裁。",
+      "description": "汇总星铁混沌回忆、虚构叙事、末日幻影与异相仲裁，并提供单模式星铁图鉴风战绩。",
       "coreApi": 2,
       "dependencies": [
         "shared_account",
@@ -4013,6 +4013,10 @@
         {
           "path": "apps/Abyss.js",
           "export": "Abyss"
+        },
+        {
+          "path": "apps/AbyssModes.js",
+          "export": "AbyssModes"
         }
       ],
       "internal": false,
@@ -4023,10 +4027,10 @@
         "shared_account": "2.1.5",
         "shared_fonts": "2.1.0-0e53a82b3dea"
       },
-      "version": "2.1.12",
-      "package": "packages/sr_all_abyss/2.1.12.xhmp",
-      "sha256": "a5a54c4fe81b05915683316dfd8d71ec155c7e60dd7e5e796c2ecceb80a87d98",
-      "bytes": 2675738,
+      "version": "2.1.18",
+      "package": "packages/sr_all_abyss/2.1.18.xhmp",
+      "sha256": "da4379fdf8182f2e51b15b21a0603e426a0ad0a8e94fe916d45cc8f02a511440",
+      "bytes": 2790724,
       "files": [
         {
           "path": "apps/Abyss.js",
@@ -4034,9 +4038,24 @@
           "sha256": "600796e4319f762df78b803279830d4b9a9b69996a2945da1b7846aeeec22115"
         },
         {
+          "path": "apps/AbyssModes.js",
+          "size": 9929,
+          "sha256": "964a41d989a51bf253cc4ba20dd17b67a19a9b580752c17dde5d6245906a3de0"
+        },
+        {
           "path": "apps/allAbyssModule.js",
           "size": 23015,
           "sha256": "5b8ca3e1e6d333746f00acad242a7fd353b38137d022e83f3b385910d67d76f2"
+        },
+        {
+          "path": "apps/modeRenderer.js",
+          "size": 1414,
+          "sha256": "83b2d127d2672537520fd97d6ef4f5c71f32030c2ce887a3625b84e52f3ad60b"
+        },
+        {
+          "path": "apps/srModeView.js",
+          "size": 9377,
+          "sha256": "38b2b38cfd27b8dd1ba44ffe01de326205a64f76a6fb40e7a3ceab19cb8308a6"
         },
         {
           "path": "resources/all-abyss-mobile.html",
@@ -4057,6 +4076,51 @@
           "path": "resources/sr_all_abyss.css",
           "size": 7602,
           "sha256": "a86816bbb55edb16be5d9aea2447fdf68f5610a2cf62bab5f5f46767008e29e1"
+        },
+        {
+          "path": "resources/sr_mode/imgs/elem/elem-auantum.webp",
+          "size": 10672,
+          "sha256": "b5524093896aeb20e7bee180630cc40d6880db447ba47ed4db10281867092807"
+        },
+        {
+          "path": "resources/sr_mode/imgs/elem/elem-elec.webp",
+          "size": 14440,
+          "sha256": "5b8ef1a7ce9e61ae6ccb527795059b53dc2f78cd66703ba244bf33c298ce2c31"
+        },
+        {
+          "path": "resources/sr_mode/imgs/elem/elem-fire.webp",
+          "size": 11632,
+          "sha256": "de44c52134e398c6952263cbd5b0a93cb1119ceeb1decf62ed70c9504a66a153"
+        },
+        {
+          "path": "resources/sr_mode/imgs/elem/elem-imaginary.webp",
+          "size": 16304,
+          "sha256": "1868983fd0235a2af6edbe4631c76ea12106864b7b7a5037afe01721c15d5cab"
+        },
+        {
+          "path": "resources/sr_mode/imgs/elem/elem-phy.webp",
+          "size": 16508,
+          "sha256": "282694ca3bcd54171096decd0fb0552173a0b09c3e2b5d2384f75b8b1c857c7b"
+        },
+        {
+          "path": "resources/sr_mode/imgs/elem/elem-wind.webp",
+          "size": 13426,
+          "sha256": "3e05535bbd38fe7ec67bd9b9bf9664a42c03801c990ee99a7ab0c1d8f822a8a7"
+        },
+        {
+          "path": "resources/sr_mode/imgs/elem/elm-ice.webp",
+          "size": 15142,
+          "sha256": "172657fe31770666d017729dfbebe869080dd312a178e2adcbebed411babae0f"
+        },
+        {
+          "path": "resources/sr_mode/sr_mode.css",
+          "size": 7735,
+          "sha256": "6f087f1418528e4ad2c94853c9c782a970a7b398aae233c55c7edd2a348d5cc2"
+        },
+        {
+          "path": "resources/sr_mode/sr_mode.html",
+          "size": 8821,
+          "sha256": "da6f73927091921ef8c2284b2c21c83c05b827229fec61b8da4488a562f9c9ea"
         }
       ]
     },

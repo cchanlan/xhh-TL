@@ -37,6 +37,8 @@ export const MODULES = {
   role_combat: { key: 'role_combat', label: '幻想真境剧诗 / 小剧诗' },
   sr_wiki: { key: 'sr_wiki_enable', label: '星铁图鉴' },
   sr_all_abyss: { key: 'all_abyss', label: '星铁全部深渊' },
+  // 四个单模式指令与 *全部深渊 同属 sr_all_abyss 模块包，但使用独立开关
+  sr_abyss_modes: { key: 'sr_abyss_modes', label: '星铁单模式战绩', owner: 'sr_all_abyss' },
   sr_gacha: { key: 'sr_gacha_enable', label: '星铁抽卡记录' },
   nanoka: { key: 'nanoka_abyss_enable', label: '版本配置（深渊/剧诗/危战）' },
   tmp_clean: { key: 'tmp_clean_enable', label: '临时文件清理' },
@@ -46,7 +48,8 @@ export const MODULES = {
 /** 已安装模块才读取旧开关；缺失配置键沿用旧版默认开启语义。 */
 export function isModuleEnabled(id) {
   const mod = MODULES[id]
-  if (!mod || !isInstalled(id) || moduleError(id)) return false
+  const owner = mod?.owner || id
+  if (!mod || !isInstalled(owner) || moduleError(owner)) return false
   let value
   try {
     value = config()?.[mod.key]
@@ -64,7 +67,7 @@ export function isModuleEnabled(id) {
 }
 
 /** 当前进程已经加载且允许使用的功能，用于帮助展示。 */
-export function isModuleVisible(id) { return isModuleEnabled(id) && isModuleLoaded(id) }
+export function isModuleVisible(id) { return isModuleEnabled(id) && isModuleLoaded(MODULES[id]?.owner || id) }
 
 /** 取某模块的配置键（日志用） */
 export function moduleKey(id) {
@@ -103,8 +106,10 @@ function findDisabledHint(target) {
  * @param {string} id 模块 id
  * @param {string|string[]} fncNames 需要守卫的方法名
  */
-export function guardModule(cls, id, fncNames) {
+export function guardModule(cls, id, fncNames, options = {}) {
   const names = Array.isArray(fncNames) ? fncNames : [fncNames]
+  // swallow=true：关闭时由本插件静默吞掉，不再让同名指令落到别的插件继续出图
+  const disabledResult = options.swallow ? true : false
   const label = MODULES[id]?.label || id
   for (const name of names) {
     const original = cls.prototype?.[name]
@@ -133,7 +138,7 @@ export function guardModule(cls, id, fncNames) {
             // 提示失败不影响「不响应」这个结论，忽略即可
           }
         }
-        return false
+        return disabledResult
       }
       return original.apply(this, args)
     }
