@@ -456,7 +456,7 @@ export function buildHelpGroups() {
           icon: 'gs-艾尔海森.webp',
           module: 'bbs_coin',
           title: '#米游币签到',
-          desc: '个人签到：处理本人有 CK 的账号；失效先刷新，仍失效清除 CK',
+          desc: '群友只签本人账号；机器人主人签 bot 全部账号。失效先刷新，仍失效清除 CK',
         },
         {
           icon: 'gs-流浪者.webp',

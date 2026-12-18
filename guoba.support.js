@@ -62,7 +62,7 @@ function signPushSchema(task, title) {
   return {
     field, label:title + '推送白名单', component:'GSubForm', defaultValue:[],
     bottomHelpMessage:'留空时发到开启计划的群。添加后只推送到所选群和好友，未列出的机器人仍签到但不推送。手动签到不受影响。',
-    componentProps:{ multiple:true, style:{contain:'inline-size',maxWidth:'100%'}, modalProps:{title:title+'推送对象'}, schemas:[bot,
+    componentProps:{ multiple:true, style:{contain:'inline-size',maxWidth:'100%'}, modalProps:{title:title+'推送对象'}, columnWidth:{ bot:200, groups:340, friends:300, __action__:100 }, schemas:[bot,
       {field:'groups',label:'接收群',component:'GSelectGroup',defaultValue:[],componentProps:{placeholder:'搜索群名或输入群号，按回车添加'}},
       {field:'friends',label:'接收好友',component:'GSelectFriend',defaultValue:[],componentProps:{placeholder:'搜索昵称或输入好友号，按回车添加'},
         bottomHelpMessage:'群和好友至少选一项。官方机器人请使用该机器人的完整会话标识。'},
@@ -614,7 +614,7 @@ export function supportGuoba() {
           field: 'bbs_coin_enable',
           label: '启用米游币任务',
           bottomHelpMessage:
-            '与本页的「自动签到」是两回事：签到领原石走游戏 UID+cookie_token；米游币是社区任务（版块签到即拿满）赚币，走米游社账号+stoken。主人 #开启全部米游币签到 / #关闭全部米游币签到 统一管理 bot 有 CK 的账号，旧个人订阅已移除。#米游币签到 个人立即执行，#米游币余额 查本人余额，#自动米游币列表 查全量计划。没有 CK 的账号跳过，CK 失效先尝试刷新，确认仍失效后清除；网络、风控及社区权限不足保留凭据。已有 CK 但缺少社区 stoken 时提示本人扫码登录',
+            '与本页的「自动签到」是两回事：签到领原石走游戏 UID+cookie_token；米游币是社区任务（版块签到即拿满）赚币，走米游社账号+stoken。主人 #开启全部米游币签到 / #关闭全部米游币签到 统一管理 bot 有 CK 的账号，旧个人订阅已移除。#米游币签到 群友只签本人账号、机器人主人签 bot 全部账号，#米游币余额 查本人余额，#自动米游币列表 查全量计划。没有 CK 的账号跳过，CK 失效先尝试刷新，确认仍失效后清除；网络、风控及社区权限不足保留凭据。已有 CK 但缺少社区 stoken 时提示本人扫码登录',
           component: 'Switch'
         },
         {

@@ -2919,15 +2919,15 @@
         "shared_fonts": "2.1.0-0e53a82b3dea",
         "shared_sign_cookie": "2.1.2"
       },
-      "version": "2.1.14",
-      "package": "packages/bbs_coin/2.1.14.xhmp",
-      "sha256": "f73c82598f0a721fdbc2fefb8d390a11aeacc63e75b933664db66e595c3d10f4",
-      "bytes": 74526,
+      "version": "2.1.15",
+      "package": "packages/bbs_coin/2.1.15.xhmp",
+      "sha256": "bfcf818bf9372bc8b8cc79cf07bb2ba4d190d0b2fc12ab7a1ce00e060ab311ab",
+      "bytes": 75065,
       "files": [
         {
           "path": "apps/autoBbsCoin.js",
-          "size": 21183,
-          "sha256": "e9f54ecef253630e386285a195d7c61dade778c7ab4b89c6b9e0a744478aeefa"
+          "size": 22490,
+          "sha256": "51d751a943ad3248b3b91904a759df33192df494776e50cb7805dd0a0e07d014"
         },
         {
           "path": "resources/bbs_coin/bbs_coin.html",
