@@ -124,7 +124,12 @@ async function exclusive(action){
 }
 async function cachePackage(m){
   const file=packageFile(m)
-  if(fs.existsSync(file)){decodePackage(fs.readFileSync(file),m);return}
+  assertNoSymlink(file)
+  if(fs.existsSync(file)){
+    const cached=fs.readFileSync(file)
+    // 缓存字节损坏才重新下载，下载并完整解包成功后才原子替换。
+    if(cached.length===m.bytes && sha256(cached)===m.sha256){decodePackage(cached,m);return}
+  }
   const bytes=await downloadPackage(m)
   decodePackage(bytes,m);atomicWrite(file,bytes)
 }
@@ -163,9 +168,29 @@ export async function refreshCatalog(){return exclusive(async()=>{
   writeJson(cacheCatalogFile,c);runtime.catalog=c
   return '模块目录已刷新，请重新读取配置查看。'
 })}
+// 只重试本次启动确实失败的计划，不把未重启的正常计划或其它操作的错误当成失败。
+function canRetry(state){
+  return !!(state.pending && runtime.errors.boot && !fs.existsSync(journalFile))
+}
+function checkRecovery(){
+  if(fs.existsSync(journalFile)) throw new Error('上次模块事务未恢复，请保留备份，检查磁盘空间和写入权限后重启。')
+}
+async function retryPending(state){
+  checkRecovery()
+  if(!canRetry(state)) throw new Error('没有需要重试的模块变更。')
+  const {target}=state.pending
+  await cachePackages(Object.values(target).filter(m=>state.installed[m.id]?.sha256!==m.sha256))
+  planFiles(state,target)
+  state.lastError=''
+  writeJson(stateFile,state)
+  delete runtime.errors.boot
+  return '原计划已重新校验，请重启机器人使变更生效。'
+}
 /** 指令统一更新：同一把锁内刷新目录并准备全部已安装模块，包含共享依赖。 */
 async function prepareInstalledUpdates(){return exclusive(async()=>{
   const state=initializeState()
+  checkRecovery()
+  if(canRetry(state))return retryPending(state)
   if(state.pending)throw new Error('已有待重启的模块变更，请先重启机器人，再发送 #小火花更新。')
   if(state.migration==='required')throw new Error('请先在锅巴完成旧版模块迁移，再发送 #小火花更新。')
   const catalog=validateCatalog(JSON.parse((await download('catalog.json',4*1024*1024)).toString('utf8')))
@@ -180,6 +205,7 @@ async function prepareInstalledUpdates(){return exclusive(async()=>{
   if(!ids.length)return '当前未安装业务模块，无需更新模块。'
   if(!changed.length)return '已检查远程目录，所有已安装模块均为最新版本。'
   await cachePackages(changed)
+  planFiles(state,target)
   // 下载全部成功后才写 pending；失败仍保留原安装状态和已下载缓存。
   state.pending={target,explicit:[...state.explicit],action:'update',requestedAt:new Date().toISOString()};state.lastError=''
   writeJson(stateFile,state)
@@ -262,9 +288,17 @@ function calculateOperation(state,action,id){
 }
 export async function queueOperation(action,id){return exclusive(async()=>{
   const state=initializeState()
-  if(action==='cancel'){state.pending=null;writeJson(stateFile,state);return '待重启变更已取消。'}
+  checkRecovery()
+  if(action==='retry')return retryPending(state)
+  if(action==='cancel'){
+    state.pending=null;state.lastError='';writeJson(stateFile,state)
+    delete runtime.errors.boot
+    return '待重启变更已取消。'
+  }
+  if(canRetry(state))throw new Error('请先重试或取消上次失败的模块变更。')
   const {target,explicit}=calculateOperation(state,action,id)
   await cachePackages(Object.values(target).filter(m=>state.installed[m.id]?.sha256!==m.sha256))
+  planFiles(state,target)
   state.pending={target,explicit,action,requestedAt:new Date().toISOString()};state.lastError=''
   writeJson(stateFile,state)
   const labels=Object.values(target).filter(m=>state.installed[m.id]?.sha256!==m.sha256).map(m=>m.label)
@@ -305,33 +339,61 @@ function recoverTransaction(){
   if(s.transactionId!==j.id) restoreJournal(j)
   finishJournal(j)
 }
+// 仅更新已有文本文件时兼容 LF / CRLF。必须能还原成清单的精确字节，不忽略空白、BOM 或内容差异。
+function matchesLineEndings(name,bytes,old,next){
+  if(!old || !next || bytes.length>8*1024*1024 || !/\.(?:html|css|js|json|mjs|svg)$/i.test(name) || bytes.includes(0))return false
+  const text=bytes.toString('utf8')
+  if(!bytes.equals(Buffer.from(text)))return false
+  const lf=text.replace(/\r\n/g,'\n')
+  if(lf.includes('\r'))return false
+  return [lf,lf.replace(/\n/g,'\r\n')].some(value=>{
+    if(value===text)return false
+    const digest=sha256(value)
+    return digest===old.sha256 || digest===next.sha256
+  })
+}
+// 排队前检查一次，启动时再检查。所有冲突排查完再创建回滚文件。
+function planFiles(state,target){
+  const old=fileMap(state.installed),next=fileMap(target),files=[]
+  for(const name of new Set([...old.keys(),...next.keys()])){
+    const before=old.get(name),after=next.get(name)
+    if(before?.sha256===after?.sha256)continue
+    const file=managedPath(name),existed=fs.existsSync(file)
+    let hash=''
+    if(existed){
+      const bytes=fs.readFileSync(file);hash=sha256(bytes)
+      if(hash===after?.sha256)continue
+      if(before){
+        if(hash!==before.sha256 && !matchesLineEndings(name,bytes,before,after)){
+          throw new Error('模块文件有本地修改：'+name+'。请先备份，再移出插件目录或恢复原版后重试。')
+        }
+      }else{
+        const baseline=state.migration==='required'?readJson(path.join(root,'config','legacy-files.json')).files:{}
+        if(hash!==baseline[name])throw new Error('安装目标存在自定义文件：'+name+'。请先备份并移出插件目录后重试。')
+      }
+    }
+    files.push({path:name,existed,sha256:hash})
+  }
+  return files
+}
 function applyPending(){
   recoverTransaction()
   const state=getState()
   if(!state.pending) return state
-  const old=fileMap(state.installed),next=fileMap(state.pending.target)
-  const touched=[...new Set([...old.keys(),...next.keys()])].filter(n=>old.get(n)?.sha256!==next.get(n)?.sha256)
-  const journal={schema:1,id:Date.now().toString(36),previous:state,files:[]}
-  // 先校验所有包，再备份/修改任何文件；按包读取，避免全部素材同时常驻内存。
-  for(const m of Object.values(state.pending.target)) if(state.installed[m.id]?.sha256!==m.sha256){
+  const {target}=state.pending
+  // 即使磁盘已经是目标内容，也要验证整包。
+  for(const m of Object.values(target)) if(state.installed[m.id]?.sha256!==m.sha256){
     const file=packageFile(m)
-    if(!fs.existsSync(file)) throw new Error(`模块包缓存缺失（${m.label}），请在锅巴重新点一次安装。`)
+    assertNoSymlink(file)
+    if(!fs.existsSync(file)) throw new Error(`模块包缓存缺失（${m.label}），请重试以重新下载。`)
     decodePackage(fs.readFileSync(file),m)
   }
-  for(const name of touched){
-    const target=managedPath(name),existed=fs.existsSync(target)
-    let hash=''
-    if(existed){
-      const bytes=fs.readFileSync(target);hash=sha256(bytes)
-      // 已提前写入且与已验证目标包完全一致的文件可继续登记；真实自定义改动及卸载仍受保护。
-      if(old.has(name)&&hash!==old.get(name).sha256&&hash!==next.get(name)?.sha256) throw new Error('模块文件有本地修改，请先恢复或删除它再操作：'+name)
-      if(!old.has(name)){
-        const baseline=state.migration==='required'?readJson(path.join(root,'config','legacy-files.json')).files:{}
-        if(hash!==next.get(name)?.sha256 && hash!==baseline[name]) throw new Error('安装目标存在自定义文件，请先备份或删除它：'+name)
-      }
-      atomicWrite(path.join(storeDir,'rollback',journal.id,sha256(name)+'.bin'),bytes)
-    }
-    journal.files.push({path:name,existed,sha256:hash})
+  const files=planFiles(state,target),next=fileMap(target),touched=files.map(f=>f.path)
+  const journal={schema:1,id:Date.now().toString(36),previous:state,files}
+  for(const item of files) if(item.existed){
+    const bytes=fs.readFileSync(managedPath(item.path))
+    if(sha256(bytes)!==item.sha256)throw new Error('模块文件在更新期间发生变化，请重试。')
+    atomicWrite(path.join(storeDir,'rollback',journal.id,sha256(item.path)+'.bin'),bytes)
   }
   writeJson(journalFile,journal)
   try{
@@ -372,9 +434,17 @@ export function bootModules(){
   initializeState()
   try{runtime.running=applyPending().installed}
   catch(e){
-    runtime.errors.boot=e.message
+    const reason={
+      ENOSPC:'磁盘空间不足，请腾出空间后重试。',
+      EACCES:'请检查插件目录的读写权限后重试。',
+      EPERM:'请检查文件占用和插件目录的写入权限后重试。',
+      EBUSY:'文件正被占用，请解除占用后重试。',
+      EROFS:'插件目录为只读，请恢复写入权限后重试。',
+    }[e.code]||e.message
+    runtime.errors.boot=reason
     globalThis.logger?.error?.('[xhh-TL][模块启动]',e)
-    const state=getState();state.lastError=e.message;writeJson(stateFile,state)
+    const state=getState();state.lastError=reason
+    try{writeJson(stateFile,state)}catch(error){globalThis.logger?.error?.('[xhh-TL] 无法保存启动错误',error)}
     // 未能恢复的事务可能留下混合版本，不能继续注册业务；核心管理入口仍可用。
     runtime.running=fs.existsSync(journalFile)?{}:state.installed
   }
@@ -449,18 +519,20 @@ export function moduleSnapshot(enabled=()=>true){
     }
   })
   return {modules,busy:runtime.busy,operation:{status:runtime.operationState||'idle',message:operationStatus(),action:runtime.action||'',moduleId:runtime.moduleId||''},
-    pending:!!state.pending,migrationRequired:state.migration==='required',hasError:!!state.lastError,bootError:runtime.errors.boot||''}
+    pending:!!state.pending,migrationRequired:state.migration==='required',canRetry:canRetry(state),
+    hasError:!!(runtime.errors.boot||state.lastError),bootError:userFacingError(runtime.errors.boot),
+    lastErrorMessage:userFacingError(runtime.errors.boot||state.lastError)}
 }
 const STATE_LABELS={installed:'已安装',disabled:'已关闭',available:'未安装',failed:'加载失败','pending-install':'待重启安装','pending-uninstall':'待重启卸载','pending-update':'待重启更新'}
 export function moduleOverview(enabled=()=>true){
   const snapshot=moduleSnapshot(enabled)
   const head=[]
   // 启动事务失败时所有模块都会「已安装但不工作」，必须把原因直接摆出来，不能只留在日志里。
-  if(runtime.errors.boot) head.push('模块加载失败：'+runtime.errors.boot)
+  if(snapshot.hasError) head.push('模块操作失败：'+(snapshot.lastErrorMessage||'请查看启动日志。'))
   if(snapshot.operation.message) head.push(snapshot.operation.message)
   const rows=snapshot.modules.map(m=>{
     // 兼容入口也要一眼看出模块有新版：已安装但哈希对不上时标「可更新」，别只靠版本号差异
-    const label=m.status==='installed'&&m.updateAvailable?'可更新':STATE_LABELS[m.status]
+    const label=snapshot.canRetry&&m.status.startsWith('pending-')?'等待重试':m.status==='installed'&&m.updateAvailable?'可更新':STATE_LABELS[m.status]
     return {m,label}
   })
   // textarea 是纯文本：按显示宽度用全角空格补齐（中文 2、英文数字 1），让状态列和版本列竖向对齐。
@@ -478,12 +550,21 @@ export function previewOperation(action,id){
   if(runtime.busy&&action!=='cancel') throw new Error(runtime.progress?runtime.operation:'模块操作进行中，请稍后再试')
   const state=initializeState()
   if(action==='refresh')return {action,changes:[],downloadBytes:0}
+  checkRecovery()
+  if(action==='retry'){
+    if(!canRetry(state))throw new Error('没有需要重试的模块变更。')
+    const changes=Object.values(state.pending.target).filter(m=>state.installed[m.id]?.sha256!==m.sha256)
+      .map(m=>({id:m.id,label:m.label,action:state.installed[m.id]?'update':'install'}))
+    for(const m of Object.values(state.installed))if(!state.pending.target[m.id])changes.push({id:m.id,label:m.label,action:'uninstall'})
+    return {action,changes}
+  }
   if(action==='updateAll'){
-    if(state.pending)throw new Error('已有待重启的模块变更，请先重启机器人，再发送 #小火花更新。')
-    if(state.migration==='required')throw new Error('请先在锅巴完成旧版模块迁移，再发送 #小火花更新。')
+    if(state.pending&&!canRetry(state))throw new Error('已有待重启的模块变更，请先重启机器人，再发送 #小火花更新。')
+    if(state.migration==='required'&&!canRetry(state))throw new Error('请先在锅巴完成旧版模块迁移，再发送 #小火花更新。')
     return {action,changes:[],downloadBytes:0}
   }
   if(action==='cancel')return {action,changes:[],downloadBytes:0}
+  if(canRetry(state))throw new Error('请先重试或取消上次失败的模块变更。')
   const {target}=calculateOperation(state,action,id)
   const changes=[],previous=state.pending?.target||state.installed
   let downloadBytes=0
@@ -497,7 +578,7 @@ export function previewOperation(action,id){
 
 /** 锅巴请求只提交后台操作，避免大包下载超过面板 HTTP 超时。 */
 export function startOperation(action,id){
-  if(!['install','uninstall','update','updateAll','migrate','cancel','refresh'].includes(action)) throw new Error('未知模块操作')
+  if(!['install','uninstall','update','updateAll','migrate','cancel','refresh','retry'].includes(action)) throw new Error('未知模块操作')
   if(runtime.busy){
     if(action!=='cancel') throw new Error(runtime.progress?runtime.operation:'模块操作进行中，请稍后再试')
     // 正在下载时点取消：先让后台停下，等它退出后再取消待重启变更。
@@ -554,7 +635,7 @@ const USER_ERROR = [
 const TECH_ERROR = /[\r\n]|\bat\s+\S+\s+\(|\.js:\d|ENOENT|EPERM|EACCES|ECONN|Cannot read|is not a function|undefined is not/
 export function userFacingError(error) {
   const text = String(typeof error === 'string' ? error : error?.message || '').trim()
-  if (!text) return ''
+  if (!text || TECH_ERROR.test(text) || text.length>320) return ''
   if (USER_ERROR.some(pattern => pattern.test(text))) return text
   if (text.length <= 160 && /^[\u4e00-\u9fa5]/.test(text) && !TECH_ERROR.test(text)) return text
   return ''

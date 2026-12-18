@@ -70,7 +70,7 @@ export function init(ctx){
   const input=req=>{
     const body=req.body
     if(!body||Array.isArray(body)||typeof body!=='object'||Object.keys(body).some(k=>!['action','moduleId'].includes(k)))throw new Error('未知模块操作参数')
-    if(!['install','uninstall','update','refresh','cancel','migrate'].includes(body.action))throw new Error('未知模块操作')
+    if(!['install','uninstall','update','refresh','cancel','migrate','retry'].includes(body.action))throw new Error('未知模块操作')
     if(body.moduleId!==undefined){
       const valid=id=>typeof id==='string'&&/^[a-z][a-z0-9_]{0,63}$/.test(id)
       if(Array.isArray(body.moduleId)){

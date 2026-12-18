@@ -51,13 +51,17 @@ for(const [file,klass,on] of [['autoSign.js','autoSign','onAll'],['autoBbsCoin.j
  const a=bot(),h=fixture(a),messages=[],seenUsers=[]
  const ctx={...h,fs,path,process,pluginDir:dir,config:()=>({}),logger:{debug(){},warn(){},error(...v){throw Error(v.join(' '))}},plugin:class{constructor(o){Object.assign(this,o)}},Runtime:class{},guardModule(){},quoteEnabled:()=>false,taskIsCurrent:()=>true,FORUMS:{gs:{name:'原神'}},GAME_LABEL:{gs:'原神',sr:'星铁',zzz:'绝区零',hyg:'星布谷地',bh3:'崩坏3'},getAllSignOwners:async()=>['owner'],listBbsOwners:async()=>['owner'],createUser:async qq=>{seenUsers.push(qq);return {mysUsers:{}}},discoverSignAccounts:async()=>({games:{gs:[],sr:[],zzz:[],hyg:[],bh3:[]},errors:[]}),listBbsAccounts:async()=>[]}
  vm.createContext(ctx)
+ const pushSource=fs.readFileSync(new URL('../utils/signPush.js',import.meta.url),'utf8')
+   .replace(/^import .*$/gm,'').replace(/^export /gm,'')
+ Object.assign(ctx,{isQQBot:()=>false,deliveryRejected:receipt=>!receipt?.message_id})
+ vm.runInContext(pushSource,ctx)
  const appSource=fs.readFileSync(new URL('../apps/'+file,import.meta.url),'utf8').replace(/^import [\s\S]*?from '[^']+'[ \t]*;?$/gm,'').replace(/^export default .*$/gm,'').replace('export class','class')
  vm.runInContext(appSource+';globalThis.App='+klass,ctx)
- let app=new ctx.App();app.reportGroup=async()=>false
+ let app=new ctx.App();app.buildReport=async()=>null
  await app[on]({self_id:id,user_id:'owner',group_id:group,isGroup:true,isMaster:true,reply:async m=>{messages.push(m);return true}})
  // 重启后没有原消息e.bot，只有宿主同ID数组形式的根机器人。
  const root=bot();root.uin=[Number(id)];h.ctx.Bot=root
- app=new ctx.App();app.reportGroup=async()=>false
+ app=new ctx.App();app.buildReport=async()=>null
  await app.runAll()
  assert.ok(seenUsers.includes('owner'));assert.equal(root.calls.filter(x=>x.message).length,1);assert.equal(root.calls[0].pick,Number(group));assert.equal(a.calls.length,0)
 })

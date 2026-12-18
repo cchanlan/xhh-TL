@@ -2,7 +2,7 @@
 'use strict'
 const $=id=>document.getElementById(id)
 const labels={installed:'已安装',disabled:'已关闭',available:'未安装',failed:'加载失败','pending-install':'待重启安装','pending-uninstall':'待重启卸载','pending-update':'待重启更新'}
-const verbs={install:'安装',uninstall:'卸载',update:'更新',refresh:'检查更新',cancel:'取消待重启变更',migrate:'迁移旧版功能'}
+const verbs={retry:'重试变更',install:'安装',uninstall:'卸载',update:'更新',refresh:'检查更新',cancel:'取消待重启变更',migrate:'迁移旧版功能'}
 let moduleImages={},iconsReady=false,nextIconAttempt=0
 function imageIcon(id){
  const wrap=node('span','✦','module-icon'),src=moduleImages[id]
@@ -58,13 +58,19 @@ function render(){
   else if(op.status==='success')$('update-summary').textContent=updates?'检查完成 · '+updates+' 个已安装模块可更新':'检查完成 · 未发现可更新的已安装模块'
   else if(op.status==='failed')$('update-summary').textContent='检查失败，当前仍显示上次目录'
  }
+ const failed=snapshot.canRetry
+ const notice=document.querySelector('.notice div')
+ notice.querySelector('strong').textContent=failed?'请先处理上次未完成的变更':'准备完成后，重启机器人生效'
+ notice.querySelector('span').textContent=failed?'原计划已保留。请按下方提示处理后重试，准备完成后再重启机器人。':'卸载保留账号、配置和订阅。这里不会自动重启你的机器人。'
+ document.querySelector('.update-info span').hidden=!!failed
+ if(failed&&!snapshot.busy)$('update-summary').textContent='重试会保留原计划。若要重新选择模块，请先取消变更。'
  const fragment=document.createDocumentFragment()
  for(const m of modules){
   const card=node('article',undefined,'card');card.dataset.id=m.id
   const top=node('div',undefined,'card-top'),heading=node('div',undefined,'card-heading')
   heading.append(node('h3',m.label),node('span',m.category==='assets'?'素材图库':'功能模块','kind'))
   const badges=node('div',undefined,'badges'),updatable=canUpdate(m)
-  badges.append(node('span',updatable&&m.status==='installed'?'可更新':labels[m.status]||m.status,'badge '+(updatable&&m.status==='installed'?'update-available':m.status)))
+  badges.append(node('span',updatable&&m.status==='installed'?'可更新':failed&&m.status.startsWith('pending-')?'未生效':labels[m.status]||m.status,'badge '+(updatable&&m.status==='installed'?'update-available':m.status)))
   if(updatable&&m.status!=='installed')badges.append(node('span','可更新','badge update-available'))
   top.append(imageIcon(m.id),heading,badges)
   card.append(top,node('p',m.description,'description'))
@@ -74,7 +80,7 @@ function render(){
   if(m.requiresMiao)details.append(node('dt','运行环境'),node('dd','需要 miao-plugin'))
   card.append(details)
   const bottom=node('div',undefined,'card-bottom'),actions=node('div',undefined,'card-actions')
-  if(m.status.startsWith('pending-'))actions.append(node('span','重启后生效','size'))
+  if(m.status.startsWith('pending-'))actions.append(node('span',failed?'等待重试':'重启后生效','size'))
   else if(m.installed){if(m.updateAvailable)actions.append(button('更新','update',m.id));actions.append(button('卸载','uninstall',m.id,'danger'))}
   else actions.append(button('安装','install',m.id))
   bottom.append(node('span','含依赖 '+size(m.bytes),'size'),actions);card.append(bottom);fragment.append(card)
@@ -82,16 +88,18 @@ function render(){
  $('modules').replaceChildren(fragment);$('modules').setAttribute('aria-busy','false');$('empty').hidden=!!modules.length
  const operationMessage=op.action==='refresh'&&op.status!=='failed'?'':op.message
  $('operation').hidden=!(operationMessage||snapshot.pending||snapshot.migrationRequired||snapshot.hasError)
- $('operation-text').textContent=operationMessage||(snapshot.migrationRequired?'检测到旧版功能，请先完成迁移。':snapshot.hasError?'上次操作未完成，请查看日志后重试。':'模块变更已准备，重启机器人后生效。')
- $('migrate').hidden=!snapshot.migrationRequired;$('cancel-pending').hidden=!snapshot.pending
+ const failure=snapshot.lastErrorMessage||'请查看机器人启动日志中的「模块启动」错误。'
+ $('operation-text').textContent=operationMessage||(snapshot.hasError?'上次操作未完成。'+failure:snapshot.migrationRequired?'检测到旧版功能，请先完成迁移。':'模块变更已准备，重启机器人后生效。')
+ if($('retry-pending'))$('retry-pending').hidden=!failed
+ $('migrate').hidden=!snapshot.migrationRequired||snapshot.pending;$('cancel-pending').hidden=!snapshot.pending
  updateButtons()
 }
 function updateButtons(){
  const busy=requesting||snapshot?.busy||authFailed
  $('refresh').textContent=checking||(snapshot?.busy&&snapshot.operation.action==='refresh')?'检查中…':'↻ 检查更新'
- for(const b of document.querySelectorAll('[data-action],#refresh,#migrate,#cancel-pending'))b.disabled=!!busy
- $('update-all').disabled=!!busy||!snapshot||snapshot.migrationRequired||!snapshot.modules.some(canUpdate)
- if(snapshot?.migrationRequired)for(const b of document.querySelectorAll('[data-action]'))b.disabled=true
+ for(const b of document.querySelectorAll('[data-action],#refresh,#migrate,#cancel-pending,#retry-pending'))b.disabled=!!busy
+ $('update-all').disabled=!!busy||!snapshot||snapshot.canRetry||snapshot.migrationRequired||!snapshot.modules.some(canUpdate)
+ if(snapshot?.migrationRequired||snapshot?.canRetry)for(const b of document.querySelectorAll('[data-action]'))b.disabled=true
 }
 function schedule(){clearTimeout(timer);if(!authFailed&&!document.hidden)timer=setTimeout(load,snapshot?.busy?1200:10000)}
 async function load(){
@@ -118,11 +126,11 @@ async function preview(action,id){
   const name=bulk?'全部可更新模块（'+id.length+' 个）':snapshot.modules.find(m=>m.id===id)?.label||''
   $('dialog-title').textContent=(bulk?'一键更新':verbs[action])+(name?' · '+name:'')
   const target=snapshot.modules.find(m=>m.id===id)
-  $('dialog-note').textContent=action==='uninstall'
+  $('dialog-note').textContent=action==='retry'?'按原计划重新校验文件，只补下载缺失或损坏的模块包。准备完成后再重启机器人。':action==='uninstall'
     ? (target?.category==='assets'?'重启后移除该素材包；相关卡片会缺少对应背景/立绘，出图可能缺图。账号、配置与订阅保留。':'重启后移除所选功能及不再使用的依赖，保留账号、配置与订阅。')
     : bulk?'更新全部可更新的已安装模块及相关依赖；不受搜索筛选影响，不修改显示开关，不自动重启机器人。':action==='cancel'?'取消全部尚未生效的变更，已生效的模块不受影响。':action==='refresh'?'获取最新模块目录，不自动安装或更新任何功能。':'准备以下模块及依赖，重启机器人后生效。'
   $('dialog-changes').replaceChildren(...plan.changes.map(m=>node('li',(verbs[m.action]||m.action)+' · '+m.label)))
-  $('dialog-size').textContent=plan.downloadBytes?'本次预计下载 '+size(plan.downloadBytes):'无需额外下载'
+  $('dialog-size').textContent=action==='retry'?'保留原定模块和版本，不覆盖自定义文件。':plan.downloadBytes?'本次预计下载 '+size(plan.downloadBytes):'无需额外下载'
   $('confirm').textContent='确认'+verbs[action];$('modal').hidden=false;$('dismiss').focus()
  }catch(e){actionError=true;error(e)}finally{requesting=false;updateButtons();schedule()}
 }
@@ -152,6 +160,7 @@ for(const b of document.querySelectorAll('[data-filter]'))b.onclick=()=>{
 }
 $('search').oninput=render;$('category').onchange=render
 $('update-all').onclick=()=>{const ids=(snapshot?.modules||[]).filter(canUpdate).map(m=>m.id);if(ids.length)preview('update',ids)}
+$('retry-pending')?.addEventListener('click',()=>preview('retry'))
 $('refresh').onclick=checkUpdates;$('migrate').onclick=()=>preview('migrate');$('cancel-pending').onclick=()=>preview('cancel');$('retry').onclick=()=>{actionError=false;load()}
 document.addEventListener('visibilitychange',()=>{clearTimeout(timer);if(!document.hidden)load()})
 window.addEventListener('pagehide',()=>clearTimeout(timer))
