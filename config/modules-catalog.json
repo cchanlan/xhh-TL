@@ -4222,15 +4222,15 @@
         "shared_gs": "2.1.7",
         "shared_fonts": "2.1.0-0e53a82b3dea"
       },
-      "version": "2.1.9",
-      "package": "packages/team_damage/2.1.9.xhmp",
-      "sha256": "42518c8a9c2dc60debb6736976f6e2b1f254166168a6ed1ca6a1e6c0ace7594e",
-      "bytes": 41675,
+      "version": "2.1.10",
+      "package": "packages/team_damage/2.1.10.xhmp",
+      "sha256": "5fac16bf3dcc0f8445d3f0ed09f69c8eeeae8e8728388cbf50c0b86b6e78dfb6",
+      "bytes": 45976,
       "files": [
         {
           "path": "apps/teamDamage.js",
-          "size": 27495,
-          "sha256": "1db23536b617a3dc706a9b21c00928d8f1de109dba137b99a50448e53037b14e"
+          "size": 30151,
+          "sha256": "8aeb680d26860f29bc9423cf299a33568825d99c9090b727e93347a2dac9140c"
         },
         {
           "path": "resources/team_damage/team_damage.css",
@@ -4244,13 +4244,13 @@
         },
         {
           "path": "resources/team_damage/team_damage_help.html",
-          "size": 5750,
-          "sha256": "5a66e18efbe5178825fd4c1cfd0f19e5513d88f9502249a94d55e979a0d00acf"
+          "size": 5815,
+          "sha256": "ddf30aeff87e79c8cf5b3b01e57b5b32e9a8ce9b3da7ed43add34be691a45f8b"
         },
         {
           "path": "utils/teyvatDamage.js",
-          "size": 29880,
-          "sha256": "612665c4bca5843f5e6b91b49a17326900411161a127f2da78a4dd63fef79fb1"
+          "size": 36574,
+          "sha256": "38192a50e4e8c7dc706fba6ff8cf9a5d45a92f1018f123fa2683ccc96219ceff"
         }
       ]
     },
