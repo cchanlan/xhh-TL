@@ -25,7 +25,15 @@ export function isQQBot(e) {
 /** 只供指令入口使用；不改原消息、OpenID、被动回复上下文或普通QQ文本。 */
 export function qqbotCommandText(e, text = e?.msg) {
   const value = String(text ?? '')
-  return isQQBot(e) ? value.replace(/[\u200B-\u200D\u2060\uFEFF]/g, '') : value
+  if (!isQQBot(e)) return value
+  const clean = input => input.replace(/[\u200B-\u200D\u2060\uFEFF]/g, '')
+  const current = clean(value)
+  // 仅恢复有原始文本佐证的重复前缀。用户自己输入的 ## 或已改写的角色指令不回退。
+  if (/^##[^#]/.test(current) && current === '#' + clean(String(e.raw_message ?? '').trim())) {
+    globalThis.logger?.debug?.('[xhh-TL][分发] 官机命令重复前缀已核对')
+    return current.slice(1)
+  }
+  return current
 }
 export function supportsNativeImage(e) {
   if (!isQQBot(e)) return false

@@ -8,7 +8,7 @@
  * 图标使用本插件 resources/help/icons 内独立角色/游戏图（原神用原神角色，星铁用星铁角色）
  */
 import path from 'path'
-import { qqbotCommandText } from '../utils/qqbotImage.js'
+import { isQQBot, qqbotCommandText } from '../utils/qqbotImage.js'
 import plugin from '../../../lib/plugins/plugin.js'
 import { pickHelpBgImage, pluginDir } from '../utils/pluginConfig.js'
 import { quoteEnabled } from '../utils/replyHelper.js'
@@ -653,6 +653,14 @@ export function buildHelpIndex(groups) {
     : rest
 }
 
+// 只提前处理已加载的特定板块。通用「签到帮助」「攻略帮助」继续按原优先级分发。
+const fastModules = new Map([
+  ['gs_version', 'nanoka'], ['sr_version', 'nanoka'], ['ww_redeem', 'ww_redeem'],
+  ['gs_wiki', 'gs_wiki'], ['sr_wiki', 'sr_wiki'],
+])
+const fastWords = SUB_HELP_WORDS.filter(item => fastModules.has(item.key))
+const fastHelpPattern = `^${HELP_PAD}#{0,2}${HELP_PAD}(?:${fastWords.flatMap(i => i.words.map(word => helpWordPattern(`${word}帮助`))).join('|')})${HELP_PAD}$`
+
 export class help extends plugin {
   constructor() {
     super({
@@ -663,12 +671,12 @@ export class help extends plugin {
       rule: [
         {
           // #小火花帮助 / #xhh帮助 / #xhh-TL帮助 / 小火花菜单 / #xhh help …
-          reg: MAIN_HELP_REG,
+          reg: MAIN_HELP_REG.source,
           fnc: 'help',
         },
         {
           // 子帮助入口：#体力查询帮助 / #原神成绩帮助 / #抽卡记录帮助 …
-          reg: SUB_HELP_REG,
+          reg: SUB_HELP_REG.source,
           fnc: 'subHelp',
         },
       ],
@@ -773,5 +781,23 @@ export class help extends plugin {
     })
     if (rendered === false) return e.reply(groupsToText(groups), quoteEnabled())
     return rendered
+  }
+}
+
+// 使用与原帮助相同的插件名，使群组黑白名单仍然有效。没有触发时继续正常分发。
+export class qqbotHelp extends help {
+  constructor() {
+    super()
+    this.priority = -96
+    this.rule = [{ reg: fastHelpPattern, fnc: 'quickHelp', log: false }]
+  }
+  async quickHelp(e) {
+    if (!isQQBot(e)) return false
+    const text = qqbotCommandText(e).trim()
+    const entry = fastWords.find(item => item.reg.test(text))
+    if (!entry || !isModuleVisible(fastModules.get(entry.key))) return false
+    globalThis.logger?.info?.(`[xhh-TL][分发] 官机子帮助 ${entry.key} 已命中`)
+    await this.subHelp(e)
+    return true
   }
 }
