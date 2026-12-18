@@ -3456,18 +3456,18 @@
       ],
       "internal": false,
       "requiresMiao": false,
-      "minCoreVersion": "2.1.11",
+      "minCoreVersion": "2.1.12",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {},
-      "version": "2.1.24",
-      "package": "packages/gs_wiki/2.1.24.xhmp",
-      "sha256": "1d4588b4330650d2eb85af4ffbb7214a75fabdb0972ed1cb2210385d1a4e33aa",
-      "bytes": 1053912,
+      "version": "2.1.25",
+      "package": "packages/gs_wiki/2.1.25.xhmp",
+      "sha256": "e63f8312eb1f6c9b5e5991f8875314f784dd8bd4c39e16b8efc4aa09879e2e33",
+      "bytes": 1053854,
       "files": [
         {
           "path": "apps/gsWiki.js",
-          "size": 7663,
-          "sha256": "c321a3bdc1e79baa5cb5ca43ca9b97f7884ba3a86a3c3a6e5d979ccb0dbcbb50"
+          "size": 7735,
+          "sha256": "55d2a123f9bd6e0d27fe62b4b71c427d76e5daf7449f95d3d759ddbc9761449c"
         },
         {
           "path": "resources/gs_wiki/gs_wiki.html",
@@ -4149,18 +4149,18 @@
       ],
       "internal": false,
       "requiresMiao": false,
-      "minCoreVersion": "2.1.11",
+      "minCoreVersion": "2.1.12",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {},
-      "version": "2.1.2",
-      "package": "packages/sr_wiki/2.1.2.xhmp",
-      "sha256": "cd7eb300af095dd42e3276eea0b7ec4b117a630a9053f1f88a60496995b4abea",
-      "bytes": 90751,
+      "version": "2.1.3",
+      "package": "packages/sr_wiki/2.1.3.xhmp",
+      "sha256": "5c17fbb944f6989f82af07f0c23a40dc3b7eb776f5eb68261cb1e74525e07acc",
+      "bytes": 90835,
       "files": [
         {
           "path": "apps/srWiki.js",
-          "size": 7230,
-          "sha256": "871c6316260802ae4bf39476a38e020790707b45b7dab8481e5813c9b6f44ebb"
+          "size": 7332,
+          "sha256": "e300f18ce309597ed1f2e2ed2e5d0784ebd7f3b8530dd14b290e206cd70cdb45"
         },
         {
           "path": "resources/sr_wiki/index.json",

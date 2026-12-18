@@ -8,6 +8,7 @@
  * 图标使用本插件 resources/help/icons 内独立角色/游戏图（原神用原神角色，星铁用星铁角色）
  */
 import path from 'path'
+import { qqbotCommandText } from '../utils/qqbotImage.js'
 import plugin from '../../../lib/plugins/plugin.js'
 import { pickHelpBgImage, pluginDir } from '../utils/pluginConfig.js'
 import { quoteEnabled } from '../utils/replyHelper.js'
@@ -621,7 +622,13 @@ const SUB_HELP_WORDS = [
 const SUB_HELP_BY_GROUP = new Map(SUB_HELP_WORDS.map((item) => [item.group, item]))
 
 /** 子帮助指令：#体力查询帮助 / #原神成绩帮助 / #抽卡记录帮助 … */
-const SUB_HELP_REG = new RegExp(`^\\s*#?(?:${SUB_HELP_WORDS.flatMap((i) => i.words.map(word => `${word}帮助`)).join('|')})\\s*$`)
+// 直接让宿主规则容忍格式字符，不依赖 accept 钩子（其它插件可提前认领 accept）。
+const HELP_PAD = '[\\s\\u200B-\\u200D\\u2060\\uFEFF]*'
+const HELP_GAP = '[\\u200B-\\u200D\\u2060\\uFEFF]*'
+const helpWordPattern = word => [...word].map(char => char.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join(HELP_GAP)
+const SUB_HELP_REG = new RegExp(`^${HELP_PAD}#?${HELP_PAD}(?:${SUB_HELP_WORDS.flatMap(i => i.words.map(word => helpWordPattern(`${word}帮助`))).join('|')})${HELP_PAD}$`)
+const MAIN_HELP_EXACT = /^\s*#?(?:小火花|xhh-?TL|xhh)(?:插件)?\s*(?:命令|帮助|菜单|help|说明|功能|指令|使用说明)\s*$/
+const MAIN_HELP_REG = new RegExp(`^${HELP_PAD}#?${HELP_PAD}(?:${['小火花','xhhTL','xhh-TL','xhh'].map(helpWordPattern).join('|')})${HELP_GAP}(?:${helpWordPattern('插件')})?${HELP_PAD}(?:${['命令','帮助','菜单','help','说明','功能','指令','使用说明'].map(helpWordPattern).join('|')})${HELP_PAD}$`)
 
 /**
  * 由完整指令表生成主图：业务板块的入口收进一个「功能模块」导航板块
@@ -656,7 +663,7 @@ export class help extends plugin {
       rule: [
         {
           // #小火花帮助 / #xhh帮助 / #xhh-TL帮助 / 小火花菜单 / #xhh help …
-          reg: '^\\s*#?(?:小火花|xhh-?TL|xhh)(?:插件)?\\s*(?:命令|帮助|菜单|help|说明|功能|指令|使用说明)\\s*$',
+          reg: MAIN_HELP_REG,
           fnc: 'help',
         },
         {
@@ -670,6 +677,7 @@ export class help extends plugin {
 
   /** 主帮助：每个业务板块只给入口，只列已安装并启用的模块 */
   async help(e) {
+    if (!MAIN_HELP_EXACT.test(qqbotCommandText(e))) return false
     // 提到 try 外面：渲染失败时还要用它退文字版
     let groups = []
     try {
@@ -706,7 +714,7 @@ export class help extends plugin {
 
   /** 子帮助：只渲染该板块的指令，过滤规则与主图同一套（未安装/未启用的模块不列） */
   async subHelp(e) {
-    const text = String(e.msg || '').trim()
+    const text = qqbotCommandText(e).trim()
     const entry = SUB_HELP_WORDS.find((item) => item.reg.test(text))
     if (!entry) return false
 

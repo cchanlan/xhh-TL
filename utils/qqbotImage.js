@@ -17,6 +17,11 @@ export function isQQBot(e) {
   return [bot?.adapter?.id, typeof bot?.adapter === 'string' ? bot.adapter : '', e?.adapter?.id, bot?.version?.id]
     .some(id => String(id || '').toLowerCase() === 'qqbot')
 }
+/** 只供指令入口使用；不改原消息、OpenID、被动回复上下文或普通QQ文本。 */
+export function qqbotCommandText(e, text = e?.msg) {
+  const value = String(text ?? '')
+  return isQQBot(e) ? value.replace(/[\u200B-\u200D\u2060\uFEFF]/g, '') : value
+}
 export function supportsNativeImage(e) {
   if (!isQQBot(e)) return false
   const sdk = eventBot(e)?.sdk
