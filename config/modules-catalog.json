@@ -4027,10 +4027,10 @@
         "shared_account": "2.1.8",
         "shared_fonts": "2.1.0-0e53a82b3dea"
       },
-      "version": "2.1.21",
-      "package": "packages/sr_all_abyss/2.1.21.xhmp",
-      "sha256": "3970e58a1cb2e63bbcb186974fd56e9dd4a4e8717c69361e0eb45d105b75d238",
-      "bytes": 2790724,
+      "version": "2.1.24",
+      "package": "packages/sr_all_abyss/2.1.24.xhmp",
+      "sha256": "128e9f640653d40be616cbd4aa8df4666b571672d200a50b63c2fe6b7d0349a5",
+      "bytes": 2790309,
       "files": [
         {
           "path": "apps/Abyss.js",
@@ -4074,8 +4074,8 @@
         },
         {
           "path": "resources/sr_all_abyss.css",
-          "size": 7602,
-          "sha256": "a86816bbb55edb16be5d9aea2447fdf68f5610a2cf62bab5f5f46767008e29e1"
+          "size": 7700,
+          "sha256": "91e85f352c1e8164e2b1511de96c93ba84563bd2f7e9fd042ee8caffd445281c"
         },
         {
           "path": "resources/sr_mode/imgs/elem/elem-auantum.webp",
@@ -4114,13 +4114,13 @@
         },
         {
           "path": "resources/sr_mode/sr_mode.css",
-          "size": 7735,
-          "sha256": "6f087f1418528e4ad2c94853c9c782a970a7b398aae233c55c7edd2a348d5cc2"
+          "size": 7562,
+          "sha256": "815b2bf256186032dc8e2f6bf66441119b934a88695ca4bfa66809025c3db7b1"
         },
         {
           "path": "resources/sr_mode/sr_mode.html",
-          "size": 8821,
-          "sha256": "da6f73927091921ef8c2284b2c21c83c05b827229fec61b8da4488a562f9c9ea"
+          "size": 8457,
+          "sha256": "8c4db4f88a12d45d125800085def1b941062e074070adc984b56808728dbe7cc"
         }
       ]
     },
