@@ -2835,15 +2835,15 @@
         "shared_sqlite": "2.1.0-b965389ca310",
         "shared_sign_cookie": "2.1.5"
       },
-      "version": "2.1.21",
-      "package": "packages/auto_sign/2.1.21.xhmp",
-      "sha256": "0d8d7285a63c0ce85f685c2fbf0a72852322959d6c8988872ca2a01d6f92cb9b",
-      "bytes": 229952,
+      "version": "2.1.23",
+      "package": "packages/auto_sign/2.1.23.xhmp",
+      "sha256": "050072b8ad619fbcf71af9d0780a478519f0e21222e9998ec656408a5e957281",
+      "bytes": 231093,
       "files": [
         {
           "path": "apps/autoSign.js",
-          "size": 21095,
-          "sha256": "6852f9a63b0651ee75348d691cfe40c79101a8dd9759827b471166c923590eda"
+          "size": 23139,
+          "sha256": "6bb4fa6e963900f9182ea5abe5c233e36300f12ce98b3fafcbcda624a15449d7"
         },
         {
           "path": "resources/auto_sign/auto_sign.html",
@@ -2872,8 +2872,8 @@
         },
         {
           "path": "utils/allSignAccounts.js",
-          "size": 3691,
-          "sha256": "ea03233024c9b84362d111f2be178ab5b7ec46562a7cc661733f05de5ddb839e"
+          "size": 3808,
+          "sha256": "d62a44c6ff8170c39ef0eb57fc580ff9ebb80e9d2765ce324141548e8985e126"
         },
         {
           "path": "utils/bh3Accounts.js",
@@ -2919,15 +2919,15 @@
         "shared_fonts": "2.1.0-0e53a82b3dea",
         "shared_sign_cookie": "2.1.5"
       },
-      "version": "2.1.18",
-      "package": "packages/bbs_coin/2.1.18.xhmp",
-      "sha256": "b3b3343bbf4d09fded58cbf0c8ed202e628782d55cb334f03d80d2db340cf09c",
-      "bytes": 75066,
+      "version": "2.1.20",
+      "package": "packages/bbs_coin/2.1.20.xhmp",
+      "sha256": "05d774026fdb62ab4b610ca42b7e76f36b1f23e5041f420a51aa353b31b44874",
+      "bytes": 77821,
       "files": [
         {
           "path": "apps/autoBbsCoin.js",
-          "size": 22490,
-          "sha256": "51d751a943ad3248b3b91904a759df33192df494776e50cb7805dd0a0e07d014"
+          "size": 25170,
+          "sha256": "2f59dc64dc3c7ff812929f832514febcdd2a6fd1adbabcbd868a2ed290a4bceb"
         },
         {
           "path": "resources/bbs_coin/bbs_coin.html",
@@ -2946,8 +2946,8 @@
         },
         {
           "path": "utils/bbsCoinClient.js",
-          "size": 34342,
-          "sha256": "357d0e6db3e8036965851d71a7f10f6277d3effcee6931663b0d2d88ccc23803"
+          "size": 37733,
+          "sha256": "abb604d393b22f79cde93733e7921dddbaa2ec96468b6678f1ccde99ca7c1fca"
         }
       ]
     },
