@@ -246,6 +246,13 @@ game_record 实时便笺接口，纯 stoken 凭证拉不到时该行自动隐藏
 
 默认服务采用 `geetest` 流程：插件向米游社申请验证码，将 `gt/challenge` 或 `captcha_id` 交给解码服务，再由插件回交米游社，Cookie 不发给解码服务。
 Cookie 全流程服务沿用旧协议（单次 `{cookie}`、批量 `{cookies}`）；极验参数服务 `/solve` 使用 POST、`/geetest` 使用 GET。
+
+仅接收 `gt/challenge` 或 `captcha_id` 的第三方服务，请把 `auto_verify_mode` 设为 `geetest`；不要选 `cookie`。`auto` 只自动识别上述默认服务和 `/geetest` 地址，其它自填地址按旧 Cookie 全流程处理。
+
+验证码参数中的空字符串、纯空白及不完整字段不会直接外发：插件先向米游社重新申请，仍无有效参数则停止，并记录「验证码参数不完整」。兼容直接参数及 `data`、`gt_result` 包装，外部极验服务仍只接收验证码参数，不接收 CK。
+
+排查时请区分：`401/403` 或缺少访问 token 是服务鉴权失败，检查该服务的 token 与传递方式；`missing gt/challenge or captcha_id` 是缺少有效验证码参数或接口类型不匹配，不等于 token 无效。单次、批量请求使用相同分类，日志不会输出服务返回的敏感内容。
+
 单次、批量过码和服务健康检测共用鉴权设置；`body` 模式的 GET 健康检测使用 Bearer 请求头。
 
 ## 原神
