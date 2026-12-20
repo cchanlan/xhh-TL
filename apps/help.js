@@ -189,7 +189,7 @@ export function buildHelpGroups() {
       desc: '原神 / 星铁 · 仅沿用现有攻略来源', color: 'blue',
       list: [
         { icon: 'gs-logo.webp', module: 'strategy', title: '#角色名攻略 / *角色名攻略',
-          desc: '原神用 #，星铁用 * 或 #星铁；也可 #原神攻略 胡桃、#小火花攻略 胡桃；“功略”同样支持。直接发送原攻略图，保留作者与原帖链接' },
+          desc: '兼容喵喵内置/自定义角色别名；无喵喵时用内置常用名。未指定游戏先查原神再查星铁；原神用 #，星铁用 * 或 #星铁。原图保留作者与原帖' },
         { icon: 'spark.webp', module: 'strategy', title: '#原神攻略来源 / #星铁攻略来源',
           desc: '查看现有作者名单及当前选择；#攻略来源 默认原神，*攻略来源 查看星铁' },
         { icon: 'gs-钟离.webp', module: 'strategy', title: '#设置原神攻略来源 1,2',

@@ -56,6 +56,11 @@ test('不截断文本且禁止文本省略，长指令完整换行',()=>{
   assert.doesNotMatch(css,/text-overflow|line-clamp|white-space:\s*nowrap/);
   for(const selector of ['hp-title','hp-cmd','hp-desc','hp-note'])assert.match(css,new RegExp('\\.'+selector+'\\s*\\{[^}]*overflow-wrap:\\s*anywhere'));
 });
+test('攻略帮助说明喵喵别名、无游戏前缀回退及独立兜底',()=>{
+ assert.match(app,/兼容喵喵内置\/自定义角色别名/);
+ assert.match(app,/无喵喵时用内置常用名/);
+ assert.match(app,/未指定游戏先查原神再查星铁/);
+});
 test('业务安装/启用/加载过滤仍由同一帮助入口处理，主子图共用模板',()=>{
   assert.ok(app.includes('buildHelpIndex(filtered)'));
   assert.ok(app.includes('filterHelpGroups(buildHelpGroups())'));
