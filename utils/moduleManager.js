@@ -86,6 +86,11 @@ function dependencyClosure(ids,catalog=getCatalog()){
   for(const id of ids) visit(id)
   return result
 }
+/** 远端目录没收录、但本地已安装的模块（自用/私有模块）：沿用安装记录，不因目录缺项被隐式卸载。 */
+function localOnlyModules(installed,catalog){
+  const known=new Set(catalog.modules.map(m=>m.id))
+  return Object.values(installed||{}).filter(m=>m&&!known.has(m.id))
+}
 const LOCK_TTL = 10 * 60 * 1000
 const STALL_LIMIT = 90 * 1000
 const OPERATION_LIMIT = 20 * 60 * 1000
@@ -196,20 +201,22 @@ async function prepareInstalledUpdates(){return exclusive(async()=>{
   const catalog=validateCatalog(JSON.parse((await download('catalog.json',4*1024*1024)).toString('utf8')))
   if(runtime.abort)throw new Error(runtime.abortReason==='cancel'?'操作已取消':runtime.abortReason==='timeout'?TIMEOUT_TEXT:STALL_TEXT)
   const ids=Object.keys(state.installed)
-  const missing=ids.filter(id=>!catalog.modules.some(m=>m.id===id))
-  if(missing.length)throw new Error('最新目录未包含部分已安装模块，请在锅巴核对模块状态后重试。')
+  // 远端目录没有的本地模块原样保留：不隐式卸载，也不阻塞其余模块更新。
+  const local=localOnlyModules(state.installed,catalog)
+  const effective=local.length?{...catalog,modules:[...catalog.modules,...local]}:catalog
   // 以全部已安装项为根，保留被关闭的模块与孤立共享依赖，不安装无关可选模块。
-  const target=dependencyClosure(ids,catalog)
+  const target=dependencyClosure(ids,effective)
   const changed=Object.values(target).filter(m=>state.installed[m.id]?.sha256!==m.sha256)
   writeJson(cacheCatalogFile,catalog);runtime.catalog=catalog
   if(!ids.length)return '当前未安装业务模块，无需更新模块。'
-  if(!changed.length)return '已检查远程目录，所有已安装模块均为最新版本。'
+  const localNote=local.length?`（${local.map(m=>m.label).join('、')} 不在远程目录，已保持本地安装）`:''
+  if(!changed.length)return `已检查远程目录，所有已安装模块均为最新版本。${localNote}`
   await cachePackages(changed)
   planFiles(state,target)
   // 下载全部成功后才写 pending；失败仍保留原安装状态和已下载缓存。
   state.pending={target,explicit:[...state.explicit],action:'update',requestedAt:new Date().toISOString()};state.lastError=''
   writeJson(stateFile,state)
-  return `已准备 ${changed.length} 个模块更新：${changed.map(m=>m.label).join('、')}。重启机器人后生效。`
+  return `已准备 ${changed.length} 个模块更新：${changed.map(m=>m.label).join('、')}。重启机器人后生效。${localNote}`
 })}
 
 /** 复用面板的进度、取消、超时与跨进程锁；等到实际准备结束再回复指令。 */
@@ -228,7 +235,10 @@ function calculateOperation(state,action,id){
   if(!['install','uninstall','update','migrate'].includes(action)) throw new Error('未知模块操作')
   const ids=operationIds(id)
   const catalog=getCatalog()
-  const find=item=>catalog.modules.find(m=>m.id===item)
+  const previous=state.pending?.target||state.installed
+  const installedList=Object.values(previous)
+  // 远端目录缺项时沿用本地安装记录里的定义，已装的本地模块仍可查看、卸载。
+  const find=item=>catalog.modules.find(m=>m.id===item)||previous[item]
   const labelOf=item=>find(item)?.label||item
   if(action!=='migrate'){
     if(!ids.length) throw new Error('请选择可管理的模块')
@@ -236,7 +246,6 @@ function calculateOperation(state,action,id){
   }
   if(state.migration==='required' && action!=='migrate') throw new Error('请先完成旧版功能迁移')
   let explicit=[...(state.pending?.explicit||state.explicit)]
-  const previous=state.pending?.target||state.installed
   if(action==='migrate'){
     if(state.migration!=='required') throw new Error('无需迁移旧版功能。')
     explicit=[...legacyIds,...catalog.modules.filter(m=>m.legacyResource).map(m=>m.id)]
@@ -257,8 +266,8 @@ function calculateOperation(state,action,id){
     }
     explicit=explicit.filter(v=>!ids.includes(v))
     // 依赖检查要用「已安装版本」的定义：catalog 更新过而旧模块还没更新时，按新定义放行卸载会把它的依赖抽走。
-    const retained=dependencyClosure(explicit,{modules:Object.values(previous)})
-    for(const item of ids) if(retained[item]) throw new Error('请先卸载依赖它的模块：'+explicit.filter(v=>dependencyClosure([v])[item]).map(labelOf).join('、'))
+    const retained=dependencyClosure(explicit,{modules:installedList})
+    for(const item of ids) if(retained[item]) throw new Error('请先卸载依赖它的模块：'+explicit.filter(v=>dependencyClosure([v],{modules:installedList})[item]).map(labelOf).join('、'))
   }else{
     for(const item of ids){
       if(!previous[item]) throw new Error(`请先安装 ${labelOf(item)}`)
@@ -271,14 +280,16 @@ function calculateOperation(state,action,id){
   const refreshIds=action==='update'?new Set(ids.flatMap(item=>Object.keys(dependencyClosure([item])))):new Set()
   // 更新共享依赖时同步准备依赖它的已安装模块，避免跨版本调用断裂。
   const available=catalog.modules
+  // 远端目录没有的已装模块（自用/私有）沿用安装记录里的版本，只保留、不更新。
+  const local=localOnlyModules(previous,catalog)
   let candidates
   for(let round=0;round<=available.length;round++) {
-    candidates=available.map(m=>previous[m.id]&&!refreshIds.has(m.id)?previous[m.id]:m)
+    candidates=[...available.map(m=>previous[m.id]&&!refreshIds.has(m.id)?previous[m.id]:m),...local]
     const selected=new Map(candidates.map(m=>[m.id,m]))
     let expanded=false
     for(const m of candidates) if(previous[m.id]||explicit.includes(m.id)) for(const dep of m.dependencies) {
       if(m.dependencyVersions?.[dep] && selected.get(dep)?.version!==m.dependencyVersions[dep]) {
-        for(const related of Object.keys(dependencyClosure([m.id]))) if(!refreshIds.has(related)){refreshIds.add(related);expanded=true}
+        for(const related of Object.keys(dependencyClosure([m.id],{modules:candidates}))) if(!refreshIds.has(related)){refreshIds.add(related);expanded=true}
       }
     }
     if(!expanded) break
@@ -499,7 +510,9 @@ export async function loadModuleApps(isEnabled){
 }
 export function moduleSnapshot(enabled=()=>true){
   const state=initializeState(), catalog=getCatalog()
-  const modules=catalog.modules.filter(m=>!m.internal).map(m=>{
+  // 已安装但不在远端目录的本地模块也列出来，可正常查看与卸载。
+  const all=[...catalog.modules,...localOnlyModules(state.installed,catalog)]
+  const modules=all.filter(m=>!m.internal).map(m=>{
     const active=state.installed[m.id],target=state.pending?.target[m.id]
     let status=active?(enabled(m.id)?'installed':'disabled'):'available'
     if(runtime.errors[m.id]) status='failed'
@@ -508,12 +521,12 @@ export function moduleSnapshot(enabled=()=>true){
       else if(active&&!target) status='pending-uninstall'
       else if(active&&target&&active.sha256!==target.sha256) status='pending-update'
     }
-    const closure=Object.values(dependencyClosure([m.id]))
+    const closure=Object.values(dependencyClosure([m.id],{modules:all}))
     return {id:m.id,label:m.label,description:m.description,category:m.legacyResource?'assets':'feature',
       installed:!!active,status,version:active?.version||'',latestVersion:m.version,
       updateAvailable:!!active&&active.sha256!==m.sha256,
       error:runtime.errors[m.id]||'',
-      dependencies:[...new Set(m.dependencies.map(id=>catalog.modules.find(x=>x.id===id)?.label||id))],
+      dependencies:[...new Set(m.dependencies.map(id=>all.find(x=>x.id===id)?.label||id))],
       bytes:closure.reduce((sum,x)=>sum+x.bytes,0),
       requiresMiao:closure.some(x=>x.requiresMiao),
     }
@@ -587,7 +600,11 @@ export function startOperation(action,id){
     return runtime.operation
   }
   const ids=operationIds(id)
-  if(['install','uninstall','update'].includes(action)&&(!ids.length||ids.some(item=>!getCatalog().modules.some(m=>m.id===item&&!m.internal)))) throw new Error('请选择可管理的模块')
+  if(['install','uninstall','update'].includes(action)){
+    const state=getState(), previous=state.pending?.target||state.installed
+    const manageable=item=>{const m=getCatalog().modules.find(x=>x.id===item)||previous[item];return !!m&&!m.internal}
+    if(!ids.length||ids.some(item=>!manageable(item))) throw new Error('请选择可管理的模块')
+  }
   previewOperation(action,ids)
   runtime.operationState='running';runtime.action=action;runtime.moduleId=ids.join(',')
   runtime.operation='正在准备模块变更…'
