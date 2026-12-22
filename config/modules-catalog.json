@@ -4489,10 +4489,10 @@
       "dependencyVersions": {
         "shared_sqlite": "2.1.0-b965389ca310"
       },
-      "version": "2.1.0",
-      "package": "packages/ww_redeem/2.1.0.xhmp",
-      "sha256": "7ad84fcf22bd23895d8aa950bb2534b3e37e9a02a42fcc3fa0b7ca938ef55d90",
-      "bytes": 13018440,
+      "version": "2.1.1",
+      "package": "packages/ww_redeem/2.1.1.xhmp",
+      "sha256": "8ce3830bdf80c773b6a6987b9465afbbf3e3f0679befa8b1396bac5940655206",
+      "bytes": 13630448,
       "files": [
         {
           "path": "apps/wavesRedeem.js",
@@ -4507,22 +4507,22 @@
         {
           "path": "resources/ww_redeem/bin/manifest.json",
           "size": 525,
-          "sha256": "ab4657cc10bb9b728004a0beb8cb1711b28b3f58a961d991737066a043e315d5"
+          "sha256": "1ebe46201e7d2da458a51733eda3969a58e146ee5ca039bcb156dbe247aa5fe9"
         },
         {
           "path": "resources/ww_redeem/bin/ww-core-linux-arm64",
-          "size": 7536764,
-          "sha256": "0448be036fc4a64ce038b7b9261ea683b3b318f6eabeef7d7913ef0da0a12efc"
+          "size": 7995516,
+          "sha256": "1663c953a9ddc4114b0a1f1ab88be612b46ec86dec8ac3c689d2ccd6e846b561"
         },
         {
           "path": "resources/ww_redeem/bin/ww-core-linux-x64",
-          "size": 9109628,
-          "sha256": "2b26f401fc33e1d7994667a753540987a4b2b237d53d9e5ab9e963a3c388fc5a"
+          "size": 9572476,
+          "sha256": "19fd25f467ce41eb3e802c28328b391bd20556aa9d9de1f9c95da5d957fb0072"
         },
         {
           "path": "resources/ww_redeem/bin/ww-core-windows-x64.exe",
-          "size": 9302528,
-          "sha256": "465216e4673932b2da8eaf86f4bc67c11367c70449c2f18a2dc8dc341b554ab1"
+          "size": 9753600,
+          "sha256": "c3f6934c2c8a3ca3a41eec05496a51d551d5e6dfb044a06f8c2085ad9ea89563"
         },
         {
           "path": "utils/wavesRedeemAccount.js",
