@@ -3983,15 +3983,15 @@
       "minCoreVersion": "2.1.20",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {},
-      "version": "2.1.1",
-      "package": "packages/solver/2.1.1.xhmp",
-      "sha256": "08d637986df15c007924286816bebc274330ebe309a8129ba60a117e1b15d902",
-      "bytes": 26570,
+      "version": "2.1.2",
+      "package": "packages/solver/2.1.2.xhmp",
+      "sha256": "9307178fdf4498fdea84729b13153a1d744e6298d0f116717798238dfcd81838",
+      "bytes": 29210,
       "files": [
         {
           "path": "apps/solverDeploy.js",
-          "size": 31459,
-          "sha256": "b4b6bbafd01fbfa97c466ea943548b39ef0d7d4a1b16a4c9f2f7313a1715565b"
+          "size": 36869,
+          "sha256": "275a13366d05f6dee5735acd9089c9277a1e1a47efb6007ab3d955bc5b67ef0a"
         },
         {
           "path": "utils/pm2.js",
@@ -4147,15 +4147,15 @@
         "shared_account": "2.1.8",
         "shared_fonts": "2.1.0-0e53a82b3dea"
       },
-      "version": "2.1.10",
-      "package": "packages/sr_gacha/2.1.10.xhmp",
-      "sha256": "a635178a890649ea863f74791465cd1d23b45e0c94d36dbd9d73d6e4447e7494",
-      "bytes": 160197,
+      "version": "2.1.11",
+      "package": "packages/sr_gacha/2.1.11.xhmp",
+      "sha256": "e3c54cd1a141734c7110424d338caee638ca92662cee29da936a4891b49b33e8",
+      "bytes": 161821,
       "files": [
         {
           "path": "apps/srGachaLog.js",
-          "size": 97901,
-          "sha256": "06740e3d5096bd962a2fdb0e3bc670725822cdf6b700bc0910313d5ebe0a1413"
+          "size": 100900,
+          "sha256": "b115f8f9d8a4a4396f7c495f0f758fe6612f22d09cf9d74542cc4bf2b2811868"
         },
         {
           "path": "resources/gachaLog/allLog.html",
