@@ -4027,10 +4027,10 @@
         "shared_account": "2.1.8",
         "shared_fonts": "2.1.0-0e53a82b3dea"
       },
-      "version": "2.1.25",
-      "package": "packages/sr_all_abyss/2.1.25.xhmp",
-      "sha256": "28c76969fc174aff91b3baaccda28afe4bdbc74e91c5ed95b8363406b7d0eb45",
-      "bytes": 2790380,
+      "version": "2.1.26",
+      "package": "packages/sr_all_abyss/2.1.26.xhmp",
+      "sha256": "7b3e54101c7e59fc4eb464fe2e3f6f3cad271071bde8d4b1ed2797ff215271ec",
+      "bytes": 2790435,
       "files": [
         {
           "path": "apps/Abyss.js",
@@ -4044,8 +4044,8 @@
         },
         {
           "path": "apps/allAbyssModule.js",
-          "size": 23138,
-          "sha256": "f1ca645d9c3b9aadfc925c1a597a66a72630fa24de608d9dbc53e583ab3bc272"
+          "size": 23186,
+          "sha256": "1650f4511dd4c744daa667923b2249952f07b3aed804ddb86eecad231af149fb"
         },
         {
           "path": "apps/modeRenderer.js",
@@ -4054,8 +4054,8 @@
         },
         {
           "path": "apps/srModeView.js",
-          "size": 9474,
-          "sha256": "c3db5b45a2c2d1ed1349d19f053b13b1f87e7f3b6bb0fd0610faed17f8070288"
+          "size": 9610,
+          "sha256": "a6085d55cb593445592f110b950a8acd6a632cba0a480aa2525ea357c5b8d702"
         },
         {
           "path": "resources/all-abyss-mobile.html",
@@ -4119,8 +4119,8 @@
         },
         {
           "path": "resources/sr_mode/sr_mode.html",
-          "size": 8457,
-          "sha256": "8c4db4f88a12d45d125800085def1b941062e074070adc984b56808728dbe7cc"
+          "size": 8394,
+          "sha256": "8e326a29a51e9ef44ce2ed4db3c90650bd23f5656263ccfddb10d07239411fe1"
         }
       ]
     },
