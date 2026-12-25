@@ -419,7 +419,7 @@ export function supportGuoba() {
         {
           field: 'gs_wiki_priority',
           label: '原神图鉴优先级',
-          bottomHelpMessage: '数字越小越优先，默认9；调整后重启机器人',
+          bottomHelpMessage: '数字越小越优先；默认60，排在喵喵角色资料（50）之后。调整后重启机器人',
           component: 'InputNumber',
           componentProps: { min: -10000, max: 10000, precision: 0 }
         },
@@ -515,7 +515,7 @@ export function supportGuoba() {
         {
           field: 'sr_wiki_priority',
           label: '星铁图鉴优先级',
-          bottomHelpMessage: '数字越小越优先，默认9；调整后重启机器人',
+          bottomHelpMessage: '数字越小越优先；默认60，排在喵喵角色资料（50）之后。调整后重启机器人',
           component: 'InputNumber',
           componentProps: { min: -10000, max: 10000, precision: 0 }
         },

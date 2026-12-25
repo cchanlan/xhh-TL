@@ -67,7 +67,8 @@ waves_redeem_gsuid_db: ""
 abyss_priority: -98
 # 星铁图鉴（*名称 / #星铁图鉴 名称）
 sr_wiki_enable: true
-sr_wiki_priority: 9
+# 喵喵角色资料优先级为50；默认60，让喵喵先处理角色图鉴
+sr_wiki_priority: 60
 
 # 星铁全部深渊（*全部深渊 / *深渊总览 / #星铁全部深渊）
 all_abyss: true
@@ -115,7 +116,8 @@ hold_rate_priority: -98
 gitcode_token: ""
 
 gs_wiki_enable: true
-gs_wiki_priority: 9
+# 喵喵角色资料优先级为50；默认60，让喵喵先处理角色图鉴
+gs_wiki_priority: 60
 
 # ===== 队伍伤害（#队伍伤害）=====
 # 提瓦特小助手的队伍伤害计算，面板取 miao-plugin 的角色面板缓存（需先 #更新面板）

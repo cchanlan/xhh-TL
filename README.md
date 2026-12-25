@@ -126,7 +126,7 @@ pnpm install --dir plugins/xhh-TL
 | `*图鉴目录`、`*图鉴更新` | 查看分类数量；仅主人可从资源仓更新目录 |
 | `#星铁图鉴帮助` | 帮助图和文字帮助 |
 
-查询、目录和更新指令的 `*`、`#*`、`#星铁` 前缀通用。锅巴 → 星铁设置中 `sr_wiki_enable` 默认开启，`sr_wiki_priority` 默认 9。首次查询从 [GitCode 星铁资源仓](https://gitcode.com/ccxhan/xhh-sr-wiki-assets) 按需下载，图片不可用时尝试原站。遇到 GitCode 429 频控时，可在锅巴 → 其他设置填写「GitCode 只读令牌」（也可设置环境变量 `XHH_GITCODE_TOKEN`），留空或令牌失效时仍匿名读取；请求失败会按 `Retry-After` 退避重试，并继续使用已有缓存与原站图片兜底。每套 Bot 在 `temp/xttj` 独立缓存目录、单条详情、图片和单页概览成图。无定时清理。需要清空时在锅巴 → 小火花模块中心 → 其他设置 → 星铁图鉴缓存，点击「清理星铁图鉴缓存」并确认。原神缓存不受影响。
+查询、目录和更新指令的 `*`、`#*`、`#星铁` 前缀通用。锅巴 → 星铁设置中 `sr_wiki_enable` 默认开启，`sr_wiki_priority` 默认 60，排在喵喵角色资料（50）之后。首次查询从 [GitCode 星铁资源仓](https://gitcode.com/ccxhan/xhh-sr-wiki-assets) 按需下载，图片不可用时尝试原站。遇到 GitCode 429 频控时，可在锅巴 → 其他设置填写「GitCode 只读令牌」（也可设置环境变量 `XHH_GITCODE_TOKEN`），留空或令牌失效时仍匿名读取；请求失败会按 `Retry-After` 退避重试，并继续使用已有缓存与原站图片兜底。每套 Bot 在 `temp/xttj` 独立缓存目录、单条详情、图片和单页概览成图。无定时清理。需要清空时在锅巴 → 小火花模块中心 → 其他设置 → 星铁图鉴缓存，点击「清理星铁图鉴缓存」并确认。原神缓存不受影响。
 
 ## 原神图鉴
 
@@ -159,7 +159,7 @@ pnpm install --dir plugins/xhh-TL
 | 配置项 | 默认值 | 用途 |
 | --- | --- | --- |
 | `gs_wiki_enable` | `true` | 启用已安装的原神图鉴模块 |
-| `gs_wiki_priority` | `9` | 图鉴指令优先级，数字越小越优先 |
+| `gs_wiki_priority` | `60` | 数字越小越优先；默认排在喵喵角色资料（50）之后 |
 
 原始资料来源为 nanoka.cc，公开 GitCode 镜像仓库为 `ccxhan/xhh-genshin-wiki-assets`；版权归各自权利人。仅供参考，请勿商用，如若侵权联系删除。Atlas仅作为分类与指令体验参考，不包含其预制图和代码。
 
