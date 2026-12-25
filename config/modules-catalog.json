@@ -4216,15 +4216,15 @@
       "minCoreVersion": "2.1.15",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {},
-      "version": "2.1.4",
-      "package": "packages/sr_wiki/2.1.4.xhmp",
-      "sha256": "e28837e9c07d964b382f5656abe81479ce3289f2656c9a57b07cb794e49f625d",
-      "bytes": 91263,
+      "version": "2.1.5",
+      "package": "packages/sr_wiki/2.1.5.xhmp",
+      "sha256": "dc361cae04cc3e38ba84b4e7f8c424bd94c40ea5402314e357e64258a04cf15f",
+      "bytes": 91589,
       "files": [
         {
           "path": "apps/srWiki.js",
-          "size": 8032,
-          "sha256": "b5c34043b3aef7dd280ac95b555d2b8e1b98369c44ca9b8de05c941e8b0d52ca"
+          "size": 8528,
+          "sha256": "06900447742494ba6f62b912bbc2f8ea7952d77aab81d1b396bd4266a5dd3968"
         },
         {
           "path": "resources/sr_wiki/index.json",
@@ -4253,8 +4253,8 @@
         },
         {
           "path": "utils/srWikiNames.js",
-          "size": 6960,
-          "sha256": "cd4298f0068b4d61b76ea938a591a3573d13c5e0860e07e2b097b8a32270c4da"
+          "size": 7292,
+          "sha256": "17b909c5648649901f250d573a110951e59576baadd6c2839769b48ea1b08b16"
         },
         {
           "path": "utils/srWikiView.js",
