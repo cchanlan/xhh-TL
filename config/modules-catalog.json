@@ -4147,10 +4147,10 @@
         "shared_account": "2.1.8",
         "shared_fonts": "2.1.0-0e53a82b3dea"
       },
-      "version": "2.1.12",
-      "package": "packages/sr_gacha/2.1.12.xhmp",
-      "sha256": "3a5663a23368c1900440bc97cd0a3b762edec8e4b243826bc4d0e36022aeb176",
-      "bytes": 162470,
+      "version": "2.1.13",
+      "package": "packages/sr_gacha/2.1.13.xhmp",
+      "sha256": "defae60679a5c978400606388b85c897c8a615956deb03ff0f60bb94076d878a",
+      "bytes": 163040,
       "files": [
         {
           "path": "apps/srGachaLog.js",
@@ -4159,13 +4159,13 @@
         },
         {
           "path": "resources/gachaLog/allLog.html",
-          "size": 10093,
-          "sha256": "4c2d7346cb513d5652954ae7d753b4926b300a1c4b654c5602996472be93ddb9"
+          "size": 10157,
+          "sha256": "c90e3440dc4ad6bc2f05be6671c78d7dd67fb2256273598985745de5a32f83ec"
         },
         {
           "path": "resources/gachaLog/gachaLog.html",
-          "size": 14530,
-          "sha256": "94f2930f01103e4e19052a7d80e060f95aa6d1eecf9cce149fb1b708d27763a8"
+          "size": 14782,
+          "sha256": "7fee16b75492bb34a0f7133f7e64d34eb7635e58fe28d0dd77741afad34e104a"
         },
         {
           "path": "resources/gachaLog/hero-default.webp",
@@ -4179,8 +4179,8 @@
         },
         {
           "path": "utils/gachaStat.js",
-          "size": 13853,
-          "sha256": "f0dba2e654ff3e17beef52d7ac7756239f908143449925a05db6b3558e1fda87"
+          "size": 14824,
+          "sha256": "bb9f06f92197fabf0bf8843c9aafbd12735e4355f9f570700669edc7e1318b55"
         },
         {
           "path": "utils/srGachaRebuild.js",
