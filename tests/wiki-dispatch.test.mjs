@@ -36,3 +36,27 @@ test('逐条保留有效规则，星轨原文参与判定，全局正则游标�
   assert.equal(wikiPriority({},event,'#银昼'),undefined)
   assert.throws(()=>safeFile('utils/wikiDispatch.js'))
 })
+
+test('Elia 形状：priority 条目没有 plugin 时从 class 取规则，并只构造一次',()=>{
+  let built=0
+  class GenshinApp { constructor(){built++;this.name='角色查询';this.event='message';this.rule=[{reg:'^#原神帮助$',fnc:'help'}]} }
+  const loader={priority:[{class:GenshinApp,key:'genshin',name:'角色查询',priority:1,event:'message'}]}
+  const e={post_type:'message',message_type:'group',sub_type:'normal',group_id:123456789}
+  assert.equal(wikiPriority(loader,e,'#原神帮助').length,1)
+  assert.equal(wikiPriority(loader,e,'#原神帮助').length,1)
+  assert.equal(built,1)
+  assert.equal(wikiPriority(loader,e,'#别的').length,0)
+})
+
+test('Elia 三参 checkDisable 按群配置判断让行',()=>{
+  class GenshinApp { constructor(){this.name='角色查询';this.event='message';this.rule=[{reg:'^#原神帮助$',fnc:'help'}]} }
+  const loader={priority:[{class:GenshinApp,key:'genshin',name:'角色查询',priority:1,event:'message'}],checkDisable(name,groupCfg,defaultCfg){return !groupCfg.disable?.includes(name)}}
+  const e={post_type:'message',message_type:'group',sub_type:'normal',group_id:123456789}
+  const prev=globalThis.cfg
+  try {
+    globalThis.cfg={getGroup:()=>({disable:['角色查询']}),getConfig:()=>({default:{disable:[]}})}
+    assert.equal(wikiPriority(loader,e,'#原神帮助').length,0)
+    globalThis.cfg={getGroup:()=>({disable:[]}),getConfig:()=>({default:{disable:[]}})}
+    assert.equal(wikiPriority(loader,e,'#原神帮助').length,1)
+  } finally { if(prev===undefined) delete globalThis.cfg; else globalThis.cfg=prev }
+})
