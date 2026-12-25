@@ -63,7 +63,7 @@ pnpm install --dir plugins/xhh-TL
 
 使用 npm 的环境改用 `npm install --no-save --prefix plugins/xhh-TL`，完成后重启机器人。
 
-小火花核心 2.1.25 起兼容 Elia-Yunzai。Elia 的米游币商城要先开启它自己的 `config/config/web.yaml`，并填写小火花配置的 `coin_shop_public_url`，详见 [详细使用说明](docs/usage.md)。
+小火花核心 2.1.26 起兼容 Elia-Yunzai（升级核心后请把已安装的小火花模块一并更新到最新）。Elia 的米游币商城要先开启它自己的 `config/config/web.yaml`，并填写小火花配置的 `coin_shop_public_url`，详见 [详细使用说明](docs/usage.md)。
 
 ### 再安装需要的功能
 

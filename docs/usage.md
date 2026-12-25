@@ -580,9 +580,9 @@ JPEG 装不下透明通道，硬裁会让四角变黑。
 | Guoba-Plugin Next 2.1.0 | 独立扩展页＋原生配置页 | 实际前端加载、修改保存、刷新读回和确认弹窗，后端接隔离插件 |
 | 原版 Guoba-Plugin 1.4.2 | 原生配置页、模块按钮与兼容操作 | 原版真实配置表单加载、修改保存和确认弹窗；不具备 Next 独立扩展页协议 |
 | Miao-Yunzai / TRSS-Yunzai / JiuLi | 动态 apps 导出、宿主基类/Runtime | 三框架实际加载器/基类与渲染方法的隔离契约验证，不等同所有协议已接号实跑 |
-| Elia-Yunzai（master 870a820） | 动态 apps、宿主基类/Runtime；商城走 Elia 路由表 | 实际加载 80 条 priority（小火花 31 条）、#小火花帮助 出图、#原神帮助 由 genshin 应答；#米游币商城 发链接→页面→登录→/api/me 全链路通过；Guoba-Plugin 2.1.0 启动并注册小火花配置。普通 QQ 未接真号；QQBot 未适配。 |
+| Elia-Yunzai（master 870a820） | 动态 apps、宿主基类/Runtime；商城走 Elia 路由表 | 隔离加载 25 个已安装功能模块的 27 个入口并逐模块触发关键指令/钩子；图鉴、深渊/配队/剧诗、体力、签到、抽卡、攻略、商城网页全链路通过；Guoba-Plugin 2.1.0 启动并注册小火花配置。普通 QQ 未接真号；QQBot 未适配。 |
 
-Elia-Yunzai：核心 2.1.25 起兼容。它的网页服务默认关闭：使用米游币商城前在 `config/config/web.yaml` 把 `enable` 设为 `true`，配置 `host`、`port`（非回环地址必须设置 `token`）并重启；Elia 没有 `Bot.url`，还要在小火花配置里填写 `coin_shop_public_url`。Elia 的内存 Redis 降级不支持 hash/eval，兑换码订阅等功能需真实 Redis。Elia 仓库目前不带 QQBot 适配器，本轮不适配 QQBot；普通 QQ 适配器不受影响。锅巴 2.1.0 可在 Elia 上独立启动并加载小火花配置项、自定义页面（隔离实测，未登录面板逐页点验）。
+Elia-Yunzai：核心 2.1.26 起兼容。升级核心后请同时在模块中心更新已安装的小火花模块；旧版共享账号模块会给 Elia 的 Runtime 只读 getter 赋值，导致部分成绩/小剧诗模块报错。它的网页服务默认关闭：使用米游币商城前在 `config/config/web.yaml` 把 `enable` 设为 `true`，配置 `host`、`port`（非回环地址必须设置 `token`）并重启；Elia 没有 `Bot.url`，还要在小火花配置里填写 `coin_shop_public_url`。Elia 的内存 Redis 降级不支持 hash/eval，兑换码订阅等功能需真实 Redis。Elia 仓库目前不带 QQBot 适配器，本轮不适配 QQBot；普通 QQ 适配器不受影响。锅巴 2.1.0 可在 Elia 上独立启动并加载小火花配置项、自定义页面（隔离实测，未登录面板逐页点验）。
 
 原版锅巴：插件配置 → 小火花模块中心 → 其他设置中的模块管理兼容入口；安装、卸载、更新可用按钮，也可选兼容操作后保存。安装状态仍以重启后生效为准。
 
@@ -665,7 +665,7 @@ Gitee 大包自动分片下载并校验合并，不需要登录 Gitee 或填写�
 
 ## 米游币商城（独立模块）
 
-先更新小火花核心至2.1.25或以上，再在锅巴 → 小火花模块中心安装“米游币商城”，完成后重启机器人。网页复用宿主现有HTTP服务，JiuLi为2536端口，地址为 `/xhh-shop/`。Elia-Yunzai 需要先在它的 `config/config/web.yaml` 把 `enable` 设为 `true` 并配置 `host`、`port`（非回环地址还要设置 `token`），再在小火花配置中填写 `coin_shop_public_url`。其他兼容宿主需提供 `Bot.express`；不支持时会明确提示，不启动额外端口。
+先更新小火花核心至2.1.26或以上，并在锅巴 → 小火花模块中心安装或更新“米游币商城”及已安装的小火花模块到最新，完成后重启机器人。网页复用宿主现有HTTP服务，JiuLi为2536端口，地址为 `/xhh-shop/`。Elia-Yunzai 需要先在它的 `config/config/web.yaml` 把 `enable` 设为 `true` 并配置 `host`、`port`（非回环地址还要设置 `token`），再在小火花配置中填写 `coin_shop_public_url`。其他兼容宿主需提供 `Bot.express`；不支持时会明确提示，不启动额外端口。
 
 | 用途 | 指令 |
 | --- | --- |

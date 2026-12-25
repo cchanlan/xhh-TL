@@ -15,10 +15,10 @@
       "minCoreVersion": "2.1.20",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {},
-      "version": "2.1.8",
-      "package": "packages/shared_account/2.1.8.xhmp",
-      "sha256": "3c8e142c3ba40f1e14c326efc8f84cc17539b05b5f10b0de25973c7570fcaf84",
-      "bytes": 47935,
+      "version": "2.1.9",
+      "package": "packages/shared_account/2.1.9.xhmp",
+      "sha256": "20fb43377b852787cd1826d477a663fecba353a9382e8707d6d922c1e13e1512",
+      "bytes": 48305,
       "files": [
         {
           "path": "utils/auth.js",
@@ -52,8 +52,8 @@
         },
         {
           "path": "utils/runtimePatch.js",
-          "size": 10784,
-          "sha256": "ea630a0efd7a5253f0c9d74601f669738196548bc13eaefa28bb96c5ebe9b116"
+          "size": 11569,
+          "sha256": "577efa04b5a7c29611df6151737a3125cc4f51f6fbf84ce6b9fe565296fd3a3f"
         },
         {
           "path": "utils/signAccounts.js",
@@ -81,11 +81,11 @@
       "minCoreVersion": "2.1.13",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {
-        "shared_account": "2.1.8"
+        "shared_account": "2.1.9"
       },
-      "version": "2.1.10",
-      "package": "packages/shared_gs/2.1.10.xhmp",
-      "sha256": "9df3c3dda0b7588c66d3f246e13cefa0aedd3d68f1721de202e84230cd875493",
+      "version": "2.1.11",
+      "package": "packages/shared_gs/2.1.11.xhmp",
+      "sha256": "dff7e18627c3cc84b958ac8ee54128f9c1b4edf55cdd7eee17d5c723ac0799cb",
       "bytes": 13539,
       "files": [
         {
@@ -173,12 +173,12 @@
       "minCoreVersion": "2.1.13",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {
-        "shared_gs": "2.1.10",
+        "shared_gs": "2.1.11",
         "shared_fonts": "2.1.0-0e53a82b3dea"
       },
-      "version": "2.1.13",
-      "package": "packages/abyss_team/2.1.13.xhmp",
-      "sha256": "a31d74d58b0199f836292d457f007b4bff73a272b24bfb14b5e874394e0a5726",
+      "version": "2.1.14",
+      "package": "packages/abyss_team/2.1.14.xhmp",
+      "sha256": "81c09fb12a6788b9d2ba1f2086f4b54e4300c8630a7a566282add133b93ce9c6",
       "bytes": 8469,
       "files": [
         {
@@ -2794,12 +2794,12 @@
       "minCoreVersion": "2.1.0",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {
-        "shared_account": "2.1.8"
+        "shared_account": "2.1.9"
       },
-      "version": "2.1.5",
-      "package": "packages/shared_sign_cookie/2.1.5.xhmp",
-      "sha256": "a41453374190b76cd785b654ef0397ec210e3def2ce81b7f3fc5eb55a3862638",
-      "bytes": 5385,
+      "version": "2.1.6",
+      "package": "packages/shared_sign_cookie/2.1.6.xhmp",
+      "sha256": "b8ab71feb506b2d6bc584d4ffd4538b63c02ace93111a1962999abe2da7ce348",
+      "bytes": 5386,
       "files": [
         {
           "path": "utils/signCookieLifecycle.js",
@@ -2830,14 +2830,14 @@
       "minCoreVersion": "2.1.16",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {
-        "shared_account": "2.1.8",
+        "shared_account": "2.1.9",
         "shared_fonts": "2.1.0-0e53a82b3dea",
         "shared_sqlite": "2.1.0-b965389ca310",
-        "shared_sign_cookie": "2.1.5"
+        "shared_sign_cookie": "2.1.6"
       },
-      "version": "2.1.23",
-      "package": "packages/auto_sign/2.1.23.xhmp",
-      "sha256": "050072b8ad619fbcf71af9d0780a478519f0e21222e9998ec656408a5e957281",
+      "version": "2.1.24",
+      "package": "packages/auto_sign/2.1.24.xhmp",
+      "sha256": "07d5dbef7052552c1608eae76f3965b0e70667489824e22f9d255117863f6a97",
       "bytes": 231093,
       "files": [
         {
@@ -2914,14 +2914,14 @@
       "minCoreVersion": "2.1.16",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {
-        "shared_account": "2.1.8",
+        "shared_account": "2.1.9",
         "shared_sqlite": "2.1.0-b965389ca310",
         "shared_fonts": "2.1.0-0e53a82b3dea",
-        "shared_sign_cookie": "2.1.5"
+        "shared_sign_cookie": "2.1.6"
       },
-      "version": "2.1.20",
-      "package": "packages/bbs_coin/2.1.20.xhmp",
-      "sha256": "05d774026fdb62ab4b610ca42b7e76f36b1f23e5041f420a51aa353b31b44874",
+      "version": "2.1.21",
+      "package": "packages/bbs_coin/2.1.21.xhmp",
+      "sha256": "e5d823fc5333dd9825f2acf6729d3d77bcfc8f67859d632ee77fc1c6b9784a5c",
       "bytes": 77821,
       "files": [
         {
@@ -2970,12 +2970,12 @@
       "minCoreVersion": "2.1.0",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {
-        "shared_account": "2.1.8"
+        "shared_account": "2.1.9"
       },
-      "version": "2.1.8",
-      "package": "packages/captcha/2.1.8.xhmp",
-      "sha256": "70c8a582757ab30c625e1e24aa8e3fe83ad51bdf3e075be04af09e14c39c0f0e",
-      "bytes": 4254,
+      "version": "2.1.9",
+      "package": "packages/captcha/2.1.9.xhmp",
+      "sha256": "519da68868fdb0c41c9f88806e8a5de4e044c9d5c3a4eb9c6ece02be6274377d",
+      "bytes": 4253,
       "files": [
         {
           "path": "apps/captchaNotice.js",
@@ -3003,11 +3003,11 @@
       "minCoreVersion": "2.1.5",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {
-        "shared_account": "2.1.8"
+        "shared_account": "2.1.9"
       },
-      "version": "2.1.21",
-      "package": "packages/coin_shop/2.1.21.xhmp",
-      "sha256": "e80dd199507bacc58f43db27fda3d35556339270bdb6ef9eaaafc6875803a028",
+      "version": "2.1.22",
+      "package": "packages/coin_shop/2.1.22.xhmp",
+      "sha256": "46e191f17b9a852e662c1c778f9ddfe0880561b3183161a2d4b4d909a6716729",
       "bytes": 80401,
       "files": [
         {
@@ -3101,11 +3101,11 @@
       "minCoreVersion": "2.1.0",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {
-        "shared_account": "2.1.8"
+        "shared_account": "2.1.9"
       },
-      "version": "2.1.8",
-      "package": "packages/del_ck/2.1.8.xhmp",
-      "sha256": "e00b25f449c191f1d332c35bec4ae95e8b840e40588b6c9b7f425bdc08db8f49",
+      "version": "2.1.9",
+      "package": "packages/del_ck/2.1.9.xhmp",
+      "sha256": "a659d90f7b81af7c0da183907a757a1b18966da575d68ca7c6eee790d86c9f5e",
       "bytes": 3796,
       "files": [
         {
@@ -3129,12 +3129,12 @@
       "minCoreVersion": "2.1.13",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {
-        "shared_account": "2.1.8",
+        "shared_account": "2.1.9",
         "shared_fonts": "2.1.0-0e53a82b3dea"
       },
-      "version": "2.1.15",
-      "package": "packages/shared_stamina/2.1.15.xhmp",
-      "sha256": "bcb36a8e9572a6517896f41a3b826132778d845d28b81918ce4985612764ce07",
+      "version": "2.1.16",
+      "package": "packages/shared_stamina/2.1.16.xhmp",
+      "sha256": "3e05c2e2b6abe17be05eb45bc83efe8ac9ec6340119d8bb5338fede601d8ad19",
       "bytes": 2031442,
       "files": [
         {
@@ -3358,11 +3358,11 @@
       "minCoreVersion": "2.1.11",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {
-        "shared_stamina": "2.1.15"
+        "shared_stamina": "2.1.16"
       },
-      "version": "2.1.13",
-      "package": "packages/expedition_push/2.1.13.xhmp",
-      "sha256": "4b876328d25f39689f30a3a170e2d7711dbed56bb79b28114c46bd33b78b38d1",
+      "version": "2.1.14",
+      "package": "packages/expedition_push/2.1.14.xhmp",
+      "sha256": "8dee89e96e83827590e0ac8f36973e8252d06066211c52e956bd88d58d98232e",
       "bytes": 12703,
       "files": [
         {
@@ -3412,12 +3412,12 @@
       "minCoreVersion": "2.1.13",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {
-        "shared_gs": "2.1.10",
+        "shared_gs": "2.1.11",
         "shared_fonts": "2.1.0-0e53a82b3dea"
       },
-      "version": "2.1.15",
-      "package": "packages/gs_all_abyss/2.1.15.xhmp",
-      "sha256": "48b9727288974043f818d2d71ca9e852ee06fa9847b29c0af8f52a0c8a63c4b2",
+      "version": "2.1.16",
+      "package": "packages/gs_all_abyss/2.1.16.xhmp",
+      "sha256": "850832eb7190cd0ba324ec3a6913335b756141bcfa4290c809a50046cd7a8d16",
       "bytes": 22151,
       "files": [
         {
@@ -3531,12 +3531,12 @@
       "minCoreVersion": "2.1.13",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {
-        "shared_gs": "2.1.10",
+        "shared_gs": "2.1.11",
         "shared_fonts": "2.1.0-0e53a82b3dea"
       },
-      "version": "2.1.13",
-      "package": "packages/hard_team/2.1.13.xhmp",
-      "sha256": "3af08958e617e47abf141ed275701a6c138fb4f2d3a5ec1edb77114b88e687ea",
+      "version": "2.1.14",
+      "package": "packages/hard_team/2.1.14.xhmp",
+      "sha256": "07f53fe1095e8686860f0fbaaab3bdd1227e68afe30d4fd8bec8a4d5fe74329a",
       "bytes": 8130,
       "files": [
         {
@@ -3576,12 +3576,12 @@
       "minCoreVersion": "2.1.13",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {
-        "shared_gs": "2.1.10",
+        "shared_gs": "2.1.11",
         "shared_fonts": "2.1.0-0e53a82b3dea"
       },
-      "version": "2.1.13",
-      "package": "packages/hold_rate/2.1.13.xhmp",
-      "sha256": "b9472214e55189389aea4bbc08f78b6d815556da6e629db6c54191ce2fc3c866",
+      "version": "2.1.14",
+      "package": "packages/hold_rate/2.1.14.xhmp",
+      "sha256": "cdd0302f8ff5644a545c05151eae9ec571a532b182acfb12ffa0d30e603004c7",
       "bytes": 6255,
       "files": [
         {
@@ -3748,11 +3748,11 @@
       "minCoreVersion": "2.1.0",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {
-        "shared_account": "2.1.8"
+        "shared_account": "2.1.9"
       },
-      "version": "2.1.16",
-      "package": "packages/redeem/2.1.16.xhmp",
-      "sha256": "ee4eb7c1c07900860724f186236936cc7d84f4297c0bf01ce4cd05b8bf65fe60",
+      "version": "2.1.17",
+      "package": "packages/redeem/2.1.17.xhmp",
+      "sha256": "cfaa1303d8fc0afbec70eb4779f34af1b0e9c887cbff6e7cbbfa2996e28924af",
       "bytes": 14712,
       "files": [
         {
@@ -3780,11 +3780,11 @@
       "minCoreVersion": "2.1.0",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {
-        "shared_stamina": "2.1.15"
+        "shared_stamina": "2.1.16"
       },
-      "version": "2.1.15",
-      "package": "packages/shared_delivery/2.1.15.xhmp",
-      "sha256": "a174d89b796f6d6c9d04eae47b835346955912fcbb6ce55727b27e81787a277d",
+      "version": "2.1.16",
+      "package": "packages/shared_delivery/2.1.16.xhmp",
+      "sha256": "e5a50ea1d3566eced51021eb042b6e040ff62cf2c2c15c735b75861188f5901b",
       "bytes": 7738,
       "files": [
         {
@@ -3813,12 +3813,12 @@
       "minCoreVersion": "2.1.11",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {
-        "shared_delivery": "2.1.15"
+        "shared_delivery": "2.1.16"
       },
-      "version": "2.1.16",
-      "package": "packages/resin_push/2.1.16.xhmp",
-      "sha256": "02b3adc9a5730ad4b6c40a182f09d6344ec1912304a15e6f46bd652743ded7eb",
-      "bytes": 13886,
+      "version": "2.1.17",
+      "package": "packages/resin_push/2.1.17.xhmp",
+      "sha256": "27cb7d1743578c09866f4ef2d0fca87a6aa8ad1b59bf9a32dd65b815a071d37b",
+      "bytes": 13887,
       "files": [
         {
           "path": "apps/resinPush.js",
@@ -3846,11 +3846,11 @@
       "minCoreVersion": "2.1.11",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {
-        "shared_delivery": "2.1.15"
+        "shared_delivery": "2.1.16"
       },
-      "version": "2.1.16",
-      "package": "packages/resin_timer/2.1.16.xhmp",
-      "sha256": "ea898aa4cd2e83b2d7d96da29c80ecd777cb9d2e6da073179178c6e61d31d189",
+      "version": "2.1.17",
+      "package": "packages/resin_timer/2.1.17.xhmp",
+      "sha256": "c308cf5d1666c9c401571429a2587ab12b39abbca06cdf776db322d688ca88f6",
       "bytes": 22509,
       "files": [
         {
@@ -3890,13 +3890,13 @@
       "minCoreVersion": "2.1.13",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {
-        "shared_gs": "2.1.10",
+        "shared_gs": "2.1.11",
         "shared_fonts": "2.1.0-0e53a82b3dea",
         "shared_versions": "2.1.0-0e6a650cb52b"
       },
-      "version": "2.1.14",
-      "package": "packages/role_combat/2.1.14.xhmp",
-      "sha256": "7c40742af8bda09073263ce213be16953e667b6142266118db77fe0454bf6303",
+      "version": "2.1.15",
+      "package": "packages/role_combat/2.1.15.xhmp",
+      "sha256": "2953be12d1feebf3a4d1f2856a9f0688e848cccd182f9ffc794b3555a193a31e",
       "bytes": 80007,
       "files": [
         {
@@ -4024,12 +4024,12 @@
       "minCoreVersion": "2.1.13",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {
-        "shared_account": "2.1.8",
+        "shared_account": "2.1.9",
         "shared_fonts": "2.1.0-0e53a82b3dea"
       },
-      "version": "2.1.26",
-      "package": "packages/sr_all_abyss/2.1.26.xhmp",
-      "sha256": "7b3e54101c7e59fc4eb464fe2e3f6f3cad271071bde8d4b1ed2797ff215271ec",
+      "version": "2.1.27",
+      "package": "packages/sr_all_abyss/2.1.27.xhmp",
+      "sha256": "4e0184ce16c49c3ae409df1d7faa0d165206381ddb49a6bf86d2d0c46e324ed6",
       "bytes": 2790435,
       "files": [
         {
@@ -4144,12 +4144,12 @@
       "minCoreVersion": "2.1.11",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {
-        "shared_account": "2.1.8",
+        "shared_account": "2.1.9",
         "shared_fonts": "2.1.0-0e53a82b3dea"
       },
-      "version": "2.1.13",
-      "package": "packages/sr_gacha/2.1.13.xhmp",
-      "sha256": "defae60679a5c978400606388b85c897c8a615956deb03ff0f60bb94076d878a",
+      "version": "2.1.14",
+      "package": "packages/sr_gacha/2.1.14.xhmp",
+      "sha256": "597426a3740cb75616668646606cbd2cf5b96ddd4c0102464c483e87f88efab6",
       "bytes": 163040,
       "files": [
         {
@@ -4342,12 +4342,12 @@
       "minCoreVersion": "2.1.13",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {
-        "shared_gs": "2.1.10",
+        "shared_gs": "2.1.11",
         "shared_fonts": "2.1.0-0e53a82b3dea"
       },
-      "version": "2.1.13",
-      "package": "packages/team_damage/2.1.13.xhmp",
-      "sha256": "85207230a4fd8f821db1b7a88db7237b72bc8570d2d50902cdc710c7e6973b75",
+      "version": "2.1.14",
+      "package": "packages/team_damage/2.1.14.xhmp",
+      "sha256": "1724e497fae2027708d8ca6f1ec52cb7dc83b1c54c662ffd22a7d424f3a8067b",
       "bytes": 45976,
       "files": [
         {
@@ -4396,11 +4396,11 @@
       "minCoreVersion": "2.1.13",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {
-        "shared_stamina": "2.1.15"
+        "shared_stamina": "2.1.16"
       },
-      "version": "2.1.15",
-      "package": "packages/tl/2.1.15.xhmp",
-      "sha256": "1843d8993892d65d4e36757c29417a4511f49235b9519d5f2538c5c7c2bf5896",
+      "version": "2.1.16",
+      "package": "packages/tl/2.1.16.xhmp",
+      "sha256": "c29862d5f68cc298aae10b36c2f1f91dfd7a131fdf260be66fa78dfff7ea4319",
       "bytes": 9322,
       "files": [
         {
@@ -4453,12 +4453,12 @@
       "minCoreVersion": "2.1.0",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {
-        "tl": "2.1.15",
+        "tl": "2.1.16",
         "shared_sqlite": "2.1.0-b965389ca310"
       },
-      "version": "2.1.15",
-      "package": "packages/waves/2.1.15.xhmp",
-      "sha256": "13258ef09dc3a324ba0edb34941d8aaecd3781ab3c38fc0d6b88db0dc5bea1d9",
+      "version": "2.1.16",
+      "package": "packages/waves/2.1.16.xhmp",
+      "sha256": "11624f41085f05fce1bcb5c35f69ffb570ea64b494bdca60f5d79c6845301c20",
       "bytes": 12819,
       "files": [
         {
