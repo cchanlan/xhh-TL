@@ -3,6 +3,24 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { CORE_API, CORE_VERSION, root, storeDir, stateFile, readJson, writeJson, atomicWrite, sha256, managedPath, assertNoSymlink, validateCatalog, decodePackage, download, downloadPackage, setDownloadCancelCheck, downloadThreads } from './moduleStore.js'
+/** 模块中心按游戏归类；未列出的新模块默认放入「其它」，不影响模块安装逻辑。 */
+const MODULE_CATEGORY_META = Object.freeze({
+  genshin: { label: '原神', description: '深渊、图鉴、配队与养成' },
+  starrail: { label: '星铁', description: '深渊、图鉴与抽卡记录' },
+  zzz: { label: '绝区零', description: '电量卡片与角色素材' },
+  wuwa: { label: '鸣潮', description: '体力、兑换码与角色素材' },
+  other: { label: '其它', description: '多游戏通用、账号与辅助功能' },
+})
+const MODULE_CATEGORY_BY_ID = Object.freeze({
+  abyss_team: 'genshin', assets_bg: 'other', assets_gacha_hero: 'starrail', assets_waves: 'wuwa', assets_zzz: 'zzz',
+  auto_sign: 'other', bbs_coin: 'other', captcha: 'other', coin_shop: 'other', del_ck: 'other',
+  expedition_push: 'genshin', gs_all_abyss: 'genshin', gs_wiki: 'genshin', hard_team: 'genshin', hold_rate: 'genshin',
+  nanoka: 'other', redeem: 'other', resin_push: 'other', resin_timer: 'genshin', role_combat: 'genshin', solver: 'other',
+  sr_all_abyss: 'starrail', sr_gacha: 'starrail', sr_wiki: 'starrail', strategy: 'other', team_damage: 'genshin',
+  tl: 'other', tmp_clean: 'other', waves: 'wuwa', ww_redeem: 'wuwa',
+})
+const moduleCategory = id => MODULE_CATEGORY_BY_ID[id] || 'other'
+const moduleCategoryMeta = id => { const category = moduleCategory(id); return { category, ...MODULE_CATEGORY_META[category] } }
 const key = Symbol.for('xhh-TL.module-manager.v1')
 const runtimes = globalThis[key] || (globalThis[key] = new Map())
 const runtime = runtimes.get(root) || { booted:false, running:{}, errors:{}, busy:false, progress:null, abort:false, abortReason:'' }
@@ -522,7 +540,9 @@ export function moduleSnapshot(enabled=()=>true){
       else if(active&&target&&active.sha256!==target.sha256) status='pending-update'
     }
     const closure=Object.values(dependencyClosure([m.id],{modules:all}))
-    return {id:m.id,label:m.label,description:m.description,category:m.legacyResource?'assets':'feature',
+    const category = moduleCategoryMeta(m.id)
+    return {id:m.id,label:m.label,description:m.description,category:category.category,categoryLabel:category.label,
+      categoryDescription:category.description,isAsset:!!m.legacyResource,
       installed:!!active,status,version:active?.version||'',latestVersion:m.version,
       updateAvailable:!!active&&active.sha256!==m.sha256,
       error:runtime.errors[m.id]||'',
@@ -531,7 +551,7 @@ export function moduleSnapshot(enabled=()=>true){
       requiresMiao:closure.some(x=>x.requiresMiao),
     }
   })
-  return {modules,busy:runtime.busy,operation:{status:runtime.operationState||'idle',message:operationStatus(),action:runtime.action||'',moduleId:runtime.moduleId||''},
+  return {modules,categories:MODULE_CATEGORY_META,busy:runtime.busy,operation:{status:runtime.operationState||'idle',message:operationStatus(),action:runtime.action||'',moduleId:runtime.moduleId||''},
     pending:!!state.pending,migrationRequired:state.migration==='required',canRetry:canRetry(state),
     hasError:!!(runtime.errors.boot||state.lastError),bootError:userFacingError(runtime.errors.boot),
     lastErrorMessage:userFacingError(runtime.errors.boot||state.lastError)}

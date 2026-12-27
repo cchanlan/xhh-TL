@@ -41,13 +41,29 @@ async function api(route,body){
 function error(e){$('error').hidden=false;$('error-text').textContent=e.name==='AbortError'?'请求超时，请稍后重试。':e.message||'连接失败，请稍后重试。';$('retry').hidden=authFailed;updateButtons()}
 function button(text,action,id,kind=''){const b=node('button',text,kind);b.dataset.action=action;b.dataset.module=id||'';b.onclick=()=>preview(action,id);return b}
 const canUpdate=m=>m.installed&&m.updateAvailable&&!m.status.startsWith('pending-')
+const categoryMeta={
+ genshin:{label:'原神',description:'深渊、图鉴、配队与养成'},
+ starrail:{label:'星铁',description:'深渊、图鉴与抽卡记录'},
+ zzz:{label:'绝区零',description:'电量卡片与角色素材'},
+ wuwa:{label:'鸣潮',description:'体力、兑换码与角色素材'},
+ other:{label:'其它',description:'多游戏通用、账号与辅助功能'},
+}
+const categoryOrder=['genshin','starrail','zzz','wuwa','other']
+const categoryLabel=id=>categoryMeta[id]?.label||'其它'
 function render(){
  if(!snapshot)return
+ if(snapshot.categories)Object.assign(categoryMeta,snapshot.categories)
  const q=$('search').value.trim().toLowerCase(),category=$('category').value
  const priority=['tl','waves','resin_push','resin_timer','auto_sign','redeem','bbs_coin']
- const sorted=[...snapshot.modules].sort((a,b)=>(a.category==='assets')-(b.category==='assets')||((priority.indexOf(a.id)+1)||99)-((priority.indexOf(b.id)+1)||99))
- const modules=sorted.filter(m=>(filter==='all'||(filter==='installed'?m.installed:filter==='updates'?canUpdate(m):!m.installed))&&(category==='all'||m.category===category)&&(!q||(m.label+' '+m.description).toLowerCase().includes(q)))
- $('result-label').textContent=modules.length+' 个模块';$('list-title').textContent=filter==='installed'?'我的模块':filter==='available'?'待发现的功能':filter==='updates'?'可更新的模块':'发现模块'
+ const sorted=[...snapshot.modules].sort((a,b)=>{
+  const categoryDiff=(categoryOrder.indexOf(a.category)??99)-(categoryOrder.indexOf(b.category)??99)
+  return categoryDiff||((priority.indexOf(a.id)+1)||99)-((priority.indexOf(b.id)+1)||99)
+ })
+ const modules=sorted.filter(m=>(filter==='all'||(filter==='installed'?m.installed:filter==='updates'?canUpdate(m):!m.installed))&&(category==='all'||m.category===category)&&(!q||(m.label+' '+m.description+' '+categoryLabel(m.category)).toLowerCase().includes(q)))
+ const counts=Object.fromEntries(categoryOrder.map(id=>[id,snapshot.modules.filter(m=>m.category===id).length]))
+ const categorySummary=category==='all'?'按游戏分类查找模块：'+categoryOrder.map(id=>`${categoryLabel(id)} ${counts[id]}`).join(' · '):`${categoryLabel(category)}：${categoryMeta[category]?.description||''}`
+ $('category-summary').textContent=categorySummary
+ $('result-label').textContent=modules.length+' 个模块';$('list-title').textContent=filter==='installed'?'我的模块':filter==='available'?'待发现的功能':filter==='updates'?'可更新的模块':category==='all'?'发现模块 · 按游戏分类':categoryLabel(category)+'模块'
  const updateIds=snapshot.modules.filter(canUpdate).map(m=>m.id),updates=updateIds.length,op=snapshot.operation
  $('update-all').hidden=filter!=='updates';$('update-all').textContent=updates?'一键更新 '+updates+' 个':'一键更新'
  $('update-all').title='更新全部可更新的已安装模块，不受搜索和类型筛选影响'
@@ -68,7 +84,7 @@ function render(){
  for(const m of modules){
   const card=node('article',undefined,'card');card.dataset.id=m.id
   const top=node('div',undefined,'card-top'),heading=node('div',undefined,'card-heading')
-  heading.append(node('h3',m.label),node('span',m.category==='assets'?'素材图库':'功能模块','kind'))
+  heading.append(node('h3',m.label),node('span',`${categoryLabel(m.category)} · ${m.isAsset?'素材图库':'功能模块'}`,'kind'))
   const badges=node('div',undefined,'badges'),updatable=canUpdate(m)
   badges.append(node('span',updatable&&m.status==='installed'?'可更新':failed&&m.status.startsWith('pending-')?'未生效':labels[m.status]||m.status,'badge '+(updatable&&m.status==='installed'?'update-available':m.status)))
   if(updatable&&m.status!=='installed')badges.append(node('span','可更新','badge update-available'))
@@ -127,7 +143,7 @@ async function preview(action,id){
   $('dialog-title').textContent=(bulk?'一键更新':verbs[action])+(name?' · '+name:'')
   const target=snapshot.modules.find(m=>m.id===id)
   $('dialog-note').textContent=action==='retry'?'按原计划重新校验文件，只补下载缺失或损坏的模块包。准备完成后再重启机器人。':action==='uninstall'
-    ? (target?.category==='assets'?'重启后移除该素材包；相关卡片会缺少对应背景/立绘，出图可能缺图。账号、配置与订阅保留。':'重启后移除所选功能及不再使用的依赖，保留账号、配置与订阅。')
+    ? (target?.isAsset?'重启后移除该素材包；相关卡片会缺少对应背景/立绘，出图可能缺图。账号、配置与订阅保留。':'重启后移除所选功能及不再使用的依赖，保留账号、配置与订阅。')
     : bulk?'更新全部可更新的已安装模块及相关依赖；不受搜索筛选影响，不修改显示开关，不自动重启机器人。':action==='cancel'?'取消全部尚未生效的变更，已生效的模块不受影响。':action==='refresh'?'获取最新模块目录，不自动安装或更新任何功能。':'准备以下模块及依赖，重启机器人后生效。'
   $('dialog-changes').replaceChildren(...plan.changes.map(m=>node('li',(verbs[m.action]||m.action)+' · '+m.label)))
   $('dialog-size').textContent=action==='retry'?'保留原定模块和版本，不覆盖自定义文件。':plan.downloadBytes?'本次预计下载 '+size(plan.downloadBytes):'无需额外下载'
