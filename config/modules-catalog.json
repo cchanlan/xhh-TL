@@ -4027,10 +4027,10 @@
         "shared_account": "2.1.9",
         "shared_fonts": "2.1.0-0e53a82b3dea"
       },
-      "version": "2.1.27",
-      "package": "packages/sr_all_abyss/2.1.27.xhmp",
-      "sha256": "4e0184ce16c49c3ae409df1d7faa0d165206381ddb49a6bf86d2d0c46e324ed6",
-      "bytes": 2790435,
+      "version": "2.1.28",
+      "package": "packages/sr_all_abyss/2.1.28.xhmp",
+      "sha256": "5a0d0ad5c7aa1d07b85a2c977f2a39691e6cbee3e06bc0fe26771d110b381fd0",
+      "bytes": 2790656,
       "files": [
         {
           "path": "apps/Abyss.js",
@@ -4054,8 +4054,8 @@
         },
         {
           "path": "apps/srModeView.js",
-          "size": 9610,
-          "sha256": "a6085d55cb593445592f110b950a8acd6a632cba0a480aa2525ea357c5b8d702"
+          "size": 10268,
+          "sha256": "c248b22ef60ceb96dc5a281ed6ef7ec5b72eb536b230c8691e9c91c1199aac09"
         },
         {
           "path": "resources/all-abyss-mobile.html",
