@@ -42,11 +42,18 @@ const THROTTLE_HTTP = new Set([403, 418, 429, 451])
 const SOURCE_PENALTY = new Map()
 const PENALTY_TIME = 2 * 60 * 1000
 const SOURCES = Object.freeze({
-  github: { label: 'GitHub', gitHosts: ['github.com', 'ssh.github.com'], hosts: ['raw.githubusercontent.com'], base: 'https://raw.githubusercontent.com/cchanlan/xhh-TL-modules/master/' },
-  gitee: { label: 'Gitee', gitHosts: ['gitee.com', 'ssh.gitee.com'], hosts: ['gitee.com', 'raw.giteeusercontent.com'], base: 'https://gitee.com/longhengmu/xhh-TL-modules/raw/master/' },
-  gitcode: { label: 'GitCode', gitHosts: ['gitcode.com', 'gitcode.net'], hosts: ['api.gitcode.com', 'raw.gitcode.com'] },
+  github: { label: 'GitHub 分发', gitHosts: ['github.com', 'ssh.github.com'], hosts: ['raw.githubusercontent.com'], base: 'https://raw.githubusercontent.com/cchanlan/xhh-TL-module-dist/master/' },
+  gitee: { label: 'Gitee 分发', gitHosts: ['gitee.com', 'ssh.gitee.com'], hosts: ['gitee.com', 'raw.giteeusercontent.com'], base: 'https://gitee.com/longhengmu/xhh-TL-module-dist/raw/master/' },
+  gitcode: { label: 'GitCode 分发', gitHosts: ['gitcode.com', 'gitcode.net'], hosts: ['api.gitcode.com', 'raw.gitcode.com'], repo: 'ccxhan/xhh-TL-module-dist' },
+  github_legacy: { label: 'GitHub 旧仓', gitHosts: ['github.com', 'ssh.github.com'], hosts: ['raw.githubusercontent.com'], base: 'https://raw.githubusercontent.com/cchanlan/xhh-TL-modules/master/' },
+  gitee_legacy: { label: 'Gitee 旧仓', gitHosts: ['gitee.com', 'ssh.gitee.com'], hosts: ['gitee.com', 'raw.giteeusercontent.com'], base: 'https://gitee.com/longhengmu/xhh-TL-modules/raw/master/' },
+  gitcode_legacy: { label: 'GitCode 旧仓', gitHosts: ['gitcode.com', 'gitcode.net'], hosts: ['api.gitcode.com', 'raw.gitcode.com'], repo: 'ccxhan/xhh-TL-modules' },
 })
-const SOURCE_IDS = Object.freeze(Object.keys(SOURCES))
+const PRIMARY_SOURCE_IDS = Object.freeze(['github', 'gitee', 'gitcode'])
+const LEGACY_SOURCE_IDS = Object.freeze(['github_legacy', 'gitee_legacy', 'gitcode_legacy'])
+const SOURCE_IDS = Object.freeze([...PRIMARY_SOURCE_IDS, ...LEGACY_SOURCE_IDS])
+export const MODULE_SOURCE_IDS = SOURCE_IDS
+export const MODULE_PRIMARY_SOURCE_IDS = PRIMARY_SOURCE_IDS
 
 /** 只识别平台，不使用远端中的用户、密码或仓库路径构造下载 URL。 */
 export function moduleSourceForRemote(remote) {
@@ -396,14 +403,15 @@ async function downloadFromSource(relative, limit, context) {
   throwIfCancelled()
   if (!validDownloadPath(relative) || !Number.isSafeInteger(limit) || limit < 1 || limit > MAX_PACK) throw fatalError('下载目标或大小限制无效')
   let url
-  if (context.source === 'gitcode') {
+  if (context.source.startsWith('gitcode')) {
     // GitCode 的分支 raw 地址不支持二进制预览；公开 contents API 给出 Git blob SHA。
     // API 小包会连同 base64 内容返回，不能把元数据响应一律限制到 2 MiB。
-    const endpoint = 'https://api.gitcode.com/api/v5/repos/ccxhan/xhh-TL-modules/contents/' + relative + '?ref=master'
+    const repo = SOURCES[context.source].repo
+    const endpoint = `https://api.gitcode.com/api/v5/repos/${repo}/contents/${relative}?ref=master`
     const metaLimit = Math.min(MAX_CONTENT, Math.ceil(limit / 3) * 4 + 64 * 1024)
     const info = JSON.parse((await requestBuffer(endpoint, metaLimit, context)).toString('utf8'))
     if (info.type !== 'file' || info.path !== relative || !/^[a-f0-9]{40}$/.test(info.sha) || !Number.isSafeInteger(info.size) || info.size > limit || info.size < 0) throw new Error('GitCode 模块文件信息无效')
-    url = 'https://raw.gitcode.com/ccxhan/xhh-TL-modules/blobs/' + info.sha + '/' + relative
+    url = `https://raw.gitcode.com/${repo}/blobs/${info.sha}/${relative}`
   } else url = sourceBase(context.source) + relative
   globalThis.logger?.debug?.(`[xhh-TL][模块下载] 地址 ${url}`)
   return requestBuffer(url, limit, context)
@@ -417,7 +425,7 @@ let sourceProbe = null
  * 迁移几十个包全卡在这条路上，用户只看得到「模块操作进行中」。 */
 async function probeSources() {
   const preferred = getModuleSource()
-  const results = await Promise.all(SOURCE_IDS.map(async source => {
+  const results = await Promise.all(PRIMARY_SOURCE_IDS.map(async source => {
     const context = downloadContext(source, { timeout: PROBE_TIME, deadline: PROBE_TIME, attempts: 1, probe: true })
     const started = Date.now()
     try {
@@ -432,7 +440,7 @@ async function probeSources() {
   const score = item => item.speed * (item.source === preferred ? 1.2 : 1)
   const ready = results.filter(item => item.ok).sort((a, b) => score(b) - score(a)).map(item => item.source)
   const failed = results.filter(item => !item.ok).map(item => item.source)
-  const order = ready.length ? [...ready, ...failed] : [preferred, ...SOURCE_IDS.filter(id => id !== preferred)]
+  const order = ready.length ? [...ready, ...failed] : [preferred, ...PRIMARY_SOURCE_IDS.filter(id => id !== preferred)]
   sourceRank = { at: Date.now(), order, speeds: new Map(results.filter(item => item.ok).map(item => [item.source, item.speed])) }
   const speeds = results.filter(item => item.ok).sort((a, b) => score(b) - score(a))
     // speed 的单位是 B/ms，数值上就是 KB/s。
@@ -455,7 +463,9 @@ async function candidateSources(preferred) {
     return [fixed, ...SOURCE_IDS.filter(id => id !== fixed)]
   }
   const ranked = await rankSources()
-  const list = preferred ? [preferred, ...ranked.filter(id => id !== preferred)] : [...ranked]
+  const list = preferred
+    ? [preferred, ...ranked.filter(id => id !== preferred), ...LEGACY_SOURCE_IDS.filter(id => id !== preferred)]
+    : [...ranked, ...LEGACY_SOURCE_IDS]
   const now = Date.now()
   // 被限流的源排到最后，但仍保留：三个源全被限时还得能试。
   return [...list.filter(id => !(SOURCE_PENALTY.get(id) > now)), ...list.filter(id => SOURCE_PENALTY.get(id) > now)]
