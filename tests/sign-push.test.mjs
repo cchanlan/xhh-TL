@@ -5,13 +5,14 @@ import path from 'node:path'
 import vm from 'node:vm'
 import {fileURLToPath, pathToFileURL} from 'node:url'
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..')
-async function harness({official=false, send, settings={}, botId='bot', otherBot=false}={}) {
+async function harness({official=false, nativeRaw=false, send, settings={}, botId='bot', otherBot=false}={}) {
  const deliveries=[], picks=[], logs=[];let live=true, subscribed=true, writes=0, saved={sentinel:'keep'}
  const context=vm.createContext({console,Buffer,URL,process,setTimeout,clearTimeout,globalThis:null})
  context.globalThis=context
  context.segment={image:file=>({type:'image',file})}
  context.logger=Object.fromEntries(['debug','warn','error','mark'].map(k=>[k,m=>logs.push(m)]))
  const bot={uin:botId,adapter:{id:official?'QQBot':'icqq'},sdk:official?{sendGroupMessage(){}}:null}
+ if(nativeRaw)for(const method of ['makeRawMarkdownMsg','makeMsg','makeMarkdownImage'])bot.adapter[method]=()=>{}
  for(const [method,type] of [['pickGroup','groups'],['pickFriend','friends']])bot[method]=id=>{
   picks.push([type,id]);return {sendMsg:async message=>{deliveries.push({type,id,message});return send?send({type,id,message,deliveries,settings,stop:()=>{subscribed=false}}):{message_id:'sent'}}}
  }
@@ -52,7 +53,7 @@ test('官机群与好友OpenID原样保留，使用原生图片且不借号',asy
  const h=await harness({official:true,otherBot:true,settings:{[key]:[{bot:'bot',groups:['000123'],friends:['12345678901234567890123456789012']}]}})
  await run(h)
  assert.equal(h.picks[0][1],'000123');assert.equal(h.picks[1][1],'12345678901234567890123456789012')
- assert.ok(h.deliveries.every(x=>x.message.type==='raw' && Buffer.isBuffer(x.message.data[0].file)))
+ assert.ok(h.deliveries.every(x=>x.message.type==='image' && Buffer.isBuffer(x.message.file)))
 })
 test('未列入白名单的机器人不推送，另一在线机器人不能接管',async()=>{
  const h=await harness({otherBot:true,settings:{[key]:[{bot:'other',groups:['elsewhere']}]}})
@@ -103,5 +104,14 @@ test('锅巴使用真实子表及群好友选择器，保存错误不写盘，�
 
 test('官机先报错但最后已有消息 ID 时不补发文字',async()=>{
  const h=await harness({official:true,send:()=>({errors:['intermediate'],message_id:'sent'})})
- await run(h);assert.equal(h.deliveries.length,1);assert.equal(h.deliveries[0].message.type,'raw')
+ await run(h);assert.equal(h.deliveries.length,1);assert.equal(h.deliveries[0].message.type,'image')
+})
+
+
+test('支持raw的官机签到群与私聊推送仍使用原生图片，不回退图床',async()=>{
+ const h=await harness({official:true,nativeRaw:true,settings:{[key]:[{bot:'bot',groups:['group-openid'],friends:['friend-openid']}]}})
+ await run(h)
+ assert.equal(h.deliveries.length,2)
+ assert.ok(h.deliveries.every(x=>x.message.type==='raw' && Buffer.isBuffer(x.message.data[0].file)))
+ assert.deepEqual(h.picks,[['groups','group-openid'],['friends','friend-openid']])
 })
