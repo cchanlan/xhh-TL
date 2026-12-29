@@ -63,7 +63,7 @@ async function nativeImage(e, segment) {
     buffer = await encodeImage(buffer, { imgType: 'png' })
     if (!['jpeg', 'png'].includes(kind(buffer))) throw new Error('QQBot图片转换失败，请检查宿主sharp依赖')
   }
-  // raw绕开Markdown编排，但保留适配器已配置的压缩/大小限制能力。
+  // 交给适配器前完成格式与压缩处理，再沿适配器自身的图床/上传链路发送。
   const bot = eventBot(e), adapter = bot?.adapter
   if (typeof adapter?.compressImage === 'function') {
     const compressed = await adapter.compressImage({ ...e, bot, self_id: e?.self_id ?? bot.uin }, buffer)
@@ -76,12 +76,12 @@ export function containsImage(message) {
   if (Array.isArray(message)) return message.some(containsImage)
   return message?.type === 'image' || (message?.type === 'raw' && Array.isArray(message.data) && message.data.some(containsImage))
 }
-/** QQBot的raw段只绕过Markdown图床编排，仍由原e.reply/联系人维持被动回复、账号和序号。 */
+/** QQBot图片按普通image段发送，由原e.reply/联系人维持被动回复、账号和序号，并走适配器自身的图床/编排。 */
 export async function prepareImageMessage(e, message) {
   if (!supportsNativeImage(e)) return message
   if (Array.isArray(message)) return Promise.all(message.map(item => prepareImageMessage(e, item)))
   if (!message || typeof message !== 'object' || message.type !== 'image') return message
-  return { type: 'raw', data: [await nativeImage(e, message)] }
+  return await nativeImage(e, message)
 }
 function confirmed(value) {
   if (!value || typeof value !== 'object') return false

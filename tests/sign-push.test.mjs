@@ -52,7 +52,7 @@ test('官机群与好友OpenID原样保留，使用原生图片且不借号',asy
  const h=await harness({official:true,otherBot:true,settings:{[key]:[{bot:'bot',groups:['000123'],friends:['12345678901234567890123456789012']}]}})
  await run(h)
  assert.equal(h.picks[0][1],'000123');assert.equal(h.picks[1][1],'12345678901234567890123456789012')
- assert.ok(h.deliveries.every(x=>x.message.type==='raw' && Buffer.isBuffer(x.message.data[0].file)))
+ assert.ok(h.deliveries.every(x=>x.message.type==='image' && Buffer.isBuffer(x.message.file)))
 })
 test('未列入白名单的机器人不推送，另一在线机器人不能接管',async()=>{
  const h=await harness({otherBot:true,settings:{[key]:[{bot:'other',groups:['elsewhere']}]}})
@@ -103,5 +103,5 @@ test('锅巴使用真实子表及群好友选择器，保存错误不写盘，�
 
 test('官机先报错但最后已有消息 ID 时不补发文字',async()=>{
  const h=await harness({official:true,send:()=>({errors:['intermediate'],message_id:'sent'})})
- await run(h);assert.equal(h.deliveries.length,1);assert.equal(h.deliveries[0].message.type,'raw')
+ await run(h);assert.equal(h.deliveries.length,1);assert.equal(h.deliveries[0].message.type,'image')
 })
