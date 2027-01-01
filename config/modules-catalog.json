@@ -3415,10 +3415,10 @@
         "shared_gs": "2.1.11",
         "shared_fonts": "2.1.0-0e53a82b3dea"
       },
-      "version": "2.1.16",
-      "package": "packages/gs_all_abyss/2.1.16.xhmp",
-      "sha256": "850832eb7190cd0ba324ec3a6913335b756141bcfa4290c809a50046cd7a8d16",
-      "bytes": 22151,
+      "version": "2.1.17",
+      "package": "packages/gs_all_abyss/2.1.17.xhmp",
+      "sha256": "2a931f78336df9cdb9eb867f7a89ba24f77c41aea831d57721c1c34dcdfab8fa",
+      "bytes": 23073,
       "files": [
         {
           "path": "apps/gsAllAbyss.js",
@@ -3427,18 +3427,18 @@
         },
         {
           "path": "resources/gs_all_abyss/char-mcard.html",
-          "size": 986,
-          "sha256": "06fdee258dc6f1d0a3f7c7ef1aedcd834355cb4b9b0b31da204eacfe82e4b0bb"
+          "size": 1166,
+          "sha256": "bbafe64ffb2bde955cf55a0656fd50a3b0d91279c925c3c1615fb2147a546a29"
         },
         {
           "path": "resources/gs_all_abyss/gs_all_abyss.css",
-          "size": 11806,
-          "sha256": "69ccf090c495aebbf087c2967da96ed8df248c87da82e26bc0624bb361a7256f"
+          "size": 13694,
+          "sha256": "aa68e506ae2afd4652998135c3029f38c6a22ed920024671e182cb95b1c85991"
         },
         {
           "path": "resources/gs_all_abyss/gs_all_abyss.html",
-          "size": 7322,
-          "sha256": "e816a094c6dba8d0d561ca456e3f4e20069d160de5500e65a236b9747e8a5d17"
+          "size": 7313,
+          "sha256": "2517c1dfb34162bebcf9f3b9c7c83afdfe3c48e1c3aa310582d5b0d5bf67fcfe"
         }
       ]
     },
@@ -3894,15 +3894,15 @@
         "shared_fonts": "2.1.0-0e53a82b3dea",
         "shared_versions": "2.1.0-0e6a650cb52b"
       },
-      "version": "2.1.15",
-      "package": "packages/role_combat/2.1.15.xhmp",
-      "sha256": "2953be12d1feebf3a4d1f2856a9f0688e848cccd182f9ffc794b3555a193a31e",
-      "bytes": 80007,
+      "version": "2.1.16",
+      "package": "packages/role_combat/2.1.16.xhmp",
+      "sha256": "3bdc47b58f2332410d42108a1481f5185bec1339a417aeb90b24cf68861fac8f",
+      "bytes": 81217,
       "files": [
         {
           "path": "apps/miniRoleCombat.js",
-          "size": 14491,
-          "sha256": "fe9bf37a89959cde8a4c24721e43327533770e3239ddd53f35d8a3b575325a41"
+          "size": 15365,
+          "sha256": "582c1a366fce1215ead7b1fdd3e58b579e97bfc1a2826e87640488712770c06a"
         },
         {
           "path": "apps/role_combat.js",
@@ -3946,13 +3946,13 @@
         },
         {
           "path": "resources/role_combat/mini_role_combat.css",
-          "size": 4156,
-          "sha256": "0b3cd87f76c986e16edb46c142865951b0aa6b2bd029a9be9dd980278fe924eb"
+          "size": 5978,
+          "sha256": "e23878b78ff1b52610ddfb2987195b9246735d31e730b45a0c81defc0bd32a8c"
         },
         {
           "path": "resources/role_combat/mini_role_combat.html",
-          "size": 5337,
-          "sha256": "2db60e6f43de37486eb7d1358f6a32845ceafd89712bd15a9d83a3b80a5ec9a5"
+          "size": 5449,
+          "sha256": "8863d0fcc27a4cefeb7946c647a56201cef8f23114c0f53a1d97ed437ef26c90"
         },
         {
           "path": "resources/role_combat/role_combat.css",
