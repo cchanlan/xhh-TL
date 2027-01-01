@@ -29,6 +29,7 @@ import { userAvatar } from './userAvatar.js'
  */
 import { config, getRenderScaleValue, getRenderScaleStyle, getImageFormat } from './pluginConfig.js'
 import { extractRenderBuffer, encodeImage, hasSharp } from './renderImage.js'
+import { qqbotReplyStopped } from './qqbotButtons.js'
 import { replyQuote, replyForward } from './replyHelper.js'
 import { resolveRenderPaths } from './renderPaths.js'
 import { imageFormatForEvent } from './qqbotImage.js'
@@ -133,7 +134,7 @@ export async function renderTpl(e, {
     return await (reply === 'forward' ? replyForward(e, img) : replyQuote(e, img))
   } catch (err) {
     logger?.error?.(`[${PLUGIN}][出图] 渲染失败（${tpl}）:`, err)
-    if (reply !== false) {
+    if (reply !== false && !qqbotReplyStopped(e)) {
       try { await e.reply(sending ? '图片发送失败，请稍后重试；管理员可查看适配器上传日志' : '渲染失败，请稍后重试') } catch (_) {}
     }
     return false

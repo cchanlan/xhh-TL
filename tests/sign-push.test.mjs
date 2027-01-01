@@ -108,10 +108,10 @@ test('官机先报错但最后已有消息 ID 时不补发文字',async()=>{
 })
 
 
-test('支持raw的官机签到群与私聊推送仍使用原生图片，不回退图床',async()=>{
+test('具备raw能力的官机签到群与私聊推送仍使用标准图片段',async()=>{
  const h=await harness({official:true,nativeRaw:true,settings:{[key]:[{bot:'bot',groups:['group-openid'],friends:['friend-openid']}]}})
  await run(h)
  assert.equal(h.deliveries.length,2)
- assert.ok(h.deliveries.every(x=>x.message.type==='raw' && Buffer.isBuffer(x.message.data[0].file)))
+ assert.ok(h.deliveries.every(x=>x.message.type==='image' && Buffer.isBuffer(x.message.file)))
  assert.deepEqual(h.picks,[['groups','group-openid'],['friends','friend-openid']])
 })

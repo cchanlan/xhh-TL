@@ -43,7 +43,7 @@ test('保留当前背景素材入口，未安装背景时使用内置二次元�
 test('完整保留富文本提示、返回总览及帮助失败文字兜底',()=>{
   assert.ok(html.includes('{{if note}}'));assert.ok(html.includes('{{@note}}'));
   assert.ok(html.includes('Xhh-TL · 小火花多功能小插件'));
-  assert.ok(app.includes('返回总览'));assert.ok(app.includes('groupsToText(groups)'));
+  assert.ok(app.includes('返回总览'));assert.match(app,/groupsToText\(groups(?:,\s*isQQBot\(e\))?\)/);
 });
 test('字体通过资源前缀加载并沿用rem倍率，不缩小指令和说明字号',()=>{
   assert.ok(html.includes("url('{{ppath}}font/NotoSansCJKsc-Regular.ttf')"));

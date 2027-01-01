@@ -51,10 +51,17 @@ function kind(bytes) {
   if (bytes.toString('ascii', 0, 4) === 'RIFF' && bytes.toString('ascii', 8, 12) === 'WEBP') return 'webp'
   return ''
 }
+// 由宿主创建标准图片段；缺少工厂时保留兼容结构，不替换事件或发送账号。
+function standardImage(file, source) {
+  const image = typeof globalThis.segment?.image === 'function'
+    ? globalThis.segment.image(file)
+    : { type: 'image', file }
+  return source.summary ? { ...image, summary: source.summary } : image
+}
 async function nativeImage(e, segment) {
   const file = segment.file ?? segment.data?.file ?? segment.url ?? segment.data?.url
   // 网络图片交给SDK处理，不由插件任意抓取URL，也不上传到其它QQ号/外部图床。
-  if (typeof file === 'string' && /^https?:\/\//i.test(file)) return { type: 'image', file }
+  if (typeof file === 'string' && /^https?:\/\//i.test(file)) return standardImage(file, segment)
   let buffer = extractRenderBuffer(file)
   if (!buffer?.length) throw new Error('图片数据不可用，请重新生成后重试')
   const format = kind(buffer)
@@ -70,26 +77,19 @@ async function nativeImage(e, segment) {
     if (Buffer.isBuffer(compressed)) buffer = compressed
   }
   if (!['jpeg', 'png', 'gif'].includes(kind(buffer))) throw new Error('QQBot图片处理失败，请检查图片转换依赖')
-  return { type: 'image', file: buffer, ...(segment.summary ? { summary: segment.summary } : {}) }
+  return standardImage(buffer, segment)
 }
 export function containsImage(message) {
   if (Array.isArray(message)) return message.some(containsImage)
   return message?.type === 'image' || (message?.type === 'raw' && Array.isArray(message.data) && message.data.some(containsImage))
 }
-// QQBot-Plugin 的这组构造能力支持 raw 原生图片，避免强制走可选图床。
-// Lain 等不提供这组能力的适配器使用标准 image，不能向其传入未知 raw 段。
-function supportsRawImage(e) {
-  const adapter = eventBot(e)?.adapter
-  return ['makeRawMarkdownMsg', 'makeMsg', 'makeMarkdownImage']
-    .every(name => typeof adapter?.[name] === 'function')
-}
-/** 只在支持的适配器上使用 raw，仍由原 e.reply/联系人维持被动回复、账号和序号。 */
+/** 保留标准图片段，与同次回复的按钮交给适配器统一排版；不改写为 raw。 */
 export async function prepareImageMessage(e, message) {
   if (!supportsNativeImage(e)) return message
   if (Array.isArray(message)) return Promise.all(message.map(item => prepareImageMessage(e, item)))
   if (!message || typeof message !== 'object' || message.type !== 'image') return message
   const image = await nativeImage(e, message)
-  return supportsRawImage(e) ? { type: 'raw', data: [image] } : image
+  return image
 }
 function confirmed(value) {
   if (!value || typeof value !== 'object') return false

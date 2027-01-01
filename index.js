@@ -1,8 +1,11 @@
 import { bootModules, loadModuleApps, prepareLegacyMigration } from './utils/moduleManager.js'
 import { isModuleEnabled, isModuleVisible } from './utils/modules.js'
-import { help, qqbotHelp } from './apps/help.js'
+import { help, qqbotHelp, qqbotButtonSections } from './apps/help.js'
 import { manage } from './apps/manage.js'
+import { setQQBotMenuProvider } from './utils/qqbotButtons.js'
 import { CORE_VERSION } from './utils/moduleStore.js'
+
+setQQBotMenuProvider(qqbotButtonSections)
 
 // 管理页先加载也不会提交待重启事务；只有插件入口进入启动阶段。
 // 旧版升级要下载几十个包（有用户几百兆），绝不能把机器人启动卡在这里：

@@ -7,7 +7,8 @@
  */
 
 import { config } from './pluginConfig.js'
-import { prepareImageMessage, checkImageReceipt, isQQBot } from './qqbotImage.js'
+import { appendQQBotButtons, qqbotReplyStopped, stopQQBotReply } from './qqbotButtons.js'
+import { prepareImageMessage, checkImageReceipt, isQQBot, deliveryRejected } from './qqbotImage.js'
 
 /** 锅巴开关：是否引用触发消息 */
 export function quoteEnabled() {
@@ -119,11 +120,21 @@ export async function replySegments(e,segments,makeForward) {
   return result
 }
 
-/** 所有图片回到原事件通道；不修改事件/适配器，也不寻找另一个机器人发送。 */
-export async function replyPrepared(e, message, quote = false) {
+/** 标准图片与键盘沿原事件一次回复，由适配器排版；不改适配器或借其它账号发送。 */
+export async function replyPrepared(e, message, quote = false, menu) {
   if (!e?.reply) return null
+  if (qqbotReplyStopped(e)) return false
   const prepared = await prepareImageMessage(e, message)
-  return checkImageReceipt(e, prepared, await e.reply(prepared, quote))
+  const outgoing = appendQQBotButtons(e, prepared, menu)
+  try {
+    const receipt = await e.reply(outgoing, quote)
+    if (outgoing !== prepared && deliveryRejected(receipt)) stopQQBotReply(e)
+    return checkImageReceipt(e, prepared, receipt)
+  } catch (error) {
+    // 键盘/被动回复被拒或状态未知时不在同一事件补发，避免超过官机回复额度。
+    if (outgoing !== prepared) stopQQBotReply(e)
+    throw error
+  }
 }
 export async function replyImage(e, file, quote = false) {
   const image = typeof globalThis.segment?.image === 'function' ? globalThis.segment.image(file) : { type: 'image', file }

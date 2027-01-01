@@ -11,7 +11,8 @@ import path from 'path'
 import { isQQBot, qqbotCommandText } from '../utils/qqbotImage.js'
 import plugin from '../../../lib/plugins/plugin.js'
 import { pickHelpBgImage, pluginDir } from '../utils/pluginConfig.js'
-import { quoteEnabled } from '../utils/replyHelper.js'
+import { buildQQBotMenu, menuForQQBotEvent, menuFallbackText } from '../utils/qqbotButtons.js'
+import { quoteEnabled, replyPrepared } from '../utils/replyHelper.js'
 import { renderTpl } from '../utils/render.js'
 import { filterHelpGroups, disabledModuleLabels, isModuleVisible } from '../utils/modules.js'
 
@@ -22,7 +23,7 @@ const HELP_ICON_DIR = 'help/icons'
  * 出图服务不可用时的文字兜底。
  * 与帮助图同源（同一份 groups），所以关掉的模块在这里同样不出现。
  */
-function groupsToText(groups) {
+function groupsToText(groups, buttons = false) {
   const lines = ['小火花指令一览（出图服务不可用，先发文字版）']
   for (const g of groups) {
     lines.push('', `【${g.group}】`)
@@ -30,6 +31,7 @@ function groupsToText(groups) {
       lines.push(`  ${item.title}${item.desc ? `　— ${item.desc}` : ''}`)
     }
   }
+  if (buttons) lines.push('', '官机可发 #小火花菜单1，或点上一页/下一页切换按钮；签到、兑换和导入需确认发送。')
   return lines.join('\n')
 }
 
@@ -639,6 +641,7 @@ const HELP_PAD = '[\\s\\u200B-\\u200D\\u2060\\uFEFF]*'
 const HELP_GAP = '[\\u200B-\\u200D\\u2060\\uFEFF]*'
 const helpWordPattern = word => [...word].map(char => char.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join(HELP_GAP)
 const SUB_HELP_REG = new RegExp(`^${HELP_PAD}#?${HELP_PAD}(?:${SUB_HELP_WORDS.flatMap(i => i.words.map(word => helpWordPattern(`${word}帮助`))).join('|')})${HELP_PAD}$`)
+const BUTTON_MENU_REG = new RegExp(`^${HELP_PAD}#?${HELP_PAD}${helpWordPattern('小火花菜单')}${HELP_PAD}(?:(?:${SUB_HELP_WORDS.flatMap(i => i.words.map(helpWordPattern)).join('|')})${HELP_PAD})?(?:\\d${HELP_GAP}){1,2}${HELP_PAD}$`)
 const MAIN_HELP_EXACT = /^\s*#?(?:小火花|xhh-?TL|xhh)(?:插件)?\s*(?:命令|帮助|菜单|help|说明|功能|指令|使用说明)\s*$/
 const MAIN_HELP_REG = new RegExp(`^${HELP_PAD}#?${HELP_PAD}(?:${['小火花','xhhTL','xhh-TL','xhh'].map(helpWordPattern).join('|')})${HELP_GAP}(?:${helpWordPattern('插件')})?${HELP_PAD}(?:${['命令','帮助','菜单','help','说明','功能','指令','使用说明'].map(helpWordPattern).join('|')})${HELP_PAD}$`)
 
@@ -672,6 +675,18 @@ const fastModules = new Map([
 ])
 const fastWords = SUB_HELP_WORDS.filter(item => fastModules.has(item.key))
 const fastHelpPattern = `^${HELP_PAD}#{0,2}${HELP_PAD}(?:${fastWords.flatMap(i => i.words.map(word => helpWordPattern(`${word}帮助`))).join('|')})${HELP_PAD}$`
+
+/** 按现行帮助同源过滤：已卸载、关闭或加载失败的模块不会出现在按钮中。 */
+export function qqbotButtonSections() {
+  const groups = filterHelpGroups(buildHelpGroups())
+  return SUB_HELP_WORDS.flatMap(entry => {
+    const section = groups.find(group => group.group === entry.group)
+    if (!section) return []
+    const modules = [...new Set(section.list.flatMap(item => item.module || []))]
+    if (entry.key === 'tl' && modules.includes('tl') && isModuleVisible('waves')) modules.push('waves')
+    return modules.length ? [{ key: entry.key, word: entry.word, words: entry.words, group: entry.group, modules }] : []
+  })
+}
 
 export class help extends plugin {
   constructor() {
@@ -712,7 +727,8 @@ export class help extends plugin {
       const note = '<b>按模块查看</b>：发板块入口（如 #体力查询帮助）看该模块的全部指令，只列已安装并启用的模块。' +
         '<br><b>安装模块</b>：锅巴 → 扩展页面 → 小火花模块中心；安装、卸载后重启机器人。' +
         (hasBusiness ? '<br><b>提示</b>：指令大多可省略 #；个人成绩类需先绑定账号。星铁查询请带 * 或“星铁”前缀。' : '') +
-        (offModules.length ? `<br><b>未启用或未加载</b>（重新开启后需重启）：${offModules.join('、')}` : '')
+        (offModules.length ? `<br><b>未启用或未加载</b>（重新开启后需重启）：${offModules.join('、')}` : '') +
+        (isQQBot(e) ? '<br><b>官机按钮</b>：发 #小火花菜单1 或点按钮翻页；签到、兑换、导入只填入输入框，确认后执行。' : '')
 
       return await this.renderHelpImage(e, {
         groups,
@@ -725,10 +741,10 @@ export class help extends plugin {
       // 图挂了也别只丢一句「稍后重试」——把同一份清单用文字发出去
       if (groups.length) {
         try {
-          return e.reply(groupsToText(groups), quoteEnabled())
+          return replyPrepared(e, groupsToText(groups, isQQBot(e)), quoteEnabled())
         } catch (_) {}
       }
-      return e.reply(`帮助图渲染失败，请稍后重试`, quoteEnabled())
+      return replyPrepared(e, `帮助图渲染失败，请稍后重试`, quoteEnabled())
     }
   }
 
@@ -740,7 +756,7 @@ export class help extends plugin {
 
     const section = filterHelpGroups(buildHelpGroups()).find((g) => g.group === entry.group)
     if (!section) {
-      return e.reply(`「${entry.group}」模块还没安装或未启用，先到 锅巴 → 扩展页面 → 小火花模块中心 安装/开启，装完重启机器人`, quoteEnabled())
+      return replyPrepared(e, `「${entry.group}」模块还没安装或未启用，先到 锅巴 → 扩展页面 → 小火花模块中心 安装/开启，装完重启机器人`, quoteEnabled())
     }
 
     const groups = withIconSrc([section])
@@ -750,19 +766,20 @@ export class help extends plugin {
         const damage = await import('./teamDamage.js').catch(() => null)
         if (damage?.renderDamageQuickHelp) {
           const result = await damage.renderDamageQuickHelp(e, groups[0].list)
-          return result === false ? e.reply(groupsToText(groups), quoteEnabled()) : result
+          return result === false ? replyPrepared(e, groupsToText(groups, isQQBot(e)), quoteEnabled()) : result
         }
       }
       return await this.renderHelpImage(e, {
         groups,
         title: `小火花帮助 · ${section.group}`,
         subTitle: entry.desc,
-        note: '<b>返回总览</b>：发送 #小火花帮助；这里只列已安装并启用的模块指令。',
+        note: '<b>返回总览</b>：发送 #小火花帮助；这里只列已安装并启用的模块指令。' +
+          (isQQBot(e) ? '<br><b>官机按钮</b>：点功能直接查询；操作类与缺少参数的指令需确认发送。' : ''),
         saveId: `help-${entry.key}`,
       })
     } catch (err) {
       logger?.error?.('[xhh-TL][help]', err)
-      return e.reply(groupsToText(groups), quoteEnabled())
+      return replyPrepared(e, groupsToText(groups, isQQBot(e)), quoteEnabled())
     }
   }
 
@@ -770,7 +787,7 @@ export class help extends plugin {
   async renderHelpImage(e, { groups, title, subTitle, note, saveId }) {
     // 出图服务不可用时退文字版，而不是只回一句「请稍后重试」
     if (!e.runtime?.render) {
-      return e.reply(groupsToText(groups), quoteEnabled())
+      return replyPrepared(e, groupsToText(groups, isQQBot(e)), quoteEnabled())
     }
 
     const data = {
@@ -791,7 +808,7 @@ export class help extends plugin {
       rem: true,
       saveId,
     })
-    if (rendered === false) return e.reply(groupsToText(groups), quoteEnabled())
+    if (rendered === false) return replyPrepared(e, groupsToText(groups, isQQBot(e)), quoteEnabled())
     return rendered
   }
 }
@@ -801,7 +818,14 @@ export class qqbotHelp extends help {
   constructor() {
     super()
     this.priority = -96
-    this.rule = [{ reg: fastHelpPattern, fnc: 'quickHelp', log: false }]
+    this.rule = [{ reg: fastHelpPattern, fnc: 'quickHelp', log: false }, { reg: BUTTON_MENU_REG.source, fnc: 'buttonMenu', log: false }]
+  }
+  async buttonMenu(e) {
+    if (!isQQBot(e)) return false
+    const sections = qqbotButtonSections()
+    const menu = menuForQQBotEvent(e, sections)
+    if (!menu) return replyPrepared(e, '该功能当前未启用，请返回小火花帮助选择。', quoteEnabled(), buildQQBotMenu(sections))
+    return replyPrepared(e, menuFallbackText(menu), quoteEnabled(), menu)
   }
   async quickHelp(e) {
     if (!isQQBot(e)) return false

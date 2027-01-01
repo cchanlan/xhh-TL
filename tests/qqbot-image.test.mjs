@@ -41,23 +41,23 @@ test('原生图片保留当前适配器的压缩能力及账号上下文',async(
 })
 
 
-test('具备原生raw构造能力的QQBot保留无图床通路，不支持或能力不完整时用标准图片',async()=>{
+test('所有官机适配器保持标准图片段，不因具备raw能力而重新包装',async()=>{
  for (const methods of [[],['makeMsg'],['makeRawMarkdownMsg','makeMsg'],['makeRawMarkdownMsg','makeMsg','makeMarkdownImage']]) {
   const e=event();for(const method of methods)e.bot.adapter[method]=()=>{throw Error('探测能力不能执行构造方法')}
   const out=await prepareImageMessage(e,image)
-  assert.equal(out.type,methods.length===3?'raw':'image')
-  assert.equal(methods.length===3?out.data[0].file:out.file,png)
-  if(methods.length===3)assert.equal(await prepareImageMessage(e,out),out)
+  assert.equal(out.type,'image')
+  assert.equal(out.file,png)
+  assert.equal((await prepareImageMessage(e,out)).type,'image')
  }
 })
-test('支持raw的适配器在群、私聊、频道回复及联系人推送保持OpenID与原回复上下文',async()=>{
+test('具备raw能力的适配器仍用标准图片，群私聊频道及推送保持原上下文',async()=>{
  for(const platform of ['QQGroup','QQFriend','Guild','Direct']) {
   const sent=[],e=event({platform,group_id:'group-openid',user_id:'user-openid',message_id:'source-id'})
   for(const method of ['makeRawMarkdownMsg','makeMsg','makeMarkdownImage'])e.bot.adapter[method]=()=>{}
   e.reply=async function(msg,quote){assert.equal(this,e);sent.push({msg,quote});return {message_id:['sent']}}
   await replyImage(e,png);await replyQuote(e,image)
   await replyToContact(e,{sendMsg:async msg=>{sent.push({msg});return {message_id:['push']}}},image)
-  assert.equal(sent.length,3);assert.ok(sent.every(x=>x.msg.type==='raw' && x.msg.data[0].file===png))
+  assert.equal(sent.length,3);assert.ok(sent.every(x=>x.msg.type==='image' && x.msg.file===png))
   assert.equal(e.group_id,'group-openid');assert.equal(e.user_id,'user-openid');assert.equal(e.message_id,'source-id')
  }
 })
