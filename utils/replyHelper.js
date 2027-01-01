@@ -1,3 +1,4 @@
+import { rememberStaminaOriginal, bindStaminaPortraits, staminaPortraits } from './staminaOriginal.js'
 /**
  * 统一回复：引用 / 撤回
  * - 单图结果：引用触发消息
@@ -113,7 +114,7 @@ export async function replySegments(e,segments,makeForward) {
     let forward
     try { forward=await makeForward(e,segments) }
     catch(error) {globalThis.logger?.debug?.('[xhh-TL] 合并转发构造不可用，改为逐条发送')}
-    if(forward)return replyForward(e,forward)
+    if(forward)return replyForward(e,bindStaminaPortraits(forward,staminaPortraits(segments)))
   }
   let result
   for(const item of segments)result=await replyPrepared(e,item,false)
@@ -129,7 +130,9 @@ export async function replyPrepared(e, message, quote = false, menu) {
   try {
     const receipt = await e.reply(outgoing, quote)
     if (outgoing !== prepared && deliveryRejected(receipt)) stopQQBotReply(e)
-    return checkImageReceipt(e, prepared, receipt)
+    const checked = checkImageReceipt(e, prepared, receipt)
+    if (!deliveryRejected(checked)) rememberStaminaOriginal(e, message, checked)
+    return checked
   } catch (error) {
     // 键盘/被动回复被拒或状态未知时不在同一事件补发，避免超过官机回复额度。
     if (outgoing !== prepared) stopQQBotReply(e)
@@ -143,5 +146,7 @@ export async function replyImage(e, file, quote = false) {
 export async function replyToContact(e, contact, message) {
   if (typeof contact?.sendMsg !== 'function') throw new Error('当前协议不支持目标消息发送')
   const prepared = await prepareImageMessage(e, message)
-  return checkImageReceipt(e, prepared, await contact.sendMsg(prepared))
+  const receipt = checkImageReceipt(e, prepared, await contact.sendMsg(prepared))
+  if (!deliveryRejected(receipt)) rememberStaminaOriginal(e, message, receipt)
+  return receipt
 }

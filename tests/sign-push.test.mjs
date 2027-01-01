@@ -1,3 +1,4 @@
+import { rememberStaminaOriginal } from '../utils/staminaOriginal.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -26,7 +27,7 @@ async function harness({official=false, nativeRaw=false, send, settings={}, botI
  const taskIsCurrent=()=>live
  const delivery=evaluate('utils/delivery.js','resolveDeliveryBot,protocolId',{taskIsCurrent})
  const images=evaluate('utils/qqbotImage.js','isQQBot,prepareImageMessage,checkImageReceipt,deliveryRejected',{extractRenderBuffer:b=>Buffer.isBuffer(b)?b:null})
- const reply=evaluate('utils/replyHelper.js','replyToContact',images)
+ const reply=evaluate('utils/replyHelper.js','replyToContact',{...images,rememberStaminaOriginal})
  const api=evaluate('utils/signPush.js','normalizeSignTargets,signTargetLabel,pushSignSummary',{...configApi,...delivery,...images,...reply,taskIsCurrent})
  return {...api,settings,deliveries,picks,logs,route:{bot:botId,group:'original'},current:()=>subscribed,stop:()=>{subscribed=false},reload:()=>{live=false},
   async schema(){return evaluate('guoba.support.js','supportGuoba',{...api,...configApi,fs,path,fileURLToPath,getCatalog:()=>({modules:[]})}).supportGuoba()},

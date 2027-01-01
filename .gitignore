@@ -47,3 +47,6 @@ logs/
 !/utils/signPush.js
 
 !/utils/taskLifecycle.js
+
+!/apps/staminaOriginal.js
+!/utils/staminaOriginal.js

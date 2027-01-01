@@ -3005,10 +3005,10 @@
       "dependencyVersions": {
         "shared_account": "2.1.9"
       },
-      "version": "2.1.22",
-      "package": "packages/coin_shop/2.1.22.xhmp",
-      "sha256": "46e191f17b9a852e662c1c778f9ddfe0880561b3183161a2d4b4d909a6716729",
-      "bytes": 80401,
+      "version": "2.1.23",
+      "package": "packages/coin_shop/2.1.23.xhmp",
+      "sha256": "19ebc04095d9c5da468bc05f032943454b8a1b3cba475be4c1cd518726b07311",
+      "bytes": 80528,
       "files": [
         {
           "path": "apps/coinShop.js",
@@ -3017,8 +3017,8 @@
         },
         {
           "path": "resources/coin_shop/app.js",
-          "size": 16301,
-          "sha256": "7409a493f6f2c99698408f42653349b2ac981a8548ece812f24f20a928dac35c"
+          "size": 16557,
+          "sha256": "954863dbf00f7dbe7e555db4dc52d1e6ca5b97674fc262dacf8ef6b9d4770d81"
         },
         {
           "path": "resources/coin_shop/index.html",
@@ -3126,16 +3126,16 @@
       ],
       "entries": [],
       "internal": true,
-      "minCoreVersion": "2.1.13",
+      "minCoreVersion": "2.1.30",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {
         "shared_account": "2.1.9",
         "shared_fonts": "2.1.0-0e53a82b3dea"
       },
-      "version": "2.1.16",
-      "package": "packages/shared_stamina/2.1.16.xhmp",
-      "sha256": "3e05c2e2b6abe17be05eb45bc83efe8ac9ec6340119d8bb5338fede601d8ad19",
-      "bytes": 2031442,
+      "version": "2.1.19",
+      "package": "packages/shared_stamina/2.1.19.xhmp",
+      "sha256": "be44078a3382758b42d06d4f8b9f3db802b64adc713c04c843996dc79a3cc3b2",
+      "bytes": 2032099,
       "files": [
         {
           "path": "resources/Tl/Portrait.html",
@@ -3334,8 +3334,8 @@
         },
         {
           "path": "utils/staminaService.js",
-          "size": 89235,
-          "sha256": "b6bed3c93ff85704fd0d8f6b123542bb0ca9eb94420455494d5606a6a5e62f6e"
+          "size": 91173,
+          "sha256": "23080fefb994ce0f28aa21efe344812c023cff85529ba60725badcafb4a38784"
         }
       ]
     },
@@ -3358,11 +3358,11 @@
       "minCoreVersion": "2.1.11",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {
-        "shared_stamina": "2.1.16"
+        "shared_stamina": "2.1.19"
       },
-      "version": "2.1.14",
-      "package": "packages/expedition_push/2.1.14.xhmp",
-      "sha256": "8dee89e96e83827590e0ac8f36973e8252d06066211c52e956bd88d58d98232e",
+      "version": "2.1.17",
+      "package": "packages/expedition_push/2.1.17.xhmp",
+      "sha256": "8533640fa3f1e1cc55e79ce80734032dd86b6b54450547ef0332e9f8e5901903",
       "bytes": 12703,
       "files": [
         {
@@ -3459,10 +3459,10 @@
       "minCoreVersion": "2.1.15",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {},
-      "version": "2.1.26",
-      "package": "packages/gs_wiki/2.1.26.xhmp",
-      "sha256": "46ca99a6633f735f0d25e222e853df588b429f267f1d168bd32f09b21008963d",
-      "bytes": 1054601,
+      "version": "2.1.27",
+      "package": "packages/gs_wiki/2.1.27.xhmp",
+      "sha256": "23765cedcd950447ce14b7cf2318234760ebad6849275be207a2b28cb4720255",
+      "bytes": 1055379,
       "files": [
         {
           "path": "apps/gsWiki.js",
@@ -3476,8 +3476,8 @@
         },
         {
           "path": "resources/gs_wiki/index.json",
-          "size": 5145604,
-          "sha256": "ffa0bc7a79a84f9903892ade51ace96ee3aebc0df3c9f0441bd09cbb2c249c77"
+          "size": 5147506,
+          "sha256": "74e6276307a6541e745cc00073750e28026255bce2bac591db5268df72fc59d1"
         },
         {
           "path": "utils/gsWikiAssets.js",
@@ -3780,11 +3780,11 @@
       "minCoreVersion": "2.1.0",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {
-        "shared_stamina": "2.1.16"
+        "shared_stamina": "2.1.19"
       },
-      "version": "2.1.16",
-      "package": "packages/shared_delivery/2.1.16.xhmp",
-      "sha256": "e5a50ea1d3566eced51021eb042b6e040ff62cf2c2c15c735b75861188f5901b",
+      "version": "2.1.19",
+      "package": "packages/shared_delivery/2.1.19.xhmp",
+      "sha256": "f893d16e6ea6c3ac0ae550894b1ce09437948acaba30df1e464393e3248afe98",
       "bytes": 7738,
       "files": [
         {
@@ -3813,17 +3813,17 @@
       "minCoreVersion": "2.1.11",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {
-        "shared_delivery": "2.1.16"
+        "shared_delivery": "2.1.19"
       },
-      "version": "2.1.17",
-      "package": "packages/resin_push/2.1.17.xhmp",
-      "sha256": "27cb7d1743578c09866f4ef2d0fca87a6aa8ad1b59bf9a32dd65b815a071d37b",
-      "bytes": 13887,
+      "version": "2.1.20",
+      "package": "packages/resin_push/2.1.20.xhmp",
+      "sha256": "20b062cfcf8ad86efb5f902e680537af0616df28c912f9d0fa8670022bab9ff0",
+      "bytes": 13685,
       "files": [
         {
           "path": "apps/resinPush.js",
-          "size": 28950,
-          "sha256": "bbddec4c597e3261e7d6fe37a6e2e52c1f3cc7d9daa73328f28a66b40d0200ff"
+          "size": 28566,
+          "sha256": "eafdf833e206faff5b0d06fd473ab6bbdf9b2aced1332fd170a53e2e22472602"
         }
       ]
     },
@@ -3846,11 +3846,11 @@
       "minCoreVersion": "2.1.11",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {
-        "shared_delivery": "2.1.16"
+        "shared_delivery": "2.1.19"
       },
-      "version": "2.1.17",
-      "package": "packages/resin_timer/2.1.17.xhmp",
-      "sha256": "c308cf5d1666c9c401571429a2587ab12b39abbca06cdf776db322d688ca88f6",
+      "version": "2.1.20",
+      "package": "packages/resin_timer/2.1.20.xhmp",
+      "sha256": "b34d6eaecd8a1be237065dfce2efc2947310a93818b2736960f3e904ce867a7d",
       "bytes": 22509,
       "files": [
         {
@@ -4266,7 +4266,7 @@
     {
       "id": "strategy",
       "label": "角色攻略",
-      "description": "原神与星铁角色攻略，检查现有作者新帖并更新原攻略图，支持来源筛选、持久缓存及失败保留旧数据。",
+      "description": "原神与星铁角色攻略，兼容喵喵内置/自定义角色别名；喵喵可选，缺失时使用模块内置常用别名。",
       "coreApi": 2,
       "dependencies": [],
       "entries": [
@@ -4280,15 +4280,15 @@
       "minCoreVersion": "2.1.8",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {},
-      "version": "2.1.2",
-      "package": "packages/strategy/2.1.2.xhmp",
-      "sha256": "0d42e6bd173f3694c371414d997ab8816d182ea4796f1df9d4cf0a293fdcdcbf",
-      "bytes": 105365,
+      "version": "2.1.3",
+      "package": "packages/strategy/2.1.3.xhmp",
+      "sha256": "fac7f70db2fa4a4223ab245c02a9b9b52e48c55b6466aa23795d97f262ff9f06",
+      "bytes": 107897,
       "files": [
         {
           "path": "apps/strategy.js",
-          "size": 7822,
-          "sha256": "4ae24d75549209d00aff2fa83b74c0a5358e4ad3fdd71335b043e69ae654ae9c"
+          "size": 7908,
+          "sha256": "6b59c91e18e9ed8c686533c0c53fe4396f1c13018530ef236e7aa4f23794eb02"
         },
         {
           "path": "resources/strategy/catalog.json",
@@ -4312,8 +4312,8 @@
         },
         {
           "path": "utils/strategyNames.js",
-          "size": 3361,
-          "sha256": "621830fe9d589367cfc103af9695ca0bb84796b260c5c988a188a8305f24f9a7"
+          "size": 8718,
+          "sha256": "046e9404a63a7286566c42acf273eb8878674f7643220a1c75e10052103a5df8"
         },
         {
           "path": "utils/strategyStore.js",
@@ -4396,11 +4396,11 @@
       "minCoreVersion": "2.1.13",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {
-        "shared_stamina": "2.1.16"
+        "shared_stamina": "2.1.19"
       },
-      "version": "2.1.16",
-      "package": "packages/tl/2.1.16.xhmp",
-      "sha256": "c29862d5f68cc298aae10b36c2f1f91dfd7a131fdf260be66fa78dfff7ea4319",
+      "version": "2.1.19",
+      "package": "packages/tl/2.1.19.xhmp",
+      "sha256": "0cd662bdbb326b45d6b5411f78b56114366d85797518356e5f8c3cc4d47e4cba",
       "bytes": 9322,
       "files": [
         {
@@ -4453,12 +4453,12 @@
       "minCoreVersion": "2.1.0",
       "minNodeVersion": "18.17.0",
       "dependencyVersions": {
-        "tl": "2.1.16",
+        "tl": "2.1.19",
         "shared_sqlite": "2.1.0-b965389ca310"
       },
-      "version": "2.1.16",
-      "package": "packages/waves/2.1.16.xhmp",
-      "sha256": "11624f41085f05fce1bcb5c35f69ffb570ea64b494bdca60f5d79c6845301c20",
+      "version": "2.1.19",
+      "package": "packages/waves/2.1.19.xhmp",
+      "sha256": "f7fadc97cc81c653e3126a42f96268f45c070ad0a827a92f9c3ec808ced4ce31",
       "bytes": 12819,
       "files": [
         {

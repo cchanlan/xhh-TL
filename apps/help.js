@@ -129,6 +129,12 @@ export function buildHelpGroups() {
           desc: `单查某一游戏；别名 ${soloAlias}（*体力 = #星铁体力）；支持 @他人`,
         },
         {
+          icon: 'gs-logo.webp',
+          module: 'tl',
+          title: '引用体力图回复：原图 / #原图',
+          desc: '发送当时使用的立绘；支持体力查询、推送与到期提醒，多立绘一起发',
+        },
+        {
           icon: 'multi.webp',
           module: 'tl',
           title: `#开启/关闭 ${soloGames.join(' / ')} 体力`,

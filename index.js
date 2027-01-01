@@ -1,3 +1,4 @@
+import { staminaOriginal } from './apps/staminaOriginal.js'
 import { bootModules, loadModuleApps, prepareLegacyMigration } from './utils/moduleManager.js'
 import { isModuleEnabled, isModuleVisible } from './utils/modules.js'
 import { help, qqbotHelp, qqbotButtonSections } from './apps/help.js'
@@ -12,7 +13,7 @@ setQQBotMenuProvider(qqbotButtonSections)
 // 迁移放后台跑，管理入口和已有模块先可用，准备好了用户在锅巴点重启即可。
 prepareLegacyMigration().catch(error => globalThis.logger?.error?.('[xhh-TL][模块迁移] 后台准备失败', error))
 const running = bootModules()
-export const apps = { help, qqbotHelp, manage, ...await loadModuleApps(isModuleEnabled) }
+export const apps = { help, qqbotHelp, manage, staminaOriginal, ...await loadModuleApps(isModuleEnabled) }
 const versions = ['gs_wiki', 'sr_wiki', 'nanoka', 'ww_redeem', 'auto_sign', 'bbs_coin'].map(id => {
   const version = running[id]?.version
   return `${id}=${version ? version + (isModuleVisible(id) ? ' 已加载' : ' 未启用或加载失败') : '未安装'}`
