@@ -1,6 +1,6 @@
 import { eventBot, isQQBot, qqbotCommandText } from './qqbotImage.js'
 
-// 所有业务按钮的指令只在这里维护；操作类仅填入输入框，不自动发送。
+// 所有业务按钮的指令只在这里维护；直接执行走回调，需确认的操作保留输入框。
 const open = (text, input, module) => ({ text, input, module, send: true })
 const fill = (text, input, module) => ({ text, input, module, send: false })
 export const BUTTON_ACTIONS = {
@@ -131,7 +131,11 @@ export function appendQQBotButtons(e, message, menu) {
   if (groupEvent(e) && !owner) return message
   try {
     const rows = menu.rows.map(row => row.map(button => ({
-      text: button.text, input: button.input, send: button.send, clicked_text: button.text,
+      text: button.text, clicked_text: button.text,
+      // input 优先于 callback；直接执行按钮不能同时保留 input。
+      ...(button.send
+        ? { callback: button.input, toCallback: true }
+        : { input: button.input, send: false }),
       ...(groupEvent(e) ? { permission: [owner] } : {}),
       QQBot: { render_data: { style: 0 }, action: { unsupport_tips: `请发送 ${button.input}` } },
     })))

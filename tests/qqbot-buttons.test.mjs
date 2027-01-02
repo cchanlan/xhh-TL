@@ -37,3 +37,36 @@ test('新图与缓存图始终调用segment.image，图片与按钮同次回复�
   assert.equal(calls.length,4)
  }finally{globalThis.segment=previous}
 })
+
+
+test('所有分类分页的执行按钮走回调，填写与确认按钮不自动执行', () => {
+ for(const key of ['',...catalog.map(c=>c.key)]){
+  const last=buildQQBotMenu(catalog,key,99)
+  for(let page=1;page<=last.pages;page++)for(const isGroup of [true,false]){
+   const menu=buildQQBotMenu(catalog,key,page)
+   const e=event('#小火花帮助',{isGroup,group_openid:isGroup?'GROUP_OPENID':undefined})
+   const buttons=appendQQBotButtons(e,'结果',menu).at(-1).data.flat()
+   assert.equal(buttons.length,menu.rows.flat().length)
+   menu.rows.flat().forEach((action,i)=>{
+    const b=buttons[i]
+    if(action.send){
+     assert.equal(b.callback,action.input);assert.equal(b.toCallback,true)
+     assert.equal('input' in b,false);assert.equal('send' in b,false)
+    }else{
+     assert.equal(b.input,action.input);assert.equal(b.send,false)
+     assert.equal('callback' in b,false);assert.equal('toCallback' in b,false)
+    }
+   })
+  }
+ }
+})
+
+test('回调事件可连续打开帮助、分类与翻页，保留原上下文', () => {
+ for(const msg of ['#小火花帮助','#小火花菜单1','#小火花菜单2','#体力查询帮助','#体力']){
+  const e=event(msg,{sub_type:'callback',event_id:'INTERACTION_CREATE_test',message_id:'event_INTERACTION_CREATE_test'})
+  const out=appendQQBotButtons(e,{type:'image',file:'fixture'})
+  assert.equal(out.at(-1).type,'button')
+  assert.ok(out.at(-1).data.flat().some(b=>b.callback))
+  assert.equal(e.event_id,'INTERACTION_CREATE_test');assert.equal(e.user_id,'app:LONG_OPENID_ABC')
+ }
+})
